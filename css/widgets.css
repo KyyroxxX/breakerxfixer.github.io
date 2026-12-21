@@ -1,0 +1,454 @@
+/*
+ * Breaker x Fixer — widgets flotantes
+ * Amigos y chat (social.js) y visita guiada (tutorial.js).
+ */
+
+/* ---------- Amigos y chat ---------- */
+.social-toggle-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: var(--z-float);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--mauve);
+  box-shadow: var(--shadow-pop);
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.social-toggle-btn:hover {
+  border-color: var(--mauve);
+  transform: translateY(-2px);
+}
+
+.social-toggle-btn.incoming {
+  animation: social-ping 0.6s var(--ease);
+}
+
+@keyframes social-ping {
+  40% {
+    transform: scale(1.15);
+  }
+}
+
+.social-badge,
+.social-tab-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--breaker);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.social-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+.social-tab-badge {
+  margin-left: 0.4rem;
+}
+
+.social-badge.visible,
+.social-tab-badge.visible {
+  display: inline-flex;
+}
+
+.social-panel,
+.chat-window {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: calc(var(--z-overlay) + 2);
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 21rem);
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform var(--t) var(--ease), visibility 0s linear var(--t);
+}
+
+.chat-window {
+  z-index: calc(var(--z-overlay) + 3);
+}
+
+.social-panel.open,
+.chat-window.open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--t) var(--ease);
+}
+
+.social-panel-header {
+  display: flex;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.social-tab-btn {
+  flex: 1;
+  padding: 0.9rem 0.5rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.social-tab-btn:hover {
+  color: var(--text);
+}
+
+.social-tab-btn.active {
+  border-bottom-color: var(--mauve);
+  color: var(--text);
+}
+
+.social-panel-close-btn,
+.chat-close-btn,
+.chat-back-btn {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+}
+
+.social-panel-close-btn:hover,
+.chat-close-btn:hover,
+.chat-back-btn:hover {
+  color: var(--text);
+}
+
+.social-panel-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.social-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.social-item:hover {
+  background: var(--surface-2);
+}
+
+.social-item-avatar,
+.chat-peer-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-2);
+  overflow: hidden;
+}
+
+.chat-peer-avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.social-item-avatar img,
+.chat-peer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.social-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.social-item-name,
+.chat-peer-name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-peer-name {
+  flex: 1;
+}
+
+.social-item-sub {
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.social-item-sub.unread {
+  color: var(--mauve);
+}
+
+.social-item-actions {
+  display: flex;
+  gap: var(--sp-1);
+  flex-shrink: 0;
+}
+
+.social-unread-dot {
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radius-full);
+  background: var(--mauve);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.soc-btn,
+.lb-add-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.soc-btn:hover,
+.lb-add-btn:hover {
+  border-color: var(--mauve);
+  color: var(--text);
+}
+
+.soc-btn.accept,
+.lb-add-btn.friends {
+  border-color: rgba(166, 227, 161, 0.4);
+  color: var(--green);
+}
+
+.soc-btn.decline {
+  border-color: rgba(243, 139, 168, 0.4);
+  color: var(--breaker);
+}
+
+.lb-add-btn.pending,
+.lb-add-btn.friends {
+  cursor: default;
+}
+
+.lb-add-btn.pending {
+  color: var(--text-3);
+  border-color: var(--line);
+}
+
+.social-empty {
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  min-height: 3.25rem;
+  padding-inline: var(--sp-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  overflow-y: auto;
+}
+
+.chat-msg {
+  max-width: 82%;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg.mine {
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+  background: var(--mauve-dim);
+  color: var(--text);
+}
+
+.chat-msg.theirs {
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.chat-msg-time {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+  text-align: right;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  padding: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.chat-textarea {
+  flex: 1;
+  min-height: 2.6rem;
+  max-height: 7.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  resize: none;
+}
+
+.chat-textarea:focus {
+  outline: none;
+  border-color: var(--mauve);
+}
+
+.chat-send-btn {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--mauve);
+  color: var(--on-accent);
+}
+
+/* ---------- Visita guiada ---------- */
+#tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: none;
+  background: rgba(6, 5, 10, 0.72);
+}
+
+#tutorial-overlay.active {
+  display: block;
+}
+
+.tutorial-highlight {
+  position: fixed;
+  z-index: calc(var(--z-toast) + 1);
+  border: 2px solid var(--mauve);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 9999px rgba(6, 5, 10, 0.72);
+  pointer-events: none;
+  transition: top var(--t) var(--ease), left var(--t) var(--ease), width var(--t) var(--ease), height var(--t) var(--ease);
+}
+
+#tutorial-card {
+  position: fixed;
+  z-index: calc(var(--z-toast) + 2);
+  display: none;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+#tutorial-card.active {
+  display: block;
+}
+
+#tutorial-card h3 {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-lg);
+}
+
+#tutorial-card p {
+  margin-bottom: var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.tutorial-btns {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.tutorial-btn {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.tutorial-btn:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+}
+
+.tutorial-btn.primary {
+  border-color: var(--mauve);
+  background: var(--mauve);
+  color: var(--on-accent);
+}
+
+.tutorial-step-indicator {
+  margin-top: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}

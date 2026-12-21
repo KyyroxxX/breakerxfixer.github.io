@@ -1,0 +1,416 @@
+/*
+ * Notificaciones (notifications.js): campana, panel y elementos.
+ * main.js carga esta hoja solo cuando hay sesión.
+ */
+
+.bxf-notify-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.bxf-notify-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(203, 166, 247, 0.28);
+  background: rgba(8, 8, 8, 0.65);
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.bxf-notify-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bxf-notify-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.bxf-notify-btn:hover {
+  border-color: rgba(196, 175, 232, 0.45);
+  background: rgba(203, 166, 247, 0.08);
+}
+
+.bxf-notify-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(203, 166, 247, 0.25);
+}
+
+.bxf-notify-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f38ba8, #cba6f7);
+  color: #0a0a0a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.bxf-notify-badge.visible {
+  display: flex;
+}
+
+.bxf-notify-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(292px, calc(100vw - 24px));
+  max-height: min(520px, 70vh);
+  background: rgba(10, 10, 10, 0.97);
+  border: 1px solid rgba(203, 166, 247, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+  z-index: 100050;
+  display: none;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+}
+
+.bxf-notify-panel.open {
+  display: flex;
+}
+
+.bxf-notify-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.bxf-notify-panel-headtext {
+  min-width: 0;
+  flex: 1;
+}
+
+.bxf-notify-panel-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.55rem;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.38);
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.bxf-notify-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.bxf-notify-tab {
+  flex: 1;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.bxf-notify-tab:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.bxf-notify-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: rgba(203, 166, 247, 0.55);
+}
+
+.bxf-notify-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.bxf-notify-tool {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.bxf-notify-tool:hover {
+  color: #fff;
+  border-color: rgba(203, 166, 247, 0.4);
+  background: rgba(203, 166, 247, 0.1);
+}
+
+.bxf-notify-tool--danger:hover {
+  border-color: rgba(243, 139, 168, 0.5);
+  color: #f38ba8;
+  background: rgba(243, 139, 168, 0.1);
+}
+
+.bxf-notify-tool-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.bxf-notify-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+  scrollbar-width: thin;
+}
+
+.bxf-notify-swipe {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.bxf-notify-swipe-actions {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  z-index: 0;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.07s linear, visibility 0.07s linear;
+}
+
+.bxf-notify-swipe.bxf-notify-swipe--peek .bxf-notify-swipe-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bxf-notify-swipe-del {
+  flex: 1;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #e8a0b8 0%, #c45c7c 100%);
+  color: #120508;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.12s;
+}
+
+.bxf-notify-swipe.bxf-notify-swipe--peek .bxf-notify-swipe-del:hover {
+  filter: brightness(1.06);
+}
+
+.bxf-notify-swipe-front {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 10, 0.98);
+  touch-action: pan-y;
+}
+
+.bxf-notify-swipe-front.is-selected {
+  background: rgba(203, 166, 247, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(203, 166, 247, 0.35);
+}
+
+.bxf-notify-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bxf-notify-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bxf-notify-item.unread {
+  border-left: 3px solid var(--accent);
+  padding-left: 9px;
+}
+
+.bxf-notify-item-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.bxf-notify-item-body {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.bxf-notify-item-row-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  min-height: 1.1em;
+}
+
+.bxf-notify-item-meta {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.28);
+  font-family: var(--font-mono);
+  flex: 1;
+  min-width: 0;
+}
+
+.bxf-notify-item-row-meta-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bxf-notify-restore {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 175, 232, 0.4);
+  background: rgba(196, 175, 232, 0.08);
+  color: #c8b8e8;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bxf-notify-restore:hover {
+  background: rgba(196, 175, 232, 0.16);
+  border-color: rgba(196, 175, 232, 0.65);
+}
+
+.bxf-notify-seen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: rgba(166, 227, 161, 0.92);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.bxf-notify-seen-tick {
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.95;
+}
+
+.bxf-notify-seen-txt {
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.bxf-notify-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.bxf-notify-type {
+  display: inline-block;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  background: rgba(203, 166, 247, 0.12);
+  color: var(--accent);
+}
+
+.bxf-notify-team-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bxf-notify-team-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+.bxf-notify-team-actions button.primary {
+  border-color: rgba(166, 227, 161, 0.45);
+  color: #a6e3a1;
+}
+
+.bxf-notify-team-actions button.danger {
+  border-color: rgba(243, 139, 168, 0.35);
+  color: #f38ba8;
+}
+
+@media (max-width: 640px) {
+  .bxf-notify-panel {
+    position: fixed;
+    top: 56px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: calc(100vh - 72px);
+  }
+
+}
+

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Writeups — Breaker x Fixer</title>
+    <meta name="description" content="Writeups de máquinas y retos CTF resueltos paso a paso: Hack The Box, TryHackMe, picoCTF y aportaciones de la comunidad.">
+    <link rel="canonical" href="https://breakerxfixer.online/writeups.html">
+    <meta property="og:title" content="Writeups — Breaker x Fixer">
+    <meta property="og:description" content="Máquinas y retos CTF resueltos paso a paso, propios y de la comunidad.">
+    <meta property="og:url" content="https://breakerxfixer.online/writeups.html">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/writeups.css?v=3.0.0">
+    <script src="/js/writeups-community.js?v=3.0.0" defer></script>
+</head>
+
+<body class="page-writeups">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main">
+        <header class="page-head">
+            <div class="container page-head__inner">
+                <p class="eyebrow">writeups</p>
+                <h1 data-en="Machines solved step by step" data-es="Máquinas resueltas paso a paso">Máquinas resueltas paso a paso</h1>
+                <p class="page-head__lead"
+                    data-en="How we got in, what went wrong along the way and what we learned. Ours and the community's."
+                    data-es="Cómo entramos, qué falló por el camino y qué aprendimos. Los nuestros y los de la comunidad.">
+                    Cómo entramos, qué falló por el camino y qué aprendimos. Los nuestros y los de la comunidad.</p>
+                <div class="wu-tools">
+                    <div class="search wu-tools__search">
+                        <input type="search" id="searchInput" class="input"
+                            placeholder="Buscar por máquina, técnica o dificultad"
+                            data-es-placeholder="Buscar por máquina, técnica o dificultad"
+                            data-en-placeholder="Search by machine, technique or difficulty"
+                            autocomplete="off" aria-label="Buscar writeups" data-en-label="Search writeups" data-es-label="Buscar writeups">
+                    </div>
+                    <div id="wu-platform-strip" class="wu-filter" role="group" aria-label="Plataforma" data-en-label="Platform" data-es-label="Plataforma">
+                        <button type="button" class="wu-platform-chip is-active" data-platform-filter="all" data-en="All" data-es="Todos">Todos</button>
+                        <button type="button" class="wu-platform-chip" data-platform-filter="hackthebox">Hack The Box</button>
+                        <button type="button" class="wu-platform-chip" data-platform-filter="tryhackme">TryHackMe</button>
+                        <button type="button" class="wu-platform-chip" data-platform-filter="picoctf">picoCTF</button>
+                        <button type="button" class="wu-platform-chip" data-platform-filter="other" data-en="Other" data-es="Otros">Otros</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container page-body">
+            <section class="wu-section" id="wu-recent" aria-labelledby="wu-team-title">
+                <div class="wu-section__head">
+                    <h2 id="wu-team-title" data-en="By Kyrox" data-es="De Kyrox">De Kyrox</h2>
+                    <p class="muted" data-en="Written by Kyrox." data-es="Escritos por Kyrox.">Escritos por Kyrox.</p>
+                </div>
+                <ul class="writeups-list" id="writeupsList">
+                    <li class="writeup-item" data-platform="hackthebox" data-search="htb - keeper easy hackthebox keeper htb machine 🧠 enumeration empezamos con un escaneo completo: puertos abiertos: 80 http 22 ssh ! nmap /images/keeper 1.png la web redirige a: 🌐 web enumeration problema típico: no resolvía el dominio. añadimos: ! hosts /images/keeper 2.png --- 💥 login panel se detecta login con versión de request tracker. probé sqli cve-2013-3525 → no útil. --- 🔐 credenciales por defecto 👉 acceso conseguido. ! login /images/keeper 3.png --- 👀 enumeración de usuarios usuario encontrado: comentario interesante: ! leak /images/keeper 4.png --- 🔑 acceso ssh : ⚠️ importante: es l norgaard, no inorgaard --- 📦 archivos interesantes contenido: keepassdumpfull.dmp passcodes.kdbx ! files /images/keeper 5.png --- 🧨 explotación keepass cve: permite recuperar contraseña desde dump de memoria. --- 🐍 script ! dump /images/keeper 6.png --- 🔍 password recuperado --- 🔓 abrir keepass abrir con la passphrase. ! keepass /images/keeper 7.png --- 🧑‍💻 root convertimos clave: --- 🚀 acceso final ! root /images/keeper 8.png --- 🏁 root flag --- 🧾 conclusión máquina centrada en: enumeración web credenciales expuestas keepass dump exploitation abuso de claves ssh 👉 pequeños fallos → acceso total ---" data-postlang="es">
+                        <a href="/writeups/htb-keeper/" class="writeup-link">
+                            <span class="wu-row__brand wu-row__brand--hackthebox" aria-hidden="true"></span>
+                            <span class="wu-row__info"><span class="wu-row__name">Keeper</span><span class="wu-row__plat">Hack The Box</span></span>
+                            <span class="wu-row__tags"><span class="badge diff-easy">Easy</span><span class="badge">Linux</span></span>
+                            <time class="wu-row__date" datetime="2026-04-14">14 abr 2026</time>
+                        </a>
+                    </li>
+                    <li class="writeup-item" data-platform="hackthebox" data-search="htb - keeper easy hackthebox keeper htb machine 🧠 enumeration we start with a full scan: open ports: 80 http 22 ssh ! nmap /images/keeper 1.png the website redirects to: 🌐 web enumeration typical problem: it did not resolve the domain. we add: ! hosts /images/keeper 2.png --- 💥 login panel login with request tracker version is detected. tried sqli cve-2013-3525 → not helpful. --- 🔐 default credentials 👉 access achieved. ! login /images/keeper 3.png --- 👀 user enumeration user found: interesting comment: ! leak /images/keeper 4.png --- 🔑 ssh access : ⚠️ important: is l norgaard, not inorgaard --- 📦 interesting files content: keepassdumpfull.dmp passcodes.kdbx ! files /images/keeper 5.png --- 🧨 keepass exploitation cve: allows you to recover password from memory dump. --- 🐍 script ! dump /images/keeper 6.png --- 🔍 password recovered --- 🔓 open keepass open with the passphrase. ! keepass /images/keeper 7.png --- 🧑‍💻 root we convert key: --- 🚀 final access ! root /images/keeper 8.png --- 🏁 root flag --- 🧾 conclusion machine focused on: web enumeration exposed credentials keepass dump exploitation ssh key abuse 👉 small bugs → full access ---" data-postlang="en">
+                        <a href="/writeups/htb-keeper-en/" class="writeup-link">
+                            <span class="wu-row__brand wu-row__brand--hackthebox" aria-hidden="true"></span>
+                            <span class="wu-row__info"><span class="wu-row__name">Keeper</span><span class="wu-row__plat">Hack The Box</span></span>
+                            <span class="wu-row__tags"><span class="badge diff-easy">Easy</span><span class="badge">Linux</span></span>
+                            <time class="wu-row__date" datetime="2026-04-14">14 Apr 2026</time>
+                        </a>
+                    </li>
+                    <li class="writeup-item" data-platform="hackthebox" data-search="htb - phoenix hard hackthebox 🧠 htb - phoenix 🔍 enumeración escaneo inicial: 📡 servicios detectados - ftp - ssh - samba ⚠️ vulnerable --- 💥 explotación se detecta vulnerabilidad en samba usermap script ✔️ acceso conseguido como usuario --- 🔐 privilege escalation no es necesaria escalada compleja. el sistema está mal configurado y permite acceso root directo. --- 🏁 conclusión máquina muy sencilla: - ideal para principiantes - introduce conceptos básicos de explotación - buen primer contacto con hackthebox --- 🏷️ tags - htb - hard - sql - sql-injection" data-postlang="es">
+                        <a href="/writeups/htb-phoenix/" class="writeup-link">
+                            <span class="wu-row__brand wu-row__brand--hackthebox" aria-hidden="true"></span>
+                            <span class="wu-row__info"><span class="wu-row__name">Phoenix</span><span class="wu-row__plat">Hack The Box</span></span>
+                            <span class="wu-row__tags"><span class="badge diff-hard">Hard</span><span class="badge">Linux</span></span>
+                            <time class="wu-row__date" datetime="2026-04-13">13 abr 2026</time>
+                        </a>
+                    </li>
+                    <li class="writeup-item" data-platform="hackthebox" data-search="htb - phoenix hard hackthebox 🧠 htb - phoenix 🔍 enumeration initial scan: 📡 services detected -ftp -ssh - samba ⚠️ vulnerable --- 💥 exploitation vulnerability detected in samba usermap script ✔️ access achieved as a user --- 🔐 privilege escalation no complex climbing necessary. the system is misconfigured and allows direct root access. --- 🏁 conclusion very simple machine: - ideal for beginners - introduces basic operating concepts - good first contact with hackthebox --- 🏷️ tags - htb - hard - sql - sql-injection" data-postlang="en">
+                        <a href="/writeups/htb-phoenix-en/" class="writeup-link">
+                            <span class="wu-row__brand wu-row__brand--hackthebox" aria-hidden="true"></span>
+                            <span class="wu-row__info"><span class="wu-row__name">Phoenix</span><span class="wu-row__plat">Hack The Box</span></span>
+                            <span class="wu-row__tags"><span class="badge diff-hard">Hard</span><span class="badge">Linux</span></span>
+                            <time class="wu-row__date" datetime="2026-04-13">13 Apr 2026</time>
+                        </a>
+                    </li>
+                </ul>
+                <p class="wu-empty" id="wu-empty" hidden data-en="No writeups match that search." data-es="Ningún writeup coincide con esa búsqueda.">Ningún writeup coincide con esa búsqueda.</p>
+            </section>
+
+            <section class="wu-section bxf-community-writeups" id="bxf-community-writeups" aria-labelledby="bxf-community-writeups-h">
+                <div class="wu-section__head wu-section__head--split">
+                    <div>
+                        <h2 id="bxf-community-writeups-h" data-en="From the community" data-es="De la comunidad">De la comunidad</h2>
+                        <p class="muted" data-en="Send yours in Markdown. A moderator reviews it before it is published." data-es="Envía el tuyo en Markdown. Un moderador lo revisa antes de publicarlo.">Envía el tuyo en Markdown. Un moderador lo revisa antes de publicarlo.</p>
+                    </div>
+                    <button type="button" id="community-writeup-toggle" class="btn btn--primary community-writeup-create-toggle"
+                        data-en="Write a writeup" data-es="Escribir un writeup"
+                        aria-expanded="false" aria-controls="community-writeup-create-panel">Escribir un writeup</button>
+                </div>
+
+                <p id="community-writeup-auth-hint" class="note community-writeup-hint">
+                    <span data-en="You need an account to submit a writeup." data-es="Necesitas una cuenta para enviar un writeup.">Necesitas una cuenta para enviar un writeup.</span>
+                    <a href="#" class="community-writeup-hint-cta" data-en="Sign in" data-es="Entrar">Entrar</a>
+                </p>
+
+                <div id="community-writeup-create-panel" class="card community-writeup-create-panel" hidden>
+                    <h3 data-en="New writeup" data-es="Nuevo writeup">Nuevo writeup</h3>
+        <form id="community-writeup-form" class="community-writeup-form">
+          <div class="field-row">
+            <div>
+              <label for="cw-title" data-en="Title" data-es="Título">Título</label>
+              <input id="cw-title" name="title" type="text" required maxlength="200" autocomplete="off"
+                placeholder="Ej. HTB — Machine Name" data-en-placeholder="e.g. HTB — Machine name" data-es-placeholder="Ej. HTB — Nombre de máquina">
+            </div>
+            <div>
+              <label for="cw-lang" data-en="Writeup language" data-es="Idioma del writeup">Idioma del writeup</label>
+              <select id="cw-lang" name="lang">
+                <option value="es">ES</option>
+                <option value="en">EN</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="cw-summary" data-en="Short summary (optional)" data-es="Resumen corto (opcional)">Resumen corto (opcional)</label>
+              <textarea id="cw-summary" name="summary" maxlength="500" rows="2"
+                placeholder="Una o dos líneas…" data-en-placeholder="One or two lines…" data-es-placeholder="Una o dos líneas…"></textarea>
+              <div class="char-hint" data-en="Shown in the list." data-es="Se muestra en el listado.">Se muestra en el listado.</div>
+            </div>
+          </div>
+          <div class="field-row field-row--2">
+            <div>
+              <label for="cw-difficulty" data-en="Difficulty" data-es="Dificultad">Dificultad</label>
+              <select id="cw-difficulty" name="difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+                <option value="Insane">Insane</option>
+              </select>
+            </div>
+            <div>
+              <label for="cw-platform" data-en="Platform" data-es="Plataforma">Plataforma</label>
+              <select id="cw-platform" name="platform" aria-label="Platform">
+                <option value="picoctf">PicoCTF</option>
+                <option value="tryhackme">TryHackMe</option>
+                <option value="hackthebox">HackTheBox</option>
+                <option value="other" selected data-en="Other" data-es="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="cw-tags" data-en="Tags (comma-separated)" data-es="Tags (separados por coma)">Tags (separados por coma)</label>
+              <input id="cw-tags" name="tags" type="text" maxlength="200" placeholder="linux, privesc, ad…"
+                data-en-placeholder="linux, privesc, ad…" data-es-placeholder="linux, privesc, ad…">
+            </div>
+          </div>
+          <div class="field-row">
+            <div>
+              <label for="cw-body" data-en="Body (Markdown)" data-es="Cuerpo (Markdown)">Cuerpo (Markdown)</label>
+              <textarea id="cw-body" name="body" class="community-writeup-body" required minlength="20" maxlength="50000"
+                placeholder="## Intro — escribe aquí en Markdown"
+                data-en-placeholder="## Intro — write here in Markdown"
+                data-es-placeholder="## Intro — escribe aquí en Markdown"></textarea>
+              <div class="char-hint" data-en="Supports GitHub-flavored Markdown. Min. 20 characters." data-es="Markdown tipo GitHub. Mín. 20 caracteres.">Markdown tipo GitHub. Mín. 20 caracteres.</div>
+            </div>
+          </div>
+          <div class="community-writeup-actions">
+            <button type="submit" class="community-writeup-submit" data-en="Publish" data-es="Publicar">Publicar</button>
+          </div>
+        </form>
+                    <p id="community-writeup-msg" class="community-writeup-msg" aria-live="polite"></p>
+                </div>
+
+                <div class="community-writeup-toolbar">
+                    <div class="search">
+                        <input type="search" id="communitySearchInput" class="input"
+                            placeholder="Buscar por título, etiqueta o autor"
+                            data-en-placeholder="Search by title, tag or author"
+                            data-es-placeholder="Buscar por título, etiqueta o autor"
+                            autocomplete="off" aria-label="Buscar en la comunidad" data-en-label="Search the community" data-es-label="Buscar en la comunidad">
+                    </div>
+                    <p id="communityWriteupsInfo" class="community-writeup-info" aria-live="polite"></p>
+                </div>
+                <ul class="writeups-list" id="communityWriteupsList" aria-label="Writeups de la comunidad"></ul>
+                <div id="communityWriteupsPagination" class="community-writeup-pagination" aria-label="Paginación"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

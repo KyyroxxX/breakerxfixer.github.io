@@ -1,0 +1,364 @@
+/*
+ * Extras de terminal.html: editor del modo concurso y tarjeta de la visita
+ * guiada. La terminal tiene su propio tema, por eso aquí los colores van
+ * definidos en local y no dependen de tokens.css.
+ */
+
+/* ---------- Editor del modo concurso ---------- */
+.contest-ide {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: clamp(180px, 34vh, 460px);
+  border: 1px solid #3b384e;
+  border-radius: 10px;
+  background: #0a0a0f;
+  overflow: hidden;
+}
+
+.contest-ide:focus-within {
+  border-color: #cba6f7;
+}
+
+.contest-ide__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid #2a2838;
+  background: #15141d;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.contest-ide__file {
+  color: #e7e5f2;
+  font-weight: 600;
+}
+
+.contest-ide__file::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #a6e3a1;
+}
+
+.contest-ide__state {
+  margin-right: auto;
+  color: #8a86a2;
+}
+
+.contest-ide__state[data-kind='run'] {
+  color: #f9e2af;
+}
+
+.contest-ide__state[data-kind='ok'] {
+  color: #a6e3a1;
+}
+
+.contest-ide__state[data-kind='err'] {
+  color: #f38ba8;
+}
+
+.contest-ide__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid #3b384e;
+  border-radius: 6px;
+  background: transparent;
+  color: #e7e5f2;
+  font: 600 0.78rem/1 'Outfit', system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.contest-ide__btn:hover:not(:disabled) {
+  border-color: #cba6f7;
+}
+
+.contest-ide__btn--primary {
+  border-color: #a6e3a1;
+  background: #a6e3a1;
+  color: #10160f;
+}
+
+.contest-ide__btn--primary:hover:not(:disabled) {
+  background: #bcebb8;
+  border-color: #bcebb8;
+}
+
+.contest-ide__btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.contest-ide__body {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.contest-ide__gutter {
+  flex: 0 0 auto;
+  min-width: 2.6rem;
+  padding: 10px 8px 10px 0;
+  border-right: 1px solid #2a2838;
+  background: #0e0d14;
+  color: #5b5772;
+  font: 0.88rem/1.5 'JetBrains Mono', 'Share Tech Mono', ui-monospace, monospace;
+  text-align: right;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+.contest-ide .contest-script-editor {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #e7e5f2;
+  font: 0.88rem/1.5 'JetBrains Mono', 'Share Tech Mono', ui-monospace, monospace;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.contest-ide .contest-script-editor:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.contest-ide__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 4px 12px;
+  border-top: 1px solid #2a2838;
+  background: #15141d;
+  color: #8a86a2;
+  font: 0.68rem/1.6 'JetBrains Mono', 'Share Tech Mono', ui-monospace, monospace;
+}
+
+.contest-ide__foot kbd {
+  padding: 0 4px;
+  border: 1px solid #3b384e;
+  border-radius: 3px;
+  font: inherit;
+}
+
+/* ---------- Visita guiada ---------- */
+#tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: none;
+  background: rgba(6, 5, 10, 0.72);
+}
+
+#tutorial-overlay.active {
+  display: block;
+}
+
+.tutorial-highlight {
+  position: fixed;
+  z-index: 20001;
+  border: 2px solid #cba6f7;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(6, 5, 10, 0.72);
+  pointer-events: none;
+}
+
+#tutorial-card {
+  position: fixed;
+  z-index: 20002;
+  display: none;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 20px;
+  border: 1px solid #3b384e;
+  border-radius: 14px;
+  background: #15141d;
+  color: #e7e5f2;
+  font-family: 'Outfit', system-ui, sans-serif;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+#tutorial-card.active {
+  display: block;
+}
+
+#tutorial-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+#tutorial-card p {
+  margin: 0 0 16px;
+  color: #b3afc9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tutorial-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.tutorial-btn {
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 1px solid #3b384e;
+  border-radius: 6px;
+  background: transparent;
+  color: #b3afc9;
+  font: 600 0.85rem 'Outfit', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tutorial-btn.primary {
+  border-color: #cba6f7;
+  background: #cba6f7;
+  color: #17131f;
+}
+
+.tutorial-step-indicator {
+  margin-top: 12px;
+  color: #8a86a2;
+  font-size: 0.72rem;
+}
+
+/* ---------- Panel del modo concurso ---------- */
+.contest-guide-details {
+  border: 1px solid #2a2838;
+  border-radius: 10px;
+  background: #15141d;
+}
+
+.contest-guide-details summary {
+  padding: 8px 12px;
+  color: #b3afc9;
+  font: 600 0.8rem 'Outfit', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.contest-guide-details[open] summary {
+  border-bottom: 1px solid #2a2838;
+}
+
+.contest-guide-details .contest-guide-card {
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.contest-ide__file,
+.contest-ide__state,
+.contest-ide__btn {
+  white-space: nowrap;
+}
+
+.contest-ide__state {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.terminal-contest-mode .contest-ide {
+  min-height: clamp(220px, 42vh, 560px);
+}
+
+.contest-editor-panel__notice {
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid #f9e2af;
+  color: #8a86a2;
+  font: 0.72rem/1.5 'Outfit', system-ui, sans-serif;
+}
+
+/* ---------- Avisos de integridad ---------- */
+.contest-ide__strikes {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(243, 139, 168, 0.16);
+  color: #f38ba8;
+  font-weight: 600;
+}
+
+.contest-ide .contest-script-editor.is-locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contest-editor-panel__notice strong {
+  color: #f9e2af;
+}
+
+.contest-integrity-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 5, 10, 0.78);
+}
+
+.contest-integrity-notice.is-open {
+  display: flex;
+}
+
+.contest-integrity-notice__card {
+  width: min(100%, 27rem);
+  padding: 24px;
+  border: 1px solid #f38ba8;
+  border-top-width: 4px;
+  border-radius: 14px;
+  background: #15141d;
+  color: #e7e5f2;
+  font-family: 'Outfit', system-ui, sans-serif;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+
+.contest-integrity-notice__kicker {
+  margin: 0 0 6px;
+  color: #f38ba8;
+  font: 500 0.72rem 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.contest-integrity-notice__title {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contest-integrity-notice__text {
+  margin: 0 0 18px;
+  color: #b3afc9;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.contest-integrity-notice__btn {
+  min-height: 38px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #f38ba8;
+  color: #1c0f14;
+  font: 600 0.9rem 'Outfit', system-ui, sans-serif;
+  cursor: pointer;
+}

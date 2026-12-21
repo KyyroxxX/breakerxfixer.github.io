@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+.jekyll-cache/
+_site/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

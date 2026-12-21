@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacidad — Breaker x Fixer</title>
+    <meta name="description" content="Qué datos guarda Breaker x Fixer y cuáles no: cuentas con alias, sin email ni nombre real, sin rastreadores y con borrado de cuenta en un clic.">
+    <link rel="canonical" href="https://breakerxfixer.online/privacy.html">
+    <meta property="og:title" content="Privacidad — Breaker x Fixer">
+    <meta property="og:description" content="Cuentas con alias, sin email ni nombre real, sin rastreadores.">
+    <meta property="og:url" content="https://breakerxfixer.online/privacy.html">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/legal.css?v=3.0.0">
+</head>
+
+<body class="page-legal">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main">
+        <header class="page-head">
+            <div class="container container--narrow page-head__inner">
+                <p class="eyebrow" data-en="privacy" data-es="privacidad">privacidad</p>
+                <h1 data-en="We can't lose what we don't collect" data-es="No podemos perder lo que no recogemos">No podemos perder lo que no recogemos</h1>
+                <p class="page-head__lead"
+                    data-en="An account here is an alias and a password. We don't ask for your email or your name, and there are no trackers."
+                    data-es="Una cuenta aquí es un alias y una contraseña. No pedimos tu email ni tu nombre, y no hay rastreadores.">
+                    Una cuenta aquí es un alias y una contraseña. No pedimos tu email ni tu nombre, y no hay rastreadores.</p>
+            </div>
+        </header>
+
+        <div class="container container--narrow page-body legal privacy-container">
+            <section class="legal__summary" aria-label="Resumen">
+                <div><b data-en="We ask for" data-es="Pedimos">Pedimos</b><span data-en="an alias and a password" data-es="un alias y una contraseña">un alias y una contraseña</span></div>
+                <div><b data-en="We never ask for" data-es="No pedimos">No pedimos</b><span data-en="email, name or phone" data-es="email, nombre ni teléfono">email, nombre ni teléfono</span></div>
+                <div><b data-en="Trackers" data-es="Rastreadores">Rastreadores</b><span data-en="none" data-es="ninguno">ninguno</span></div>
+                <div><b data-en="Delete your account" data-es="Borrar la cuenta">Borrar la cuenta</b><span data-en="whenever you want" data-es="cuando quieras">cuando quieras</span></div>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="1. Your account" data-es="1. Tu cuenta">1. Tu cuenta</h2>
+                <p data-en="You sign up with a username (an alias) and a password you choose. We don't require any information that identifies you."
+                    data-es="Te registras con un nombre de usuario (un alias) y una contraseña que eliges tú. No exigimos ningún dato que te identifique.">
+                    Te registras con un nombre de usuario (un alias) y una contraseña que eliges tú. No exigimos ningún dato que te identifique.</p>
+                <ul>
+                    <li data-en="Your password is never stored in plain text: it is saved as a bcrypt hash, so neither the platform nor its administrators can read it."
+                        data-es="Tu contraseña nunca se guarda en texto plano: se almacena como un hash bcrypt, así que ni la plataforma ni sus administradores pueden leerla.">
+                        Tu contraseña nunca se guarda en texto plano: se almacena como un hash bcrypt, así que ni la plataforma ni sus administradores pueden leerla.</li>
+                    <li data-en="Your account and progress live on the server. Clearing your browser or switching devices does not delete them."
+                        data-es="Tu cuenta y tu progreso están en el servidor. Borrar el navegador o cambiar de dispositivo no los elimina.">
+                        Tu cuenta y tu progreso están en el servidor. Borrar el navegador o cambiar de dispositivo no los elimina.</li>
+                    <li data-en="&lt;strong&gt;There is no password recovery&lt;/strong&gt;, because we have no way to contact you. Keep your credentials somewhere safe."
+                        data-es="&lt;strong&gt;No hay recuperación de contraseña&lt;/strong&gt;, porque no tenemos forma de contactarte. Guarda tus credenciales en un sitio seguro.">
+                        <strong>No hay recuperación de contraseña</strong>, porque no tenemos forma de contactarte. Guarda tus credenciales en un sitio seguro.</li>
+                </ul>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="2. What we store" data-es="2. Qué guardamos">2. Qué guardamos</h2>
+                <dl class="legal__data">
+                    <div><dt data-en="Username" data-es="Nombre de usuario">Nombre de usuario</dt><dd data-en="The alias you chose, for example &lt;code&gt;hacker_99&lt;/code&gt;. It is public." data-es="El alias que elegiste, por ejemplo &lt;code&gt;hacker_99&lt;/code&gt;. Es público.">El alias que elegiste, por ejemplo <code>hacker_99</code>. Es público.</dd></div>
+                    <div><dt data-en="Password hash" data-es="Hash de la contraseña">Hash de la contraseña</dt><dd data-en="A bcrypt hash. The original password cannot be recovered from it." data-es="Un hash bcrypt. La contraseña original no se puede recuperar a partir de él.">Un hash bcrypt. La contraseña original no se puede recuperar a partir de él.</dd></div>
+                    <div><dt data-en="Score and progress" data-es="Puntuación y progreso">Puntuación y progreso</dt><dd data-en="Points, solved challenges and lessons, contest results and the time of each solve. Your points and rank are public." data-es="Puntos, retos y lecciones resueltos, resultados de concursos y el momento de cada resolución. Tus puntos y tu puesto son públicos.">Puntos, retos y lecciones resueltos, resultados de concursos y el momento de cada resolución. Tus puntos y tu puesto son públicos.</dd></div>
+                    <div><dt data-en="Avatar" data-es="Avatar">Avatar</dt><dd data-en="Optional. The profile picture you upload, if you upload one." data-es="Opcional. La foto de perfil que subas, si subes alguna.">Opcional. La foto de perfil que subas, si subes alguna.</dd></div>
+                    <div><dt data-en="Contest activity" data-es="Actividad en concursos">Actividad en concursos</dt><dd data-en="During a contest we record what you do in the editor (pastes — only their size —, tab switches, test runs and submissions) and keep a copy of your script when you test or submit it. An automated review with an AI model (Claude, by Anthropic) analyses those scripts to detect copying; if it detects clear copying, your work on that challenge is deleted and you get a warning; on the third warning you are disqualified from the contest." data-es="Durante un concurso registramos lo que haces en el editor (pegados, solo su tamaño; cambios de pestaña; pruebas y envíos) y guardamos una copia de tu script al probarlo o enviarlo. Una revisión automática con un modelo de IA (Claude, de Anthropic) analiza esos scripts para detectar copias; si detecta una copia clara, se borra tu trabajo en ese reto y recibes un aviso; al tercer aviso quedas descalificado del concurso.">Durante un concurso registramos lo que haces en el editor (pegados, solo su tamaño; cambios de pestaña; pruebas y envíos) y guardamos una copia de tu script al probarlo o enviarlo. Una revisión automática con un modelo de IA (Claude, de Anthropic) analiza esos scripts para detectar copias; si detecta una copia clara, se borra tu trabajo en ese reto y recibes un aviso; al tercer aviso quedas descalificado del concurso.</dd></div>
+                    <div><dt data-en="What you write" data-es="Lo que escribes">Lo que escribes</dt><dd data-en="Chat messages with friends, friend requests, support tickets, reports and the writeups you submit." data-es="Mensajes del chat con amigos, solicitudes de amistad, tickets de soporte, reportes y los writeups que envíes.">Mensajes del chat con amigos, solicitudes de amistad, tickets de soporte, reportes y los writeups que envíes.</dd></div>
+                </dl>
+                <p data-en="We don't store email addresses, real names, device fingerprints or location data."
+                    data-es="No almacenamos correos electrónicos, nombres reales, huellas de dispositivo ni datos de ubicación.">
+                    No almacenamos correos electrónicos, nombres reales, huellas de dispositivo ni datos de ubicación.</p>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="3. In your browser" data-es="3. En tu navegador">3. En tu navegador</h2>
+                <p data-en="Some things never leave your device: your language, the files in the practice terminal and your Learn notes are kept in the browser's local storage. We use no advertising or analytics cookies."
+                    data-es="Algunas cosas no salen de tu dispositivo: el idioma, los archivos de la terminal de práctica y tus notas de Learn se guardan en el almacenamiento local del navegador. No usamos cookies de publicidad ni de analítica.">
+                    Algunas cosas no salen de tu dispositivo: el idioma, los archivos de la terminal de práctica y tus notas de Learn se guardan en el almacenamiento local del navegador. No usamos cookies de publicidad ni de analítica.</p>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="4. Analytics and third parties" data-es="4. Analítica y terceros">4. Analítica y terceros</h2>
+                <p data-en="We run no tracking scripts: no Google Analytics, no advertising pixels, no data brokers. The site is hosted on GitHub Pages, accounts and data live in Supabase and the challenge API runs on Render; these providers keep standard access logs for security and diagnostics."
+                    data-es="No ejecutamos scripts de rastreo: ni Google Analytics, ni píxeles publicitarios, ni intermediarios de datos. La web se aloja en GitHub Pages, las cuentas y los datos están en Supabase y la API de retos funciona en Render; estos proveedores mantienen registros de acceso estándar con fines de seguridad y diagnóstico.">
+                    No ejecutamos scripts de rastreo: ni Google Analytics, ni píxeles publicitarios, ni intermediarios de datos. La web se aloja en GitHub Pages, las cuentas y los datos están en Supabase y la API de retos funciona en Render; estos proveedores mantienen registros de acceso estándar con fines de seguridad y diagnóstico.</p>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="5. Deleting your data" data-es="5. Borrar tus datos">5. Borrar tus datos</h2>
+                <p data-en="You can delete your account and everything linked to it at any time: open your account panel (your avatar, top right) and choose &lt;strong&gt;Delete account&lt;/strong&gt;. It cannot be undone."
+                    data-es="Puedes eliminar tu cuenta y todo lo asociado en cualquier momento: abre el panel de cuenta (tu avatar, arriba a la derecha) y elige &lt;strong&gt;Borrar cuenta&lt;/strong&gt;. No se puede deshacer.">
+                    Puedes eliminar tu cuenta y todo lo asociado en cualquier momento: abre el panel de cuenta (tu avatar, arriba a la derecha) y elige <strong>Borrar cuenta</strong>. No se puede deshacer.</p>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="6. Educational use only" data-es="6. Solo con fines educativos">6. Solo con fines educativos</h2>
+                <p data-en="Everything on this domain is provided for learning and for authorised security testing practice. Using these techniques against systems you don't own, or don't have explicit permission to test, is prohibited."
+                    data-es="Todo lo que hay en este dominio se ofrece para aprender y para practicar pruebas de seguridad autorizadas. Está prohibido usar estas técnicas contra sistemas que no sean tuyos o para los que no tengas permiso explícito.">
+                    Todo lo que hay en este dominio se ofrece para aprender y para practicar pruebas de seguridad autorizadas. Está prohibido usar estas técnicas contra sistemas que no sean tuyos o para los que no tengas permiso explícito.</p>
+            </section>
+
+            <section class="privacy-section">
+                <h2 data-en="7. Contact" data-es="7. Contacto">7. Contacto</h2>
+                <p><span data-en="For anything about privacy, write to us at" data-es="Para cualquier consulta sobre privacidad, escríbenos a">Para cualquier consulta sobre privacidad, escríbenos a</span> <a href="mailto:hola@breakerxfixer.online">hola@breakerxfixer.online</a>.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

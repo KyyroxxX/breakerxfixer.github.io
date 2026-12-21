@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ranking — Breaker x Fixer</title>
+    <meta name="description" content="Clasificación de Breaker x Fixer: puntos por retos CTF, rangos, temporadas y progreso en Learn. Mira en qué puesto vas.">
+    <link rel="canonical" href="https://breakerxfixer.online/leaderboard.html">
+    <meta property="og:title" content="Ranking — Breaker x Fixer">
+    <meta property="og:description" content="Puntos por retos CTF, rangos y temporadas.">
+    <meta property="og:url" content="https://breakerxfixer.online/leaderboard.html">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/leaderboard.css?v=3.0.0">
+</head>
+
+<body class="page-leaderboard">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main">
+        <header class="page-head">
+            <div class="container page-head__inner">
+                <p class="eyebrow" data-en="leaderboard" data-es="ranking">ranking</p>
+                <h1 id="lb-mega-title" data-en="Leaderboard" data-es="Ranking">Ranking</h1>
+                <p class="page-head__lead"
+                    data-en="Your score is the sum of the points of the CTF challenges you have solved. Click a player to see their profile."
+                    data-es="Tu puntuación es la suma de los puntos de los retos CTF que has resuelto. Pulsa en un jugador para ver su perfil.">
+                    Tu puntuación es la suma de los puntos de los retos CTF que has resuelto. Pulsa en un jugador para ver su perfil.</p>
+                <p class="page-head__meta">
+                    <span><span data-en="season" data-es="temporada">temporada</span> <b id="lb-hero-season-name">GLOBAL</b></span>
+                </p>
+            </div>
+        </header>
+
+    <div class="container page-body lb-wrapper lb-page">
+        <div id="lb-v2-banner" class="lb-v2-banner" role="status" aria-live="polite"></div>
+        <div id="lb-ctf-stack">
+            <div class="lb-toolbar" role="search" aria-label="Filtros" data-en-label="Filters" data-es-label="Filtros">
+                <div class="search lb-toolbar__search">
+                    <input type="search" id="lb-search" class="input" autocomplete="off"
+                        data-en-placeholder="Search player or rank"
+                        data-es-placeholder="Buscar jugador o rango"
+                        placeholder="Buscar jugador o rango"
+                        aria-label="Buscar en el ranking" data-en-label="Search the leaderboard" data-es-label="Buscar en el ranking">
+                </div>
+                <label class="lb-toolbar__field"><span data-en="Season" data-es="Temporada">Temporada</span>
+                    <select id="lb-season-select" class="select">
+                        <option value="-1" data-en="ALL TIME" data-es="GLOBAL">GLOBAL</option>
+                    </select>
+                </label>
+                <label class="lb-toolbar__field"><span data-en="Category" data-es="Categoría">Categoría</span>
+                    <select id="lb-cat-filter" class="select">
+                        <option value="" data-en="All" data-es="Todas">Todas</option>
+                        <option value="Web">Web</option>
+                        <option value="Pwn">Pwn</option>
+                        <option value="Crypto">Crypto</option>
+                        <option value="Forensics">Forensics</option>
+                        <option value="Rev">Rev</option>
+                        <option value="OSINT">OSINT</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Misc">Misc</option>
+                        <option value="Programming">Programming</option>
+                    </select>
+                </label>
+                <label class="lb-toolbar__field"><span data-en="Difficulty" data-es="Dificultad">Dificultad</span>
+                    <select id="lb-diff-filter" class="select">
+                        <option value="" data-en="All" data-es="Todas">Todas</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                        <option value="Insane">Insane</option>
+                    </select>
+                </label>
+                <label class="lb-toolbar__field"><span data-en="Scope" data-es="Ámbito">Ámbito</span>
+                    <select id="lb-scope-select" class="select">
+                        <option value="global" data-en="Everyone" data-es="Todos">Todos</option>
+                        <option value="red" data-en="Red Team" data-es="Red Team">Red Team</option>
+                        <option value="blue" data-en="Blue Team" data-es="Blue Team">Blue Team</option>
+                        <option value="friends" data-en="Friends" data-es="Amigos">Amigos</option>
+                    </select>
+                </label>
+                <label class="lb-toolbar__field"><span data-en="View" data-es="Vista">Vista</span>
+                    <select id="lb-view-select" class="select">
+                        <option value="ctf" data-en="CTF" data-es="CTF">CTF</option>
+                        <option value="learn">Learn</option>
+                        <option value="clans" data-en="Clans" data-es="Clanes">Clanes</option>
+                    </select>
+                </label>
+                <button type="button" id="lb-my-position-btn" class="btn lb-toolbar__me">
+                    <span data-en="My position" data-es="Mi posición">Mi posición</span>
+                </button>
+            </div>
+            <nav id="lb-scope-tabs" hidden>
+                <button type="button" class="lb-tab-btn is-active" data-scope="global">Global</button>
+                <button type="button" class="lb-tab-btn" data-scope="red">Red Team</button>
+                <button type="button" class="lb-tab-btn" data-scope="blue">Blue Team</button>
+                <button type="button" class="lb-tab-btn" data-scope="friends">Friends</button>
+            </nav>
+            <nav id="lb-view-tabs" hidden>
+                <button type="button" class="lb-tab-btn is-active" data-view="ctf">CTF</button>
+                <button type="button" class="lb-tab-btn" data-view="learn">Learn</button>
+                <button type="button" class="lb-tab-btn" data-view="clans">Clans</button>
+            </nav>
+            <div id="lb-filter-banner" class="lb-filter-banner" style="display: none;" data-en="Filter active — podium hidden. Matches below." data-es="Filtro activo — podio oculto. Coincidencias abajo.">Filter active — podium hidden. Matches below.</div>
+
+            <div class="podium" id="lb-podium"></div>
+
+            <div class="lb-table-staff-stack">
+            <div class="lb-table-wrapper">
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th data-en="Player" data-es="Jugador">Jugador</th>
+                            <th data-en="Rank" data-es="Rango">Rango</th>
+                            <th data-en="PTS" data-es="PTS">PTS</th>
+                            <th data-en="Flags" data-es="Flags">Flags</th>
+                            <th title="Momentum (solves in last 14 days)"><span class="bxf-ico bxf-ico--bolt bxf-ico--th" aria-hidden="true"></span></th>
+                            <th data-en="Δ" data-es="Δ">Δ</th>
+                            <th class="lb-bar-cell" data-en="vs #1" data-es="vs #1">vs #1</th>
+                            <th data-en="Social" data-es="Social">Social</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <tr><td colspan="9" class="lb-loading">Cargando…</td></tr>
+                    </tbody>
+                </table>
+                <nav class="lb-table-pager" id="lb-table-pager" hidden aria-label="Pagination"></nav>
+            </div>
+
+            <aside class="lb-support-aside" id="lb-support-aside" aria-label="Support staff">
+                <div class="lb-admin-support lb-admin-support--side">
+                    <div class="lb-support-aside__cap">
+                        <span class="lb-support-aside__label" data-en="STAFF" data-es="STAFF">STAFF</span>
+                    </div>
+                    <p class="lb-admin-support-lead" data-en="Admins do not compete in the public ranking. Open a profile from the list." data-es="Los admins no compiten en el ranking público. Abre un perfil desde la lista.">Los admins no compiten en el ranking público. Abre un perfil desde la lista.</p>
+                    <div class="lb-admin-support-list-scroll">
+                        <div id="lb-admin-support-list"></div>
+                    </div>
+                </div>
+            </aside>
+
+            <aside class="lb-support-aside lb-beta-aside" id="lb-beta-aside" aria-label="Beta testers">
+                <div class="lb-admin-support lb-admin-support--side lb-admin-support--beta">
+                    <div class="lb-support-aside__cap">
+                        <span class="lb-support-aside__label lb-support-aside__label--beta" data-en="BETA TESTERS" data-es="BETA TESTERS">BETA TESTERS</span>
+                    </div>
+                    <p class="lb-admin-support-lead" data-en="Early access testers helping shape the platform." data-es="Testers de acceso anticipado que ayudan a mejorar la plataforma.">Testers de acceso anticipado que ayudan a mejorar la plataforma.</p>
+                    <div class="lb-admin-support-list-scroll">
+                        <div id="lb-beta-testers-list"></div>
+                    </div>
+                </div>
+            </aside>
+
+            </div>
+
+        <div class="lb-post-rank" id="lb-post-rank">
+            <div class="lb-meta-row" id="lb-meta-row">
+                <div class="lb-rivalry" id="lb-rivalry" hidden>
+                    <h4 data-en="Rivalries" data-es="Rivalidades">Rivalries</h4>
+                    <div class="lb-rivalry__line" id="lb-rivalry-body"></div>
+                </div>
+                <div class="lb-next-rank" id="lb-next-rank" hidden>
+                    <h4 data-en="Next rank" data-es="Siguiente rango">Next rank</h4>
+                    <div id="lb-next-rank-body"></div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <section id="lb-learn-dashboard" class="lb-alt-panel" hidden>
+            <h2 data-en="Learn track (local)" data-es="Ruta Learn (local)">Learn track (local)</h2>
+            <p data-en="Learn progress is stored per browser — it does not affect CTF points. Use it to train before hitting the grid." data-es="El progreso Learn se guarda por navegador: no suma PTS CTF. Úsalo para entrenar antes del grid.">Learn progress is stored per browser — it does not affect CTF points. Use it to train before hitting the grid.</p>
+            <div class="lb-learn-bars" id="lb-learn-bars-root"></div>
+        </section>
+
+        <section id="lb-clans-dashboard" class="lb-alt-panel lb-clans-panel" hidden>
+            <div class="lb-clans-head">
+                <h2 data-en="Squads" data-es="Escuadras">Escuadras</h2>
+                <p class="lb-clans-lead"
+                    data-en="Combined CTF points of all members. One squad per account · max 8 operators · invite by username."
+                    data-es="PTS CTF combinados de los miembros. Una escuadra por cuenta · máx. 8 operadores · invitación por usuario.">
+                    PTS CTF combinados de los miembros. Una escuadra por cuenta · máx. 8 operadores · invitación por usuario.
+                </p>
+            </div>
+            <div id="lb-clans-root" class="lb-clans-root"></div>
+        </section>
+    </div>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

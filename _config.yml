@@ -1,0 +1,31 @@
+title: Breaker x Fixer
+description: Laboratorio de ciberseguridad con retos CTF, lecciones de Linux y Bash, writeups y ranking.
+url: https://breakerxfixer.online
+
+# Lo que no debe publicarse en GitHub Pages: código de servidor, SQL, herramientas y dependencias.
+exclude:
+  - node_modules
+  - supabase
+  - scripts
+  - _partials
+  - README.md
+  - vendor
+  - .sass-cache
+  - .jekyll-cache
+  - Gemfile
+  - Gemfile.lock
+  - package-lock.json
+
+future: true
+
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:name/
+
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge

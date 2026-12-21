@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Breaker x Fixer — laboratorio de ciberseguridad: CTF, Linux y Bash</title>
+    <meta name="description" content="Practica ciberseguridad rompiendo y arreglando: 44 retos CTF, 82 lecciones de Linux y Bash con terminal en el navegador, writeups y ranking. Gratis y sin email.">
+    <link rel="canonical" href="https://breakerxfixer.online/">
+    <meta property="og:title" content="Breaker x Fixer — laboratorio de ciberseguridad">
+    <meta property="og:description" content="Retos CTF, lecciones de Linux y Bash con terminal en el navegador, writeups y ranking.">
+    <meta property="og:url" content="https://breakerxfixer.online/">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/home.css?v=3.0.0">
+    <script src="/js/home-terminal.js?v=3.0.0" defer></script>
+</head>
+
+<body class="page-home">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main">
+        <section class="home-hero">
+            <div class="container home-hero__grid">
+                <div class="home-hero__copy">
+                    <p class="eyebrow">breaking things just to fix it</p>
+                    <h1 data-en="Break things.&lt;br&gt;&lt;em&gt;Learn to fix them.&lt;/em&gt;" data-es="Rompe cosas.&lt;br&gt;&lt;em&gt;Aprende a arreglarlas.&lt;/em&gt;">Rompe cosas.<br><em>Aprende a arreglarlas.</em></h1>
+                    <p class="home-hero__lead"
+                        data-en="A cybersecurity lab to practise for real: CTF challenges, Linux and Bash lessons with a terminal in your browser, writeups and a leaderboard to measure yourself."
+                        data-es="Un laboratorio de ciberseguridad para practicar de verdad: retos CTF, lecciones de Linux y Bash con terminal en el navegador, writeups y un ranking para medirte.">
+                        Un laboratorio de ciberseguridad para practicar de verdad: retos CTF, lecciones de Linux y Bash con terminal en el navegador, writeups y un ranking para medirte.
+                    </p>
+                    <div class="home-hero__actions">
+                        <a class="btn btn--primary" href="/ctf.html" data-en="Start with a challenge" data-es="Empezar con un reto">Empezar con un reto</a>
+                        <a class="btn" href="/terminal.html" data-en="Open the terminal" data-es="Abrir la terminal">Abrir la terminal</a>
+                    </div>
+                    <dl class="home-hero__facts">
+                        <div><dt data-en="CTF challenges" data-es="retos CTF">retos CTF</dt><dd>44</dd></div>
+                        <div><dt data-en="Linux &amp; Bash lessons" data-es="lecciones de Linux y Bash">lecciones de Linux y Bash</dt><dd>82</dd></div>
+                        <div><dt data-en="to sign up" data-es="para registrarte">para registrarte</dt><dd data-en="no email" data-es="sin email">sin email</dd></div>
+                    </dl>
+                </div>
+
+                <div class="term home-hero__term" aria-hidden="true">
+                    <div class="term__bar"><span class="term__dots"><i></i><i></i><i></i></span>kyrox@bxf: ~/htb/keeper</div>
+<pre class="term__body" id="hero-term"><span class="p">kyrox@bxf</span> <span class="dim">~</span> $ <span class="c">nmap -sC -sV -p- --min-rate 5000 10.10.11.227</span>
+<span class="dim">PORT   STATE SERVICE VERSION</span>
+22/tcp <span class="ok">open</span>  ssh     OpenSSH 8.9p1
+80/tcp <span class="ok">open</span>  http    nginx 1.18.0
+
+<span class="p">kyrox@bxf</span> <span class="dim">~</span> $ <span class="c">submit bxf{…}</span>
+<span class="ok">✓ flag correcta</span>  +75 pts
+
+<span class="p">kyrox@bxf</span> <span class="dim">~</span> $ <span class="term__cursor"></span></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section home-tracks" aria-labelledby="tracks-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow" data-en="two tracks" data-es="dos caminos">dos caminos</p>
+                    <h2 id="tracks-title" data-en="Attack to understand. Defend to learn." data-es="Ataca para entender. Defiende para aprender.">Ataca para entender. Defiende para aprender.</h2>
+                    <p data-en="The platform is split into two tracks that feed the same profile and the same leaderboard. Start with whichever you like."
+                        data-es="La plataforma se divide en dos caminos que suman al mismo perfil y al mismo ranking. Empieza por el que más te apetezca.">
+                        La plataforma se divide en dos caminos que suman al mismo perfil y al mismo ranking. Empieza por el que más te apetezca.</p>
+                </div>
+
+                <div class="home-tracks__grid">
+                    <article class="track is-breaker">
+                        <div class="track__art"><img src="/images/redT.png" alt="" width="366" height="545" loading="lazy" decoding="async"></div>
+                        <div class="track__body">
+                            <p class="eyebrow" data-en="breaker · offensive" data-es="breaker · ofensivo">breaker · ofensivo</p>
+                            <h3 data-en="Find the flaw before anyone else" data-es="Encuentra el fallo antes que nadie">Encuentra el fallo antes que nadie</h3>
+                            <p data-en="44 challenges across web, pwn, crypto, forensics, reversing, OSINT, hardware and programming. Flags are checked on the server and every solve adds points."
+                                data-es="44 retos de web, pwn, cripto, forense, reversing, OSINT, hardware y programación. Las flags se validan en el servidor y cada reto resuelto suma puntos.">
+                                44 retos de web, pwn, cripto, forense, reversing, OSINT, hardware y programación. Las flags se validan en el servidor y cada reto resuelto suma puntos.</p>
+                            <ul class="track__list">
+                                <li data-en="12 easy challenges to get started" data-es="12 retos fáciles para arrancar">12 retos fáciles para arrancar</li>
+                                <li data-en="First blood for whoever solves first" data-es="First blood para quien resuelve primero">First blood para quien resuelve primero</li>
+                                <li data-en="Writeups to learn from each machine" data-es="Writeups para aprender de cada máquina">Writeups para aprender de cada máquina</li>
+                            </ul>
+                            <div class="track__actions">
+                                <a class="btn btn--tone" href="/ctf.html" data-en="See the challenges" data-es="Ver los retos">Ver los retos</a>
+                                <a class="link-arrow" href="/writeups.html">Writeups</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="track is-fixer">
+                        <div class="track__art"><img src="/images/blueT.png" alt="" width="366" height="545" loading="lazy" decoding="async"></div>
+                        <div class="track__body">
+                            <p class="eyebrow" data-en="fixer · defensive" data-es="fixer · defensivo">fixer · defensivo</p>
+                            <h3 data-en="Understand the system you defend" data-es="Entiende el sistema que defiendes">Entiende el sistema que defiendes</h3>
+                            <p data-en="82 short lessons: 32 on Linux and 50 on Bash. Each one is solved in a terminal inside the browser and checks itself, nothing to install."
+                                data-es="82 lecciones cortas: 32 de Linux y 50 de Bash. Cada una se resuelve en una terminal dentro del navegador y se comprueba sola, sin instalar nada.">
+                                82 lecciones cortas: 32 de Linux y 50 de Bash. Cada una se resuelve en una terminal dentro del navegador y se comprueba sola, sin instalar nada.</p>
+                            <ul class="track__list">
+                                <li data-en="From your first &lt;code&gt;ls&lt;/code&gt; to full scripts" data-es="Del primer &lt;code&gt;ls&lt;/code&gt; a scripts completos">Del primer <code>ls</code> a scripts completos</li>
+                                <li data-en="Eight levels, at your own pace" data-es="Ocho niveles, a tu ritmo">Ocho niveles, a tu ritmo</li>
+                                <li data-en="Bash contests to compete in class" data-es="Concursos de Bash para competir en clase">Concursos de Bash para competir en clase</li>
+                            </ul>
+                            <div class="track__actions">
+                                <a class="btn btn--tone" href="/learn.html" data-en="Go to Learn" data-es="Ir a Learn">Ir a Learn</a>
+                                <a class="link-arrow" href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="inside-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow" data-en="what's inside" data-es="qué hay dentro">qué hay dentro</p>
+                    <h2 id="inside-title" data-en="Everything in one place" data-es="Todo en un mismo sitio">Todo en un mismo sitio</h2>
+                </div>
+
+                <ol class="home-map">
+                    <li>
+                        <a class="home-map__item" href="/ctf.html">
+                            <span class="home-map__n">01</span>
+                            <h3>CTF</h3>
+                            <p data-en="Challenges by category and difficulty, with search and filters." data-es="Retos por categoría y dificultad, con buscador y filtros.">Retos por categoría y dificultad, con buscador y filtros.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="home-map__item" href="/learn.html">
+                            <span class="home-map__n">02</span>
+                            <h3>Learn</h3>
+                            <p data-en="Guided Linux and Bash lessons with automatic checking." data-es="Lecciones guiadas de Linux y Bash con comprobación automática.">Lecciones guiadas de Linux y Bash con comprobación automática.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="home-map__item" href="/terminal.html">
+                            <span class="home-map__n">03</span>
+                            <h3>Terminal</h3>
+                            <p data-en="A shell in the browser with files, curl, hashes and editors." data-es="Una shell en el navegador con archivos, curl, hashes y editores.">Una shell en el navegador con archivos, curl, hashes y editores.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="home-map__item" href="/writeups.html">
+                            <span class="home-map__n">04</span>
+                            <h3>Writeups</h3>
+                            <p data-en="Machines solved step by step, ours and the community's." data-es="Máquinas resueltas paso a paso, nuestras y de la comunidad.">Máquinas resueltas paso a paso, nuestras y de la comunidad.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="home-map__item" href="/contests.html">
+                            <span class="home-map__n">05</span>
+                            <h3 data-en="Contests" data-es="Concursos">Concursos</h3>
+                            <p data-en="Timed Bash scripting events with their own ranking." data-es="Pruebas de scripting en Bash con tiempo y ranking propio.">Pruebas de scripting en Bash con tiempo y ranking propio.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="home-map__item" href="/leaderboard.html">
+                            <span class="home-map__n">06</span>
+                            <h3 data-en="Leaderboard" data-es="Ranking">Ranking</h3>
+                            <p data-en="Points, ranks and seasons. See where you stand." data-es="Puntos, rangos y temporadas. Mira en qué puesto vas.">Puntos, rangos y temporadas. Mira en qué puesto vas.</p>
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section home-team" aria-labelledby="team-title">
+            <div class="container home-team__grid">
+                <div>
+                    <p class="eyebrow" data-en="who's behind it" data-es="quién está detrás">quién está detrás</p>
+                    <h2 id="team-title" data-en="A one-person project, built by learning" data-es="Un proyecto personal, hecho aprendiendo">Un proyecto personal, hecho aprendiendo</h2>
+                    <p class="muted" data-en="Breaker x Fixer is designed, built and maintained by Kyrox, an ASIR student with the eJPTv2 certification."
+                        data-es="Breaker x Fixer lo diseña, lo construye y lo mantiene Kyrox, estudiante de ASIR con la certificación eJPTv2.">
+                        Breaker x Fixer lo diseña, lo construye y lo mantiene Kyrox, estudiante de ASIR con la certificación eJPTv2.</p>
+                    <a class="link-arrow" href="/aboutus.html" data-en="About the project" data-es="Sobre el proyecto">Sobre el proyecto</a>
+                </div>
+                <ul class="home-team__people">
+                    <li><img src="/images/kyrox.png" alt="" width="64" height="64" loading="lazy"><span><b>Kyrox</b><small data-en="author · ASIR · eJPTv2" data-es="autor · ASIR · eJPTv2">autor · ASIR · eJPTv2</small></span><a class="link-arrow" href="https://i4mk1r0x.breakerxfixer.online/" target="_blank" rel="noopener">Portfolio</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section section--tight home-privacy">
+            <div class="container home-privacy__inner">
+                <div>
+                    <h2 data-en="An account is an alias and a password. That's it." data-es="Una cuenta es un alias y una contraseña. Nada más.">Una cuenta es un alias y una contraseña. Nada más.</h2>
+                    <p class="muted" data-en="We don't ask for your email or your name, and you can delete your account whenever you want." data-es="No pedimos email ni nombre, y puedes borrar tu cuenta cuando quieras.">No pedimos email ni nombre, y puedes borrar tu cuenta cuando quieras.</p>
+                </div>
+                <a class="btn" href="/privacy.html" data-en="Read the privacy policy" data-es="Leer la política de privacidad">Leer la política de privacidad</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

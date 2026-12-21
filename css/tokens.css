@@ -1,0 +1,123 @@
+/*
+ * Breaker x Fixer — tokens de diseño
+ * Única fuente de colores, tipografía, espaciado y radios.
+ * Paleta oscura de la familia Catppuccin Mocha: malva de marca,
+ * rojo para el track Breaker y azul para el track Fixer.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Superficies */
+  --bg: #0e0d14;
+  --bg-sunken: #0a0a0f;
+  --surface: #15141d;
+  --surface-2: #1c1b27;
+  --surface-3: #252333;
+  --line: #2a2838;
+  --line-strong: #3b384e;
+
+  /* Texto */
+  --text: #e7e5f2;
+  --text-2: #b3afc9;
+  --text-3: #8a86a2;
+
+  /* Marca y semántica */
+  --mauve: #cba6f7;
+  --mauve-dim: rgba(203, 166, 247, 0.14);
+  --pink: #f5c2e7;
+  --breaker: #f38ba8;
+  --breaker-dim: rgba(243, 139, 168, 0.13);
+  --fixer: #89b4fa;
+  --fixer-dim: rgba(137, 180, 250, 0.13);
+  --green: #a6e3a1;
+  --green-dim: rgba(166, 227, 161, 0.13);
+  --yellow: #f9e2af;
+  --yellow-dim: rgba(249, 226, 175, 0.13);
+  --peach: #fab387;
+  --teal: #94e2d5;
+  --on-accent: #17131f;
+
+  /* Tipografía */
+  --font-sans: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-3xl: clamp(2.1rem, 1.5rem + 3vw, 3.5rem);
+
+  /* Espaciado */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.5);
+
+  /* Layout */
+  --page-width: 1120px;
+  --page-pad: clamp(1rem, 4vw, 2rem);
+  --header-h: 60px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+
+  /* Capas */
+  --z-header: 100;
+  --z-float: 500;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
+
+  /*
+   * Alias de compatibilidad: nombres que siguen usando las hojas de
+   * componentes heredadas (leaderboard, concursos, learn, social…).
+   * No usar en código nuevo.
+   */
+  --accent: var(--mauve);
+  --accent-glow: rgba(203, 166, 247, 0.35);
+  --accent-secondary: var(--pink);
+  --bg-dark: var(--bg);
+  --bg-glass: var(--surface);
+  --border-dim: var(--line);
+  --border-glow: var(--line-strong);
+  --text-main: var(--text);
+  --text-dim: var(--text-2);
+  --text-muted: var(--text-3);
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --bxf-page-fill: var(--bg);
+  --bxf-page-background: var(--bg);
+  --bxf-mauve: var(--mauve);
+  --bxf-green: var(--green);
+  --bxf-teal: var(--teal);
+  --bxf-radius-sm: var(--radius-sm);
+  --bxf-radius-md: var(--radius);
+  --bxf-radius-lg: var(--radius-lg);
+  --bxf-radius-full: var(--radius-full);
+  --bxf-ease-out: var(--ease);
+  --bxf-mega-title-gradient: none;
+  --bxf-mega-title-filter: none;
+  --bxf-section-title-filter: none;
+  --bxf-gradient-text: none;
+  --bxf-shadow-inset: none;
+  --bxf-panel-depth: none;
+  --bxf-aurora-north: none;
+  --bxf-aurora-east: none;
+  --bxf-aurora-mauve-floor: none;
+}
