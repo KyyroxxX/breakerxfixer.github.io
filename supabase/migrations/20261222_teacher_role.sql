@@ -32,7 +32,8 @@ AS $$
 DECLARE
   v_id UUID;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.is_admin() THEN RAISE EXCEPTION 'FORBIDDEN'; END IF;
+  -- Desde el editor SQL no hay rol de API (auth.role() es NULL). Por la API solo un admin.
+  IF auth.role() IS NOT NULL AND NOT public.is_admin() THEN RAISE EXCEPTION 'FORBIDDEN'; END IF;
   SELECT id INTO v_id FROM public.profiles WHERE lower(username) = lower(p_username) LIMIT 1;
   IF v_id IS NULL THEN RETURN 'USER_NOT_FOUND'; END IF;
   INSERT INTO public.teacher_users (user_id, display_name) VALUES (v_id, p_display_name)
@@ -40,7 +41,7 @@ BEGIN
   RETURN 'OK';
 END;
 $$;
-REVOKE ALL ON FUNCTION public.grant_teacher(TEXT, TEXT) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.grant_teacher(TEXT, TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.grant_teacher(TEXT, TEXT) TO authenticated;
 
 -- Plantillas: un concurso marcado como plantilla se puede clonar.
