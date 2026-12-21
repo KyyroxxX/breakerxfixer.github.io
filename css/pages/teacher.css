@@ -1,0 +1,243 @@
+/* Panel del profesor (js/teacher.js) */
+
+.page-teacher {
+  --tone: var(--fixer);
+  --tone-dim: var(--fixer-dim);
+}
+
+.teacher-form {
+  margin-bottom: var(--sp-7);
+}
+
+.teacher-form h2,
+.teacher-list h2 {
+  font-size: var(--fs-xl);
+}
+
+.teacher-form form {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-4);
+}
+
+.teacher-form__group {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.teacher-form__group legend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.teacher-form .field > span small,
+.teacher-check small {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.teacher-form__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.teacher-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--sp-3);
+}
+
+.teacher-template {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  cursor: pointer;
+}
+
+.teacher-template input {
+  position: absolute;
+  opacity: 0;
+}
+
+.teacher-template:has(input:checked) {
+  border-color: var(--tone);
+  background: var(--tone-dim);
+}
+
+.teacher-template:has(input:focus-visible) {
+  outline: 2px solid var(--mauve);
+  outline-offset: 2px;
+}
+
+.teacher-template b {
+  font-weight: 600;
+}
+
+.teacher-template span {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.teacher-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-3);
+}
+
+.chip-btn {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.chip-btn:hover {
+  border-color: var(--tone);
+  color: var(--text);
+}
+
+.teacher-summary {
+  min-height: 1.5em;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.teacher-summary.is-error,
+.teacher-feedback.is-error {
+  color: var(--breaker);
+}
+
+.teacher-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.teacher-check input {
+  margin-top: 0.3em;
+  accent-color: var(--mauve);
+}
+
+.teacher-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.teacher-feedback {
+  margin-right: auto;
+  font-size: var(--fs-sm);
+  color: var(--green);
+}
+
+.teacher-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+
+.teacher-contest {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.teacher-contest + .teacher-contest {
+  margin-top: var(--sp-3);
+}
+
+.teacher-contest__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.teacher-contest__top h3 {
+  margin-right: auto;
+  font-size: var(--fs-lg);
+}
+
+.teacher-contest__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.teacher-contest__meta b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.teacher-contest__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.teacher-contest__edit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.teacher-status--live {
+  --chip-fg: var(--green);
+  --chip-bg: var(--green-dim);
+}
+
+.teacher-status--soon {
+  --chip-fg: var(--yellow);
+  --chip-bg: var(--yellow-dim);
+}
+
+.teacher-empty {
+  padding: var(--sp-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-3);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .teacher-form__row,
+  .teacher-contest__edit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .teacher-form__actions .btn {
+    width: 100%;
+  }
+}

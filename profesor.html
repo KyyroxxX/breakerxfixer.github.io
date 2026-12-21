@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel del profesor — Breaker x Fixer</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/teacher.css?v=3.0.0">
+    <script src="/js/teacher.js?v=3.0.0" defer></script>
+</head>
+
+<body class="page-teacher">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main">
+        <header class="page-head is-fixer">
+            <div class="container page-head__inner">
+                <p class="eyebrow">profesor</p>
+                <h1>Panel del profesor</h1>
+                <p class="page-head__lead">Crea un concurso a partir de una plantilla, ponle fecha y hora, y comparte el enlace con la clase.</p>
+            </div>
+        </header>
+
+        <div class="container page-body">
+            <p class="note" id="teacher-gate">Comprobando permisos…</p>
+
+            <div id="teacher-app" hidden>
+                <section class="card teacher-form" aria-labelledby="teacher-new-title">
+                    <h2 id="teacher-new-title">Nuevo concurso</h2>
+                    <form id="teacher-create-form" novalidate>
+                        <fieldset class="teacher-form__group">
+                            <legend>1. Plantilla</legend>
+                            <div class="teacher-templates" id="teacher-templates"></div>
+                        </fieldset>
+
+                        <fieldset class="teacher-form__group">
+                            <legend>2. Cuándo</legend>
+                            <div class="teacher-form__row">
+                                <label class="field"><span>Día</span>
+                                    <input class="input" type="date" id="t-date" required></label>
+                                <label class="field"><span>Hora de inicio</span>
+                                    <input class="input" type="time" id="t-start" required></label>
+                                <label class="field"><span>Hora de fin</span>
+                                    <input class="input" type="time" id="t-end" required></label>
+                            </div>
+                            <div class="teacher-quick" role="group" aria-label="Duración">
+                                <span>Duración:</span>
+                                <button type="button" class="chip-btn" data-minutes="50">50 min</button>
+                                <button type="button" class="chip-btn" data-minutes="60">1 h</button>
+                                <button type="button" class="chip-btn" data-minutes="110">1 h 50</button>
+                                <button type="button" class="chip-btn" data-minutes="120">2 h</button>
+                                <button type="button" class="chip-btn" data-start-now>Empezar ahora</button>
+                            </div>
+                            <p class="teacher-summary" id="t-summary" aria-live="polite"></p>
+                        </fieldset>
+
+                        <fieldset class="teacher-form__group">
+                            <legend>3. Detalles</legend>
+                            <label class="field"><span>Título</span>
+                                <input class="input" type="text" id="t-title" maxlength="120" required></label>
+                            <label class="field"><span>Descripción para la clase <small>(opcional: si la dejas vacía se usa la de la plantilla)</small></span>
+                                <textarea class="textarea" id="t-desc" rows="3" maxlength="2000"></textarea></label>
+                            <label class="teacher-check">
+                                <input type="checkbox" id="t-internal">
+                                <span>Solo para cuentas de prueba <small>(no aparece en la lista pública)</small></span>
+                            </label>
+                        </fieldset>
+
+                        <div class="teacher-form__actions">
+                            <p class="teacher-feedback" id="t-feedback" aria-live="polite"></p>
+                            <button type="submit" class="btn btn--primary" id="t-submit">Crear concurso</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="teacher-list" aria-labelledby="teacher-list-title">
+                    <div class="teacher-list__head">
+                        <h2 id="teacher-list-title">Mis concursos</h2>
+                        <button type="button" class="btn btn--quiet btn--sm" id="teacher-refresh">Actualizar</button>
+                    </div>
+                    <div id="teacher-contests"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

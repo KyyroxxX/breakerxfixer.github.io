@@ -312,6 +312,26 @@ document.addEventListener("DOMContentLoaded", () => {
             adminLink.remove();
         }
 
+        // Enlace al panel del profesor (si la migración del rol está aplicada).
+        let isTeacher = false;
+        if (session && supabase) {
+            try {
+                const { data: ok, error } = await supabase.rpc('is_teacher');
+                isTeacher = !error && !!ok;
+            } catch (_) {
+                isTeacher = false;
+            }
+        }
+        let teacherLink = nav.querySelector('a[href="/profesor.html"]');
+        if (isTeacher && !teacherLink) {
+            teacherLink = document.createElement('a');
+            teacherLink.href = '/profesor.html';
+            teacherLink.textContent = 'Profesor';
+            nav.insertBefore(teacherLink, nav.querySelector('.site-nav__terminal'));
+        } else if (!isTeacher && teacherLink) {
+            teacherLink.remove();
+        }
+
         markActiveNavLink(nav);
     };
 

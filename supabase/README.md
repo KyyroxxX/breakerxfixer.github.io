@@ -65,3 +65,26 @@ UPDATE contests SET integrity_mode = 'flag' WHERE id = '<uuid>';   -- solo marca
   con su evidencia para que un admin pueda levantarlas.
 - Cada revisión envía los scripts de ese reto a la API de Claude y tiene coste;
   hay un límite de una revisión cada 20 segundos por participante y reto.
+
+# Rol de profesor
+
+`migrations/20261222_teacher_role.sql` añade un rol que puede crear y gestionar
+sus propios concursos desde `/profesor.html`, sin ser administrador.
+**Sin desplegar ni probar contra el proyecto real.**
+
+1. Pega la migración en el editor SQL de Supabase y ejecútala. Marca como
+   plantilla el concurso «Concurso Bash Scripting» más reciente.
+2. El profesor se registra en la web como cualquier usuario (alias y contraseña
+   que elija él).
+3. Dale el rol por su alias:
+
+```sql
+SELECT public.grant_teacher('pgaleote', 'Pedro Galeote');
+```
+
+Añadir más plantillas: `UPDATE contests SET is_template = TRUE, template_label = 'Nombre' WHERE id = '<uuid>';`
+
+Crear un concurso clona la plantilla con sus retos y sus validadores. Comprueba
+el primer concurso clonado con una cuenta de prueba antes de usarlo en clase:
+la terminal decide qué validador local aplicar mirando el título y los códigos
+de reto (Q01, Q02…), así que conviene mantener «Bash Scripting» en el título.
