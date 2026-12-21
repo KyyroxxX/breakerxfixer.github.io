@@ -10,7 +10,7 @@ $mime = @{
   '.txt' = 'text/plain; charset=utf-8'; '.md' = 'text/markdown; charset=utf-8'; '.svg' = 'image/svg+xml'
   '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.gif' = 'image/gif'; '.webp' = 'image/webp'
   '.ico' = 'image/x-icon'; '.woff' = 'font/woff'; '.woff2' = 'font/woff2'; '.ttf' = 'font/ttf'; '.otf' = 'font/otf'
-  '.wav' = 'audio/wav'; '.webmanifest' = 'application/manifest+json'
+  '.wav' = 'audio/wav'; '.webmanifest' = 'application/manifest+json'; '.wasm' = 'application/wasm'
 }
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $listener = New-Object System.Net.HttpListener

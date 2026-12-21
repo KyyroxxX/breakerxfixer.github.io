@@ -1,0 +1,139 @@
+/* Linux real en el navegador (js/linux-vm.js) */
+
+.vm {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.vm__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 2.8rem;
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.vm__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.vm__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.vm__dots i:first-child {
+  background: var(--breaker);
+}
+
+.vm__dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.vm__dots i:nth-child(3) {
+  background: var(--green);
+}
+
+.vm__title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.vm__status {
+  margin-right: auto;
+  color: var(--text-3);
+}
+
+.vm__status[data-state='booting'] {
+  color: var(--yellow);
+}
+
+.vm__status[data-state='ready'] {
+  color: var(--green);
+}
+
+.vm__status[data-state='error'] {
+  color: var(--breaker);
+}
+
+.vm__screen {
+  height: min(68vh, 34rem);
+  min-height: 20rem;
+}
+
+.vm__intro {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--sp-4);
+  height: 100%;
+  padding: var(--sp-5);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.vm__term {
+  height: 100%;
+  padding: var(--sp-3);
+}
+
+.vm:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.vm:fullscreen .vm__screen {
+  flex: 1;
+  height: auto;
+}
+
+.vm-notes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.vm-notes li {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  padding-top: var(--sp-3);
+  border-top: 2px solid var(--line-strong);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.vm-notes b {
+  color: var(--text);
+  font-size: var(--fs-md);
+}
+
+@media (max-width: 900px) {
+  .vm-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .vm-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vm__title {
+    display: none;
+  }
+}
