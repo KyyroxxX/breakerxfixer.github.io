@@ -1,11 +1,11 @@
 /*
  * Linux real en el navegador (linux.html).
- * Arranca una imagen Buildroot con el emulador v86 (vendor/v86) y conecta su
+ * Arranca una imagen Buildroot con el emulador v86 (assets/v86) y conecta su
  * puerto serie a xterm.js. Todo se ejecuta en la pestaña: no hay servidor ni red.
  * El emulador solo se descarga cuando el usuario pulsa «Arrancar Linux».
  */
 (function () {
-    const V86_DIR = '/vendor/v86/';
+    const V86_DIR = '/assets/v86/';
     const startBtn = document.getElementById('vm-start');
     const restartBtn = document.getElementById('vm-restart');
     const fullscreenBtn = document.getElementById('vm-fullscreen');

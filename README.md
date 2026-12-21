@@ -99,7 +99,7 @@ y abre `http://localhost:8090`. El servidor reenvía `/__supabase/` al proyecto 
 | `main.js` | Idioma, sesión, panel de cuenta, ranking y perfiles |
 | `js/` | CTF, concursos, writeups de la comunidad, administración, terminal animada de la portada y editor del modo concurso |
 | `terminal.html` | Terminal de práctica en el navegador (xterm.js), la que valida Learn y concursos |
-| `linux.html`, `vendor/v86/` | Linux real en el navegador con el emulador v86 |
+| `linux.html`, `assets/v86/` | Linux real en el navegador con el emulador v86 |
 | `_writeups/`, `_layouts/` | Writeups en Markdown y su plantilla (Jekyll) |
 | `supabase/` | Migración y Edge Function de la revisión de integridad de concursos. No se publica |
 
