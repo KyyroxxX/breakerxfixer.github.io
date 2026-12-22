@@ -1,5 +1,5 @@
 # Supabase pausa los proyectos gratuitos tras una semana sin actividad.
-# Este flujo hace dos consultas de solo lectura cada 12 horas para que la base
+# Este flujo hace dos consultas de solo lectura cada 6 horas para que la base
 # de datos de la web no llegue a pausarse.
 #
 # Usa la clave pública (anon) del proyecto, la misma que ya va en main.js.
