@@ -190,13 +190,31 @@
 
                 document.getElementById('ctf-modal-id').textContent = m.id;
                 document.getElementById('ctf-modal-title').textContent = title;
+                var isOnline = !!m.endpoint;
                 document.getElementById('ctf-modal-meta').innerHTML =
                     '<span class="badge points-badge">' + esc(m.points) + ' PTS</span>' +
                     '<span class="badge ' + esc(m.diffClass) + '">' + esc(lang === 'es' ? diffEs(m.difficulty) : m.difficulty) + '</span>' +
-                    '<span class="badge">' + esc(m.category) + '</span>';
+                    '<span class="badge">' + esc(m.category) + '</span>' +
+                    (isOnline ? '<span class="badge badge--online">' + (lang === 'es' ? 'ONLINE' : 'ONLINE') + '</span>' : '');
                 // Enunciado completo y pistas, que se despliegan de una en una.
                 const brief = (lang === 'es' ? m.briefES : m.briefEN) || desc;
                 const hints = (lang === 'es' ? m.hintsES : m.hintsEN) || [];
+                // Aviso destacado: los retos web se resuelven desde el equipo, no desde la terminal del navegador.
+                var noteEl = document.getElementById('ctf-modal-online');
+                if (!noteEl) {
+                    noteEl = document.createElement('div');
+                    noteEl.id = 'ctf-modal-online';
+                    noteEl.className = 'ctf-online-note';
+                    var desc0 = document.getElementById('ctf-modal-desc');
+                    desc0.parentNode.insertBefore(noteEl, desc0);
+                }
+                noteEl.hidden = !isOnline;
+                if (isOnline) {
+                    noteEl.innerHTML = '<strong>' + (lang === 'es' ? 'Reto online.' : 'Online challenge.') + '</strong> ' +
+                        (lang === 'es'
+                            ? 'Se resuelve desde tu equipo con curl o el navegador. La terminal del navegador no tiene internet, así que este reto no se hace desde ella.'
+                            : 'Solve it from your own machine with curl or the browser. The in-browser terminal has no internet, so this challenge is not done from it.');
+                }
                 document.getElementById('ctf-modal-desc').innerHTML = esc(brief);
                 document.getElementById('ctf-modal-ops').innerHTML = hints.length
                     ? '<div class="ctf-hints">' + hints.map(function (h, i) {
@@ -406,6 +424,7 @@
                                 '<span class="badge points-badge">' + esc(m.points) + ' PTS</span>' +
                                 '<span class="badge ' + esc(m.diffClass) + '" data-en="' + esc(m.difficulty) + '" data-es="' + esc(diffEs(m.difficulty)) + '">' + esc(m.difficulty) + '</span>' +
                                 '<span class="badge">' + esc(m.category) + '</span>' +
+                                (m.endpoint ? '<span class="badge badge--online">ONLINE</span>' : '') +
                                 '</div>' +
                                 '<p class="ctf-card-summary" data-en="' + esc(summaryEn) + '" data-es="' + esc(summaryEs) + '">' + esc(summaryEn) + '</p>' +
                                 '<div class="ctf-card-cta-row">' +
