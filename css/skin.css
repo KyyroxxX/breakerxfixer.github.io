@@ -3219,3 +3219,17 @@ body.page-ctf .ctf-online-note strong { color: var(--fixer); }
 }
 
 .labs__diff { flex: none; }
+
+/* Colocación explícita: la lección no depende de que el tirador exista
+   (JS antiguo en caché) para que la terminal caiga en su columna. */
+body.page-learn .ite-body > .ite-left { grid-column: 1; grid-row: 1; }
+body.page-learn .ite-body > .ite-resizer { grid-column: 2; grid-row: 1; }
+body.page-learn .ite-body > .ite-practice-column { grid-column: 3; grid-row: 1; }
+
+body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-column: 1; }
+
+@media (max-width: 900px) {
+  body.page-learn .ite-body > .ite-left { grid-column: 1; grid-row: 1; }
+  body.page-learn .ite-body > .ite-practice-column { grid-column: 1; grid-row: 2; }
+  body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-row: 1; }
+}
