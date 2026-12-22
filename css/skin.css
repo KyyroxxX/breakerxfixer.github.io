@@ -2621,6 +2621,14 @@ body.page-ctf #ctf-modal-desc {
   color: var(--text);
   font-size: var(--fs-md);
   line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* La primera línea de los retos web es el endpoint: se resalta como código */
+body.page-ctf #ctf-modal-desc::first-line {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--tone);
 }
 
 body.page-ctf .ctf-card-assets {

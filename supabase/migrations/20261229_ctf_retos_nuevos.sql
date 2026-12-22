@@ -1,0 +1,93 @@
+-- Retos CTF nuevos (segunda tanda): 20 con archivos (mas cripto, forense,
+-- estego, reversing, programacion, OSINT y hardware) y 18 web contra la API de
+-- practicas. Se anaden a los que ya hay; no se borra ni se cambia nada.
+-- De cada flag se guarda solo su hash SHA-256. Ejecutar una vez en el editor SQL.
+
+INSERT INTO public.challenges (id, title, category, difficulty, points, season_id, description_en, description_es) VALUES
+('C07', 'El espejo del abecedario', 'Crypto', 'Easy', 50, 0, 'El espejo del abecedario', 'El espejo del abecedario'),
+('C08', 'Rueda de 94', 'Crypto', 'Easy', 50, 0, 'Rueda de 94', 'Rueda de 94'),
+('C09', 'Puntos y rayas', 'Crypto', 'Easy', 50, 0, 'Puntos y rayas', 'Puntos y rayas'),
+('C10', 'Solo ceros y unos', 'Crypto', 'Easy', 50, 0, 'Solo ceros y unos', 'Solo ceros y unos'),
+('C11', 'La valla en zigzag', 'Crypto', 'Medium', 100, 0, 'La valla en zigzag', 'La valla en zigzag'),
+('C12', 'Clave de tres', 'Crypto', 'Hard', 200, 0, 'Clave de tres', 'Clave de tres'),
+('C13', 'Base32, no Base64', 'Crypto', 'Easy', 50, 0, 'Base32, no Base64', 'Base32, no Base64'),
+('F06', 'Comprimido a secas', 'Forensics', 'Easy', 50, 0, 'Comprimido a secas', 'Comprimido a secas'),
+('F07', 'Espacios que hablan', 'Forensics', 'Medium', 100, 0, 'Espacios que hablan', 'Espacios que hablan'),
+('F08', 'El bit mas bajo', 'Forensics', 'Hard', 200, 0, 'El bit mas bajo', 'El bit mas bajo'),
+('F09', 'El comentario de la foto', 'Forensics', 'Medium', 100, 0, 'El comentario de la foto', 'El comentario de la foto'),
+('F10', 'Cabeceras a trozos', 'Forensics', 'Medium', 100, 0, 'Cabeceras a trozos', 'Cabeceras a trozos'),
+('F11', 'Gzip por triplicado', 'Forensics', 'Easy', 50, 0, 'Gzip por triplicado', 'Gzip por triplicado'),
+('R04', 'La tabla delatora', 'Rev', 'Medium', 100, 0, 'La tabla delatora', 'La tabla delatora'),
+('P03', 'La salida mas corta', 'Programming', 'Hard', 200, 0, 'La salida mas corta', 'La salida mas corta'),
+('P04', 'Solo las que salieron bien', 'Programming', 'Easy', 50, 0, 'Solo las que salieron bien', 'Solo las que salieron bien'),
+('P05', 'La cuesta mas larga', 'Programming', 'Medium', 100, 0, 'La cuesta mas larga', 'La cuesta mas larga'),
+('P06', 'Correos del dominio', 'Programming', 'Medium', 100, 0, 'Correos del dominio', 'Correos del dominio'),
+('O01', 'El mismo de siempre', 'OSINT', 'Easy', 50, 0, 'El mismo de siempre', 'El mismo de siempre'),
+('H01', 'Escuchando el puerto serie', 'Hardware', 'Medium', 100, 0, 'Escuchando el puerto serie', 'Escuchando el puerto serie'),
+('W01', 'Puerta sin cartel', 'Web', 'Easy', 50, 0, 'Puerta sin cartel', 'Puerta sin cartel'),
+('W02', 'El numero que abre puertas', 'Web', 'Easy', 50, 0, 'El numero que abre puertas', 'El numero que abre puertas'),
+('W03', 'Portal solo para los de casa', 'Web', 'Easy', 50, 0, 'Portal solo para los de casa', 'Portal solo para los de casa'),
+('W04', 'Entrar sin contrasena', 'Web', 'Easy', 50, 0, 'Entrar sin contrasena', 'Entrar sin contrasena'),
+('W05', 'Subir por el arbol', 'Web', 'Medium', 100, 0, 'Subir por el arbol', 'Subir por el arbol'),
+('W06', 'Mas que un ping', 'Web', 'Medium', 100, 0, 'Mas que un ping', 'Mas que un ping'),
+('W07', 'El token debil', 'Web', 'Medium', 100, 0, 'El token debil', 'El token debil'),
+('W08', 'El metodo equivocado', 'Web', 'Easy', 50, 0, 'El metodo equivocado', 'El metodo equivocado'),
+('W09', 'Inyeccion con llaves', 'Web', 'Medium', 100, 0, 'Inyeccion con llaves', 'Inyeccion con llaves'),
+('W10', 'El recadero', 'Web', 'Hard', 200, 0, 'El recadero', 'El recadero'),
+('W11', 'Mas rapido que a mano', 'Web', 'Medium', 100, 0, 'Mas rapido que a mano', 'Mas rapido que a mano'),
+('W12', 'Lo que se pide no mirar', 'Web', 'Easy', 50, 0, 'Lo que se pide no mirar', 'Lo que se pide no mirar'),
+('W13', 'Confianza mal puesta', 'Web', 'Easy', 50, 0, 'Confianza mal puesta', 'Confianza mal puesta'),
+('W14', 'La fila de mas', 'Web', 'Medium', 100, 0, 'La fila de mas', 'La fila de mas'),
+('W15', 'La galleta del jefe', 'Web', 'Easy', 50, 0, 'La galleta del jefe', 'La galleta del jefe'),
+('W16', 'Firma opcional', 'Web', 'Hard', 200, 0, 'Firma opcional', 'Firma opcional'),
+('W17', 'El filtro con agujeros', 'Web', 'Hard', 200, 0, 'El filtro con agujeros', 'El filtro con agujeros'),
+('W18', 'Metadatos de la nube', 'Web', 'Medium', 100, 0, 'Metadatos de la nube', 'Metadatos de la nube')
+ON CONFLICT (id) DO UPDATE SET
+  title = EXCLUDED.title, category = EXCLUDED.category, difficulty = EXCLUDED.difficulty,
+  points = EXCLUDED.points, description_en = EXCLUDED.description_en, description_es = EXCLUDED.description_es;
+
+INSERT INTO public.challenge_secrets (id, flag_hash) VALUES
+('C07', 'f06277fb8bfb254df457bb3da8d6f7b9a242aca38067a15acfa378369b36644a'),
+('C08', 'a0a4232ff9e9e41e245ca08e4cc5ef0fab56d111a97898acfee4c22458ea6df1'),
+('C09', '8e8cedc839fbfcd1cd103e0061114f62ace0cae85e3b9aae9bb3813acc6a3762'),
+('C10', '012dd35b23a020a0881bb936f4d0abd7cebd866d28f40418c0edc37d35655be0'),
+('C11', '525dc00767e33cbfcd53eb35d6f5a781b7048ddcb69dff100ce79ea68681321c'),
+('C12', '72ade47dde8ca145eb53488f1effb73d5a22959c96bbfeb6f76651b3cf28a790'),
+('C13', 'cf07553fbf5b621bd2f94b9a0a79241981ee51bb19b4cb1328f7084f38aa97bc'),
+('F06', '0ee7ba087be8405bc7c3e218f497aa08363bceb8110863823e4193bfa89e28d7'),
+('F07', '8494d26fad613607b0eb8130000c0bc6735ddabdec280091cfac9086d1eea83b'),
+('F08', 'a9135bf62cc05981086b939f388c6e26663581dbce468271e53fd503ccb3e8cb'),
+('F09', 'e588ed6694a39ce911b91b591601f3868d80580ef96ab37ae82c39278f8305b1'),
+('F10', '80884ec03bfd469d59aae57febb659cfb72f200efa244ee1c9b671de20e4d36d'),
+('F11', 'b989c3284e8be1b3fe5f9992dad3e82cdd68212a56512e85c35abb9c3ce73a32'),
+('R04', 'e10091a6384fc19cd89f8e463be004f5052fa612e3f3102eb4ecda22f6946c6b'),
+('P03', '03f3a3a6c1911802304d49d0cc6768cca83685731faed50b02679ff15133becc'),
+('P04', '6c1fb2c807e25db027a2a6bd0a516efe4d2e6e150eb4b1a9a56cbbedaee10bb3'),
+('P05', '6740ee1f13037a4afbc802ee2be9c41e00ffa85d23017a7b1d505e8898b74003'),
+('P06', '5feee181682d5e25dd1c7a02bf10f864d956b6f522d6d0fd0a535219663e92ba'),
+('O01', '964301a87d58c6ef40be7a7e0b95aedcf94de8e18966211335c19a6cce3df877'),
+('H01', '908d71a19aaf4883a2acfb337c5a940c1c0841fdfeee26551c8cc651549a2f44'),
+('W01', '21b6857a2093373f017a72d18eb538b72a14e39c021d9f32ae0851eea3a01155'),
+('W02', '960cdffeaffb8a4fddc9bb2347ece0aacc4def3771ae2c2fafe54e899e14c00a'),
+('W03', '0a811a892e62469543b0dac0b3a5a1329ad71af343629646576ffeb05ff30a6a'),
+('W04', '03c9cf04be4ab2aad77c272e909c09d13c204f4fde1a228d11111a13ad9b11d8'),
+('W05', 'aff4133c011647c115181c27135f930718e9c06c4c96f2fff1a55530bb80e0e0'),
+('W06', '3072cf0506599beb5f175cd98f376af0a67538441fdc85c2f79cdf243b3555ac'),
+('W07', '8084fff4c21602da851339dab0512608675c557712be577d043a147d4b663dab'),
+('W08', '4a7087a9f1d4faa4481255f15e5deee973b45e6480b3cddb468eaefe47c407ae'),
+('W09', 'f213e7c02060102dc929d1cc397ce5ec9a16dce0d69598387b3b9cf24a4e9298'),
+('W10', 'c635a21090a7b946814a6b4606e79bc5ff1c869cd1b69d30f51d326cb1b5a1b7'),
+('W11', 'bbae2bd659a995cf539e47094eb90e50a4338eddbc8ea9044103364f4dfd879b'),
+('W12', '8b74e68527957e83169456bbd1932b927a0dca4232995f2fd19f9c3d510b2e73'),
+('W13', '2ae01cd40b526e3edb54adae382c7ba725a934d2ac31ba4d78c039ca604165c8'),
+('W14', '37c6cd8310f20b0db55dcda20be790eb5d730b5d677e93758691be3456f1eb37'),
+('W15', '485d1c304881171c6a6e207b5edb9b6be9e2edea216a5b689dac98b501cd6991'),
+('W16', '23afe9c6daaf94ef4813536501a2bfbe751d50aef787a5b86ca2f59fdcb28945'),
+('W17', 'e55ec40b538ee959b05b1ef28612d61a22871f52d64e8ee98625ced59c38a9e8'),
+('W18', '49044afc17043fa73abc058764e69ea11f379dc76aa1b8df6ad849ff05cc216b')
+ON CONFLICT (id) DO UPDATE SET flag_hash = EXCLUDED.flag_hash;
+
+-- Comprobacion: 38 filas, cada una con su flag.
+SELECT c.id, c.category, c.difficulty, c.points, (s.flag_hash IS NOT NULL) AS con_flag
+  FROM public.challenges c LEFT JOIN public.challenge_secrets s ON s.id = c.id
+ WHERE c.id ~ '^(C0[7-9]|C1[0-3]|F0[6-9]|F1[01]|R04|P0[3-6]|O01|H01|W[0-1][0-9])$' ORDER BY c.id;

@@ -1,0 +1,1 @@
+El mismo alias aparece en github.txt, foro.txt y pastebin.txt. La flag es bxf{alias}.

@@ -1,0 +1,38 @@
+GET /index.html HTTP/1.1
+Host: lab.bxf
+User-Agent: Mozilla/5.0
+
+GET /style.css HTTP/1.1
+Host: lab.bxf
+User-Agent: Mozilla/5.0
+
+GET /beacon HTTP/1.1
+Host: lab.bxf
+User-Agent: BeaconClient/1.0
+X-Chunk-00: bxf{ht
+
+GET /favicon.ico HTTP/1.1
+Host: lab.bxf
+User-Agent: Mozilla/5.0
+
+GET /beacon HTTP/1.1
+Host: lab.bxf
+User-Agent: BeaconClient/1.0
+X-Chunk-01: tp_r34
+
+
+GET /beacon HTTP/1.1
+Host: lab.bxf
+User-Agent: BeaconClient/1.0
+X-Chunk-02: rm4d0_
+
+GET /beacon HTTP/1.1
+Host: lab.bxf
+User-Agent: BeaconClient/1.0
+X-Chunk-03: d3_h34
+
+GET /beacon HTTP/1.1
+Host: lab.bxf
+User-Agent: BeaconClient/1.0
+X-Chunk-04: d3rs}
+

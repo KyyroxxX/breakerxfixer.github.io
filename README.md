@@ -117,9 +117,10 @@ HTML, CSS y JavaScript sin framework ni paso de compilación; xterm.js para la t
 
 ## Retos CTF
 
-El catálogo está en `js/bxf-ctf-all-challenges.js` y los archivos de cada reto
-en `ctf-files/<ID>/`. Cada reto es autocontenido y se ha resuelto partiendo
-solo de su archivo antes de publicarlo. Las flags se validan en Supabase, que
-guarda únicamente su hash (`supabase/migrations/20261228_ctf_retos_reales.sql`).
-El script que genera los archivos no está en este repositorio, porque contiene
-las flags en claro.
+El catálogo está en `js/bxf-ctf-all-challenges.js` (54 retos: cripto, forense,
+estego, reversing, programación, OSINT, hardware y web). Los retos con archivos
+los traen en `ctf-files/<ID>/` y los web se resuelven contra la API de prácticas
+(un laboratorio emulado). Cada reto se ha resuelto antes de publicarlo. Las flags
+se validan en Supabase, que guarda solo su hash
+(`supabase/migrations/20261228_*.sql` y `20261229_*.sql`). Los scripts que generan
+los archivos no están en el repo, porque contienen las flags en claro.

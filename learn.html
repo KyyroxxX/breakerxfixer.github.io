@@ -27,9 +27,9 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=4.9.0">
+    <link rel="stylesheet" href="/css/skin.css?v=5.0.0">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="/main.js?v=3.4.0" defer></script>
+    <script src="/main.js?v=3.5.0" defer></script>
     <script src="/social.js?v=3.3.1" defer></script>
     <script src="/tutorial.js?v=3.0.0" defer></script>
     <!-- /bxf:head -->
@@ -929,6 +929,17 @@
                 next.addEventListener('click', () => rail.scrollBy({ left: 160, behavior: 'smooth' }));
             });
         }
+
+        // Las tarjetas, las cabeceras de nivel y los textos de los paneles se pintan
+        // en el idioma activo: al cambiarlo, se vuelven a construir de cero.
+        window.addEventListener('bxf-lang-changed', () => {
+            const linux = document.getElementById('linux-modules');
+            const bash = document.getElementById('bash-modules');
+            if (linux) linux.innerHTML = '';
+            if (bash) bash.innerHTML = '';
+            populateGrid();
+            refreshLearnCompletionUI();
+        });
 
         window.onload = () => {
             populateGrid();

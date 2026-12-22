@@ -65,6 +65,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (lbHeroSeason && lbSeasonSel && lbSeasonSel.options[lbSeasonSel.selectedIndex]) {
             lbHeroSeason.textContent = lbSeasonSel.options[lbSeasonSel.selectedIndex].textContent.trim();
         }
+
+        // Aviso para las páginas que pintan su contenido con JS (Learn, CTF): deben
+        // repintarse en el idioma nuevo, porque no usan data-en/data-es en cada tarjeta.
+        window.dispatchEvent(new CustomEvent('bxf-lang-changed', { detail: { lang } }));
     };
 
     /** Re-applies data-en/data-es to all elements (e.g. UI injected after first paint). */

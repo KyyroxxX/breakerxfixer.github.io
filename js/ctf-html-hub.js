@@ -472,6 +472,18 @@
                 if (ev.persisted) void window.bxfRefreshCtfGridSolves();
             });
 
+            // Al cambiar de idioma se vuelven a pintar las tarjetas y, si hay un reto
+            // abierto, su ficha, porque el enunciado y las pistas se generan por JS.
+            window.addEventListener('bxf-lang-changed', function () {
+                renderChallenges();
+                if (currentModalChallengeId) {
+                    var open = document.getElementById('ctf-challenge-modal');
+                    if (open && !open.hidden) {
+                        openChallengeModal(challengeById.get(currentModalChallengeId));
+                    }
+                }
+            });
+
             (async function () {
                 if (typeof window.bxfLoadFirstBloodsMap === 'function') {
                     try { await window.bxfLoadFirstBloodsMap(); } catch (e) { console.warn('first bloods map', e); }

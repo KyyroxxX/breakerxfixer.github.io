@@ -1,0 +1,4 @@
+Para cada n de 1 a 9999, la longitud de Collatz es cuantos pasos tarda en llegar a 1
+(n par -> n/2 ; n impar -> 3n+1).
+La flag es bxf{N}, donde N es el numero por debajo de 10000 con la cadena mas larga.
+Si hay empate, el menor.
