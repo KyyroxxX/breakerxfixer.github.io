@@ -266,6 +266,40 @@
     window.addEventListener('blur', () => logActivity('blur'));
     window.addEventListener('focus', () => logActivity('focus'));
 
+    // Ritmo de escritura: cada 30 s con actividad se manda un resumen de cómo se ha
+    // escrito (recuentos, nunca el texto ni las teclas). Da contexto a la revisión:
+    // quien escribe de verdad corrige, salta por el código y prueba.
+    const TYPING_WINDOW_MS = 30000;
+    const rhythm = { typed: 0, deleted: 0, jumps: 0, activeSecs: new Set(), lastEnd: null };
+    code.addEventListener('beforeinput', (e) => {
+        const type = e.inputType || '';
+        if (type === 'insertFromPaste' || type === 'insertFromDrop') return; // ya se registra como pegado
+        const start = code.selectionStart;
+        const selected = code.selectionEnd - start;
+        if (type.startsWith('insert')) rhythm.typed += type === 'insertText' ? (e.data || '').length : 1;
+        if (type.startsWith('delete') || selected > 0) rhythm.deleted += Math.max(1, selected);
+        // Un salto es escribir en un punto distinto de donde se dejó el cursor.
+        if (rhythm.lastEnd !== null && Math.abs(start - rhythm.lastEnd) > 1) rhythm.jumps += 1;
+        rhythm.activeSecs.add(Math.floor(Date.now() / 1000));
+    });
+    code.addEventListener('input', () => { rhythm.lastEnd = code.selectionEnd; });
+    const flushRhythm = () => {
+        if (!rhythm.typed && !rhythm.deleted) return;
+        logActivity('typing', {
+            window_secs: TYPING_WINDOW_MS / 1000,
+            active_secs: rhythm.activeSecs.size,
+            typed: rhythm.typed,
+            deleted: rhythm.deleted,
+            jumps: rhythm.jumps,
+            script_chars: code.value.length
+        });
+        rhythm.typed = 0;
+        rhythm.deleted = 0;
+        rhythm.jumps = 0;
+        rhythm.activeSecs.clear();
+    };
+    setInterval(flushRhythm, TYPING_WINDOW_MS);
+
     // ---------- Probar y enviar ----------
     async function runScript() {
         if (busy || !vm.ready) return;
@@ -274,6 +308,7 @@
         try {
             await vm.writeFile('solucion.sh', code.value);
             vm.run('bash /mnt/solucion.sh');
+            flushRhythm();
             logActivity('run', { lines: code.value.split('\n').length }, true);
             setState(tr('en ejecución en la terminal', 'running in the terminal'), 'ok');
         } catch (_) {
@@ -309,6 +344,7 @@
         }
         setBusy(true);
         setState(tr('el juez está evaluando…', 'the judge is grading…'), 'run');
+        flushRhythm();
         logActivity('submit', { lines: code.value.split('\n').length }, true);
         showVerdict('wait', tr('juez', 'judge'), tr('Evaluando tu envío', 'Grading your submission'),
             tr('Claude está ejecutando tu script con varios casos de prueba. Suele tardar menos de un minuto.',

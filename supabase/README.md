@@ -11,7 +11,9 @@ proyecto real.** Pruébalo primero en un concurso de prueba.
 
 1. La sala del reto (`js/contest-room.js`) registra eventos con la RPC
    `log_contest_activity`: abrir el reto, pegar texto (solo el tamaño, no el
-   contenido), cambiar de pestaña, probar y enviar. Al probar y al enviar
+   contenido), cambiar de pestaña, probar y enviar. Cada 30 segundos con actividad
+   manda también un resumen del ritmo de escritura (caracteres tecleados,
+   borrados y saltos del cursor; nunca el texto). Al probar y al enviar
    guarda además una copia del script.
 2. Cuando el participante pega un bloque grande (150 caracteres o más) o envía
    una solución, el editor llama a la función `contest-integrity` con su propia
@@ -112,3 +114,16 @@ A tener en cuenta:
   límite de un envío cada 20 segundos por participante y reto.
 - El criterio sale del enunciado: cuanto más preciso sea (entradas, formato de
   salida, casos límite), más justo es el veredicto.
+
+## Ritmo de escritura
+
+`migrations/20261226_typing_rhythm.sql` añade el evento `typing`. La revisión
+lo usa como contexto en los dos sentidos: escribir con correcciones, saltos y
+pruebas intercaladas juega a favor del participante (por ejemplo, ante un
+pegado de su propio código), y teclear un script largo de un tirón sin borrar
+ni probar es un indicio de transcripción.
+
+El ritmo por sí solo **nunca pone un aviso**: la función solo sanciona cuando
+Claude basa la infracción en un pegado grande o en una coincidencia con otro
+participante (`STRIKE_BASES`). Un caso apoyado solo en el ritmo queda guardado
+como revisión para que lo mire un administrador.
