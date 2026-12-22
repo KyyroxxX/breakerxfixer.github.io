@@ -46,6 +46,65 @@
                 if (detailWrap) detailWrap.hidden = true;
             }
 
+            // ---------- Presentación: estado y fechas en lenguaje llano ----------
+            /** Estado que ve el usuario: en curso, programado, finalizado o borrador. */
+            function contestPhase(contest) {
+                const st = String((contest && contest.status) || '').toLowerCase();
+                const now = Date.now();
+                const start = contest && contest.starts_at ? new Date(contest.starts_at).getTime() : NaN;
+                const end = contest && contest.ends_at ? new Date(contest.ends_at).getTime() : NaN;
+                if (st === 'draft') return 'draft';
+                if (st === 'archived' || (!Number.isNaN(end) && now > end)) return 'ended';
+                if (!Number.isNaN(start) && now < start) return 'scheduled';
+                if (st === 'scheduled' && Number.isNaN(start)) return 'scheduled';
+                return 'live';
+            }
+            const PHASE_LABEL = {
+                live: ['En curso', 'Live'],
+                scheduled: ['Programado', 'Scheduled'],
+                ended: ['Finalizado', 'Ended'],
+                draft: ['Borrador', 'Draft']
+            };
+            function phasePill(contest) {
+                const phase = contestPhase(contest);
+                return '<span class="contest-pill contest-pill--' + phase + '">' + esc(t(PHASE_LABEL[phase][0], PHASE_LABEL[phase][1])) + '</span>';
+            }
+            function modeLabel(mode) {
+                return String(mode || 'solo').toLowerCase() === 'team' ? t('Por equipos', 'Teams') : t('Individual', 'Solo');
+            }
+            function fmtDay(iso, withYear) {
+                if (!iso) return '—';
+                const d = new Date(iso);
+                if (Number.isNaN(d.getTime())) return '—';
+                const opts = { day: 'numeric', month: 'short' };
+                if (withYear) opts.year = 'numeric';
+                return d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', opts);
+            }
+            function fmtHour(iso) {
+                const d = new Date(iso);
+                return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            /** «22 dic 2026 · 10:10 → 13:00», o con las dos fechas si no es el mismo día. */
+            function fmtWindow(contest) {
+                if (!contest.starts_at) return '';
+                const sameDay = contest.ends_at && new Date(contest.starts_at).toDateString() === new Date(contest.ends_at).toDateString();
+                let out = fmtDay(contest.starts_at, true) + ' · ' + fmtHour(contest.starts_at);
+                if (contest.ends_at) out += ' → ' + (sameDay ? '' : fmtDay(contest.ends_at, true) + ' · ') + fmtHour(contest.ends_at);
+                return out;
+            }
+            /** Tiempo que queda (en curso) o que falta (programado), en una frase corta. */
+            function fmtRemaining(contest) {
+                const phase = contestPhase(contest);
+                const target = phase === 'live' ? contest.ends_at : (phase === 'scheduled' ? contest.starts_at : null);
+                if (!target) return '';
+                const ms = new Date(target).getTime() - Date.now();
+                if (Number.isNaN(ms) || ms <= 0) return '';
+                const mins = Math.round(ms / 60000);
+                const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+                const span = d > 0 ? d + ' d ' + h + ' h' : (h > 0 ? h + ' h ' + m + ' min' : m + ' min');
+                return phase === 'live' ? t('Quedan ', 'Ends in ') + span : t('Empieza en ', 'Starts in ') + span;
+            }
+
             function contestStatusClassToken(s) {
                 var x = String(s || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '');
                 return x || 'unknown';
@@ -444,7 +503,11 @@
                     return acc + (solvedChallengeIds.has(String(c.id || '')) ? 1 : 0);
                 }, 0);
                 if (progressEl) {
-                    progressEl.textContent = t('Progreso', 'Progress') + ': ' + solvedCount + ' / ' + challenges.length;
+                    const pct = challenges.length ? Math.round((solvedCount / challenges.length) * 100) : 0;
+                    progressEl.innerHTML =
+                        '<span class="contest-progress__label">' + esc(t('Progreso', 'Progress')) + '</span>' +
+                        '<span class="contest-progress__track"><i style="width:' + pct + '%"></i></span>' +
+                        '<span class="contest-progress__count">' + solvedCount + ' / ' + challenges.length + '</span>';
                 }
                 challengesEl.innerHTML = challenges.map(function (c) {
                     var cid = String(c.id || '');
@@ -455,7 +518,7 @@
                         ? t('Plazo cerrado', 'Deadline passed')
                         : (solved
                             ? t('Revisar', 'Review')
-                            : t('Entrar en terminal', 'Open in terminal'));
+                            : t('Abrir reto', 'Open challenge'));
                     var stateChip = solved
                         ? '<span class="contest-ch__chip contest-ch__chip--solved">' + esc(t('Resuelto', 'Solved')) + '</span>'
                         : '<span class="contest-ch__chip contest-ch__chip--open">' + esc(t('Activo', 'Open')) + '</span>';
@@ -526,7 +589,12 @@
                 hideDetailIdle();
                 titleEl.textContent = contest.title;
                 const effectiveStatus = isContestAutoOpenNow(contest) ? 'active' : (contest.status || '-');
-                metaEl.textContent = (contest.mode || 'solo') + ' · ' + effectiveStatus + ' · ' + fmtDate(contest.starts_at) + ' -> ' + fmtDate(contest.ends_at);
+                const remaining = fmtRemaining(contest);
+                metaEl.innerHTML =
+                    phasePill(contest) +
+                    '<span class="contest-meta__item">' + esc(modeLabel(contest.mode)) + '</span>' +
+                    '<span class="contest-meta__item">' + esc(fmtWindow(contest)) + '</span>' +
+                    (remaining ? '<span class="contest-meta__item contest-meta__item--strong">' + esc(remaining) + '</span>' : '');
                 descEl.textContent = contest.description || '';
                 if (rankingLinkEl) {
                     rankingLinkEl.href = 'contest-leaderboard.html?id=' + encodeURIComponent(contest.id);
@@ -652,12 +720,12 @@
                         const rowStatus = isContestAutoOpenNow(c) ? 'active' : c.status;
                         const stCls = contestStatusClassToken(rowStatus);
                         return (
-                            '<article class="contest-list-item contest-list-item--status-' + esc(stCls) + '" data-contest-id="' + esc(c.id) + '">' +
+                            '<article class="contest-list-item is-' + contestPhase(c) + ' contest-list-item--status-' + esc(stCls) + '" data-contest-id="' + esc(c.id) + '">' +
                             '<span class="contest-list-item__rail" aria-hidden="true"></span>' +
                             '<div class="contest-list-item__inner">' +
                             '<strong class="contest-list-item__title">' + esc(c.title) + '</strong>' +
-                            '<div class="contest-list-item__meta">' + esc(c.mode + ' · ' + rowStatus) + '</div>' +
-                            '<div class="contest-list-item__meta contest-list-item__meta--date">' + esc(fmtDate(c.starts_at)) + '</div>' +
+                            '<div class="contest-list-item__meta">' + phasePill(c) +
+                            '<span>' + esc(fmtDay(c.starts_at, true)) + (c.starts_at ? ' · ' + esc(fmtHour(c.starts_at)) : '') + '</span></div>' +
                             '</div></article>'
                         );
                     }).join('')
