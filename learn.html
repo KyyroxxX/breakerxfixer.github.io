@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Learn: Linux y Bash desde la terminal — Breaker x Fixer</title>
-    <meta name="description" content="85 misiones cortas de Linux y Bash que se resuelven en una terminal dentro del navegador y se comprueban solas. Gratis y sin instalar nada.">
+    <meta name="description" content="120 misiones cortas de Linux y Bash que se resuelven en una terminal dentro del navegador y se comprueban solas. Gratis y sin instalar nada.">
     <link rel="canonical" href="https://breakerxfixer.online/learn.html">
     <meta property="og:title" content="Learn: Linux y Bash desde la terminal">
-    <meta property="og:description" content="85 misiones cortas con terminal integrada y comprobación automática.">
+    <meta property="og:description" content="120 misiones cortas con terminal integrada y comprobación automática.">
     <meta property="og:url" content="https://breakerxfixer.online/learn.html">
     <!-- bxf:head -->
     <meta name="theme-color" content="#0e0d14">
@@ -148,6 +148,10 @@
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="6" id="linux-lv-6">L6</button>
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="7" id="linux-lv-7">L7</button>
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="8" id="linux-lv-8">L8</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="9" id="linux-lv-9">L9</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="10" id="linux-lv-10">L10</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="11" id="linux-lv-11">L11</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="12" id="linux-lv-12">L12</button>
                         </div>
                         <button type="button" class="learn-rail-nudge learn-rail-nudge--next" aria-label="Scroll levels right" data-en="›" data-es="›">›</button>
                     </div>
@@ -178,6 +182,9 @@
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="7">L7</button>
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="8">L8</button>
                             <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="9">L9</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="10">L10</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="11">L11</button>
+                            <button type="button" class="learn-level-pill" role="tab" aria-selected="false" data-level="12">L12</button>
                         </div>
                         <button type="button" class="learn-rail-nudge learn-rail-nudge--next" aria-label="Scroll stages right">›</button>
                     </div>
@@ -286,8 +293,8 @@
     </div>
 
     <!-- Data & Multi-Pane Logic -->
-    <script src="/js/learn-linux.js?v=1.1.0"></script>
-    <script src="/js/learn-bash.js?v=1.0.0"></script>
+    <script src="/js/learn-linux.js?v=1.2.0"></script>
+    <script src="/js/learn-bash.js?v=1.1.0"></script>
     <script>
         const curriculum = {
             // Las misiones de Linux se definen en js/learn-linux.js.
@@ -554,8 +561,8 @@
             const totAll = curriculum.linux.length + curriculum.bash.length;
             if (learnLinuxLevel === 'all') {
                 cap.textContent = lang === 'es'
-                    ? `${linux.length} misiones de Linux en 8 niveles. Cada una pregunta algo sobre el sistema: lo resuelves en la terminal.`
-                    : `${linux.length} Linux missions in 8 levels. Each asks something about the system: you solve it in the terminal.`;
+                    ? `${linux.length} misiones de Linux en 12 niveles. Cada una pregunta algo sobre el sistema: lo resuelves en la terminal.`
+                    : `${linux.length} Linux missions in 12 levels. Each asks something about the system: you solve it in the terminal.`;
                 return;
             }
             const blurb = (LINUX_LEVEL_BLURB[L] || LINUX_LEVEL_BLURB.en)[learnLinuxLevel] || '';
@@ -573,8 +580,8 @@
             const totAllB = curriculum.linux.length + curriculum.bash.length;
             if (learnBashLevel === 'all') {
                 cap.textContent = lang === 'es'
-                    ? `${bash.length} misiones de Bash en 9 niveles. Escribes el script y se prueba con varios casos.`
-                    : `${bash.length} Bash missions in 9 levels. You write the script and it is tested against several cases.`;
+                    ? `${bash.length} misiones de Bash en 12 niveles. Escribes el script y se prueba con varios casos.`
+                    : `${bash.length} Bash missions in 12 levels. You write the script and it is tested against several cases.`;
                 return;
             }
             const count = bash.filter(m => String(m.lv) === learnBashLevel).length;
@@ -633,6 +640,12 @@
         }
 
         function populateGrid() {
+            // Se puede llamar más de una vez (al cargar y al cambiar de idioma):
+            // siempre parte de cero para no duplicar las tarjetas.
+            ['linux-modules', 'bash-modules'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = '';
+            });
             Object.keys(curriculum).forEach(path => {
                 // Por nivel, conservando el orden dentro de cada uno.
                 curriculum[path].sort((a, b) => Number(a.lv) - Number(b.lv));

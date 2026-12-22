@@ -1,5 +1,9 @@
 /*
- * Ruta de Linux de Learn: 40 misiones en 8 niveles.
+ * Ruta de Linux de Learn: 60 misiones en 12 niveles.
+ *
+ * Las misiones se identifican por su posición (linM01, linM02…): las nuevas
+ * se añaden SIEMPRE al final, en niveles nuevos, para no descolocar el
+ * progreso ya guardado.
  *
  * Cada misión se resuelve sobre el escenario que monta
  * assets/v86/learn-seed.sh en ~/ctf y casi todas piden una respuesta
@@ -42,6 +46,19 @@
         });
         return Object.entries(count).sort((a, b) => b[1] - a[1]);
     };
+    const sales = (v) => lines(v, 'servidor/ventas.csv').slice(1).filter(Boolean).map((l) => {
+        const [fecha, producto, unidades, precio] = l.split(',');
+        return { fecha, producto, unidades: Number(unidades), precio: Number(precio) };
+    });
+    const web = (v) => lines(v, 'servidor/web.log').map((l) => {
+        const m = l.match(/^(\S+) \S+ \S+ \[[^\]]+\] "\S+ (\S+) [^"]*" (\d{3}) (\d+) "[^"]*" "([^"]*)"/);
+        return m ? { ip: m[1], path: m[2], status: Number(m[3]), bytes: Number(m[4]), ua: m[5] } : null;
+    }).filter(Boolean);
+    const webByIp = (v) => {
+        const count = {};
+        web(v).forEach((r) => { count[r.ip] = (count[r.ip] || 0) + 1; });
+        return Object.entries(count).sort((a, b) => b[1] - a[1]);
+    };
 
     const LEVELS = [
         { n: 1, es: 'Moverse y mirar', en: 'Moving around' },
@@ -51,7 +68,11 @@
         { n: 5, es: 'Permisos y usuarios', en: 'Permissions and users' },
         { n: 6, es: 'Procesos y sistema', en: 'Processes and system' },
         { n: 7, es: 'Trabajar con texto', en: 'Working with text' },
-        { n: 8, es: 'Empaquetar y verificar', en: 'Archives and checksums' }
+        { n: 8, es: 'Empaquetar y verificar', en: 'Archives and checksums' },
+        { n: 9, es: 'Enlaces y disco', en: 'Links and disk' },
+        { n: 10, es: 'El entorno del shell', en: 'The shell environment' },
+        { n: 11, es: 'Texto avanzado', en: 'Advanced text' },
+        { n: 12, es: 'Investigar un servidor web', en: 'Investigating a web server' }
     ];
 
     const R = ['Escribe la respuesta en el archivo ~/ctf/respuesta.', 'Write the answer to the file ~/ctf/respuesta.'];
@@ -312,7 +333,135 @@
           goal: ['Escribe en ~/ctf/informe-final.txt una sola línea con la IP que más intentos fallidos ha hecho y cuántos, separados por un espacio. Ejemplo de formato: 10.0.0.1 12', 'Write to ~/ctf/informe-final.txt a single line with the IP that made the most failed attempts and how many, separated by a space. Format example: 10.0.0.1 12'],
           hints: [['Ya encontraste esa IP en el nivel 3.', 'You already found that IP in level 3.'], ['uniq -c da el número delante; awk puede darle la vuelta: awk \'{print $2, $1}\'', 'uniq -c puts the number first; awk can flip it: awk \'{print $2, $1}\''], ['grep Failed acceso.log | awk \'{print $11}\' | sort | uniq -c | sort -nr | head -1 | awk \'{print $2, $1}\' > informe-final.txt', 'grep Failed acceso.log | awk \'{print $11}\' | sort | uniq -c | sort -nr | head -1 | awk \'{print $2, $1}\' > informe-final.txt']],
           need: [['una tubería (|)', /\|/]],
-          check: (v) => { const top = failedByIp(v)[0]; return !!top && text(v, 'informe-final.txt').replace(/\s+/g, ' ') === top[0] + ' ' + top[1]; } }
+          check: (v) => { const top = failedByIp(v)[0]; return !!top && text(v, 'informe-final.txt').replace(/\s+/g, ' ') === top[0] + ' ' + top[1]; } },
+
+        // ---------- Nivel 9: enlaces y disco ----------
+        { lv: 9, t: ['Un atajo al tesoro', 'A shortcut to the treasure'], tag: 'ln -s',
+          why: ['Un enlace simbólico es un archivo que solo contiene la ruta de otro: un atajo. Se crea con `ln -s destino nombre` y permite llegar a algo lejano sin moverlo de sitio.', 'A symbolic link is a file holding nothing but the path of another: a shortcut. Create it with `ln -s target name` to reach something far away without moving it.'],
+          goal: ['Crea en ~/ctf un enlace simbólico llamado atajo que apunte a laberinto/sur/pozo/fondo/tesoro.txt. Al hacer cat atajo debe verse el contenido del tesoro.', 'Create in ~/ctf a symbolic link called atajo pointing to laberinto/sur/pozo/fondo/tesoro.txt. Running cat atajo must show the treasure contents.'],
+          hints: [['ln -s DESTINO NOMBRE: primero a dónde apunta, luego cómo se llama.', 'ln -s TARGET NAME: first where it points, then what it is called.'], ['ln -s laberinto/sur/pozo/fondo/tesoro.txt atajo', 'ln -s laberinto/sur/pozo/fondo/tesoro.txt atajo']],
+          need: ['ln'], probe: '[ -L ' + C + 'atajo ] && cat ' + C + 'atajo 2>/dev/null',
+          check: (v) => probe(v) === 'lo encontraste' },
+        { lv: 9, t: ['Dos nombres, un archivo', 'Two names, one file'], tag: 'ln',
+          why: ['Un enlace duro no es un atajo: es otro nombre para los mismos datos. Si borras uno de los nombres, el archivo sigue vivo con el otro. Se crea con `ln` sin `-s`.', 'A hard link is not a shortcut: it is another name for the same data. Delete one name and the file lives on under the other. Create it with `ln` and no `-s`.'],
+          goal: ['Crea un enlace duro llamado privado-copia.txt que sea el mismo archivo que privado.txt (no una copia ni un enlace simbólico).', 'Create a hard link called privado-copia.txt that is the same file as privado.txt (not a copy and not a symbolic link).'],
+          hints: [['Igual que el anterior, pero sin -s.', 'Like the previous one, but without -s.'], ['ln privado.txt privado-copia.txt · con ls -li verás que los dos tienen el mismo número de inodo.', 'ln privado.txt privado-copia.txt · ls -li shows both share the same inode number.']],
+          need: ['ln'], probe: '[ ! -L ' + C + 'privado-copia.txt ] && [ ' + C + 'privado.txt -ef ' + C + 'privado-copia.txt ] && echo duro',
+          check: (v) => probe(v) === 'duro' },
+        { lv: 9, t: ['¿A dónde lleva este atajo?', 'Where does this shortcut lead?'], tag: 'ls -l · readlink',
+          why: ['Los servidores usan enlaces simbólicos para decir cuál es la versión «en uso»: cambiar de versión es cambiar a dónde apunta el enlace. `ls -l` enseña el destino tras una flecha.', 'Servers use symbolic links to say which version is "live": switching version means changing where the link points. `ls -l` shows the target after an arrow.'],
+          goal: ['servidor/actual es un enlace simbólico. ¿A qué versión apunta? ' + R[0], 'servidor/actual is a symbolic link. Which version does it point to? ' + R[1]],
+          hints: [['ls -l servidor', 'ls -l servidor'], ['Lo que hay después de la flecha -> es el destino. También vale readlink servidor/actual.', 'What follows the -> arrow is the target. readlink servidor/actual works too.']],
+          need: [['ls -l o readlink', /\b(ls\s+-\w*l|readlink)\b/]],
+          check: (v) => /v2\.3\/?$/.test(ans(v)) },
+        { lv: 9, t: ['¿Cuánto disco hay?', 'How much disk is there?'], tag: 'df',
+          why: ['`df` enseña cada sistema de archivos montado, su tamaño y lo que queda libre. Un disco lleno es una de las causas más frecuentes de que un servidor deje de funcionar.', '`df` shows each mounted file system, its size and what is left. A full disk is one of the most common reasons a server stops working.'],
+          goal: ['¿Cuántos bloques de 1 KB tiene en total el sistema de archivos montado en /tmp? Es la segunda columna de df -k. ' + R[0], 'How many 1 KB blocks does the file system mounted on /tmp have in total? It is the second column of df -k. ' + R[1]],
+          hints: [['df -k enseña todos; df -k /tmp, solo ese.', 'df -k shows them all; df -k /tmp, just that one.'], ['La columna «1K-blocks» es el tamaño total.', 'The "1K-blocks" column is the total size.']],
+          need: ['df'], probe: "df -kP /tmp | tail -1 | awk '{print $2}'",
+          check: (v) => probe(v) !== '' && ans(v) === probe(v) },
+        { lv: 9, t: ['¿Quién se come el disco?', 'Who is eating the disk?'], tag: 'du · sort -n',
+          why: ['Cuando el disco se llena hay que encontrar al culpable. `du` da el tamaño de cada archivo o carpeta y `sort -n` los ordena por número.', 'When the disk fills up you must find the culprit. `du` gives the size of each file or folder and `sort -n` orders them numerically.'],
+          goal: ['¿Cuál es el archivo más grande de servidor/datos? ' + R[0], 'Which is the biggest file in servidor/datos? ' + R[1]],
+          hints: [['du -k servidor/datos/*', 'du -k servidor/datos/*'], ['Añade | sort -n y el mayor queda el último. ls -lS también ordena por tamaño.', 'Add | sort -n and the biggest comes last. ls -lS also sorts by size.']],
+          need: [['du o ls -S', /\b(du|ls\s+-\w*S)\b/]],
+          check: (v) => /febrero(\.dat)?$/.test(ans(v)) },
+
+        // ---------- Nivel 10: el entorno del shell ----------
+        { lv: 10, t: ['Que lo hereden los hijos', 'Let the children inherit it'], tag: 'export',
+          why: ['Una variable normal solo existe en tu shell. Con `export` pasa a ser del entorno, y la heredan los programas que lances desde ahí. Así se configuran muchísimas herramientas.', 'A plain variable exists only in your shell. With `export` it joins the environment and is inherited by the programs you launch. That is how a great many tools are configured.'],
+          goal: ['Crea la variable de entorno PROYECTO con el valor bxf y guarda en ~/ctf/env.txt la línea que muestra env para ella.', 'Create the environment variable PROYECTO with the value bxf and save to ~/ctf/env.txt the line env shows for it.'],
+          hints: [['export PROYECTO=bxf', 'export PROYECTO=bxf'], ['env | grep PROYECTO > env.txt', 'env | grep PROYECTO > env.txt']],
+          need: ['export'],
+          check: (v) => text(v, 'env.txt') === 'PROYECTO=bxf' },
+        { lv: 10, t: ['¿Qué programa es este?', 'Which program is this?'], tag: 'which · PATH',
+          why: ['Cuando escribes una orden, el shell la busca en las carpetas de la variable PATH, por orden. `which` (o `command -v`) te dice cuál ha encontrado: útil para saber qué se ejecuta de verdad.', 'When you type a command the shell looks for it in the folders of the PATH variable, in order. `which` (or `command -v`) tells you the one it found: useful to know what really runs.'],
+          goal: ['¿Cuál es la ruta completa del programa que se ejecuta al escribir awk? ' + R[0], 'What is the full path of the program that runs when you type awk? ' + R[1]],
+          hints: [['which awk', 'which awk'], ['which awk > respuesta', 'which awk > respuesta']],
+          need: [['which, command -v o type', /\b(which|command\s+-v|type)\b/]], probe: 'which awk',
+          check: (v) => probe(v) !== '' && ans(v) === probe(v) },
+        { lv: 10, t: ['¿Ha salido bien?', 'Did it work?'], tag: '$?',
+          why: ['Toda orden termina con un código de salida: 0 es «bien», cualquier otro número es «algo ha fallado». Se lee en `$?` justo después. Los scripts toman decisiones con él.', 'Every command ends with an exit code: 0 means "fine", any other number means "something failed". Read it in `$?` right after. Scripts make decisions with it.'],
+          goal: ['Ejecuta grep marmota notas/todo.txt y guarda en ~/ctf/respuesta el código de salida con el que termina.', 'Run grep marmota notas/todo.txt and save to ~/ctf/respuesta the exit code it ends with.'],
+          hints: [['Justo después de la orden: echo $?', 'Right after the command: echo $?'], ['grep marmota notas/todo.txt; echo $? > respuesta', 'grep marmota notas/todo.txt; echo $? > respuesta']],
+          need: ['grep', ['$?', /\$\?/]],
+          check: (v) => ans(v) === '1' },
+        { lv: 10, t: ['Solo si lo anterior funciona', 'Only if the previous one works'], tag: '&& · ||',
+          why: ['`A && B` ejecuta B solo si A ha salido bien; `A || B`, solo si ha fallado. Es la forma más corta de encadenar pasos que dependen uno de otro.', '`A && B` runs B only if A succeeded; `A || B`, only if it failed. It is the shortest way to chain steps that depend on each other.'],
+          goal: ['En una sola línea: crea la carpeta seguro y, solo si se ha creado bien, crea dentro el archivo ok.txt.', 'In a single line: create the folder seguro and, only if that worked, create the file ok.txt inside it.'],
+          hints: [['Une las dos órdenes con &&.', 'Join the two commands with &&.'], ['mkdir seguro && touch seguro/ok.txt', 'mkdir seguro && touch seguro/ok.txt']],
+          need: ['mkdir', ['&&', /&&/]],
+          check: (v) => has(v, 'seguro/ok.txt') },
+        { lv: 10, t: ['Una orden dentro de otra', 'One command inside another'], tag: '$( )',
+          why: ['`$(orden)` se sustituye por lo que imprime esa orden. Sirve para construir nombres de archivo con la fecha, guardar resultados en variables o pasar la salida de una orden como argumento de otra.', '`$(command)` is replaced by what that command prints. Use it to build file names with the date, store results in variables or pass one command\'s output as another\'s argument.'],
+          goal: ['Crea en ~/ctf un archivo llamado copia-AAAA.txt, donde AAAA es el año que devuelve date +%Y. No escribas el año a mano.', 'Create in ~/ctf a file called copia-YYYY.txt, where YYYY is the year date +%Y returns. Do not type the year by hand.'],
+          hints: [['date +%Y imprime el año.', 'date +%Y prints the year.'], ['touch copia-$(date +%Y).txt', 'touch copia-$(date +%Y).txt']],
+          need: ['date', ['$( )', /\$\(|`/]], probe: 'date +%Y',
+          check: (v) => probe(v) !== '' && has(v, 'copia-' + probe(v) + '.txt') },
+
+        // ---------- Nivel 11: texto avanzado ----------
+        { lv: 11, t: ['Sin comentarios', 'No comment'], tag: 'grep -v',
+          why: ['Los archivos de configuración suelen ir llenos de comentarios y líneas en blanco. `grep -v` se queda con lo que NO coincide, y con `-e` puedes dar varios patrones.', 'Configuration files are usually full of comments and blank lines. `grep -v` keeps what does NOT match, and `-e` lets you give several patterns.'],
+          goal: ['Guarda en ~/ctf/limpio.conf solo las líneas de servidor/app.conf que tienen un ajuste: ni comentarios (empiezan por #) ni líneas vacías.', 'Save to ~/ctf/limpio.conf only the lines of servidor/app.conf holding a setting: no comments (starting with #) and no empty lines.'],
+          hints: [['grep -v "^#" quita los comentarios. Las líneas vacías coinciden con ^$.', 'grep -v "^#" drops the comments. Empty lines match ^$.'], ['grep -v -e "^#" -e "^$" servidor/app.conf > limpio.conf', 'grep -v -e "^#" -e "^$" servidor/app.conf > limpio.conf']],
+          need: ['grep'],
+          check: (v) => { const want = lines(v, 'servidor/app.conf').filter((l) => l.trim() && !l.startsWith('#')); return want.length > 0 && same(lines(v, 'limpio.conf'), want); } },
+        { lv: 11, t: ['Solo ese tramo', 'Just that stretch'], tag: 'sed -n',
+          why: ['`sed -n \'5,8p\'` imprime solo las líneas de la 5 a la 8. Es la forma rápida de sacar un tramo de un archivo enorme sin abrirlo.', '`sed -n \'5,8p\'` prints only lines 5 to 8. It is the quick way to pull a stretch out of a huge file without opening it.'],
+          goal: ['Guarda en ~/ctf/tramo.txt las líneas 5 a 8 de acceso.log, las cuatro, tal cual.', 'Save to ~/ctf/tramo.txt lines 5 to 8 of acceso.log, all four, as they are.'],
+          hints: [['-n hace que sed no imprima nada salvo lo que le pidas con p.', '-n makes sed print nothing except what you ask for with p.'], ['sed -n \'5,8p\' acceso.log > tramo.txt', 'sed -n \'5,8p\' acceso.log > tramo.txt']],
+          need: ['sed'],
+          check: (v) => { const want = lines(v, 'acceso.log').slice(4, 8); return want.length === 4 && same(lines(v, 'tramo.txt'), want); } },
+        { lv: 11, t: ['Sumar solo lo que toca', 'Add up only what counts'], tag: 'awk -F · condición',
+          why: ['awk puede filtrar y calcular a la vez: `$2 == "x" { s += $3 }` suma la tercera columna solo en las filas cuya segunda columna es x. Con `-F,` las columnas se separan por comas.', 'awk can filter and compute at once: `$2 == "x" { s += $3 }` adds the third column only on rows whose second column is x. With `-F,` columns are split on commas.'],
+          goal: ['servidor/ventas.csv tiene fecha, producto, unidades y precio. ¿Cuántas unidades de teclado se han vendido en total? ' + R[0], 'servidor/ventas.csv holds date, product, units and price. How many units of teclado were sold in total? ' + R[1]],
+          hints: [['awk -F, \'$2 == "teclado"\' servidor/ventas.csv enseña solo esas filas.', 'awk -F, \'$2 == "teclado"\' servidor/ventas.csv shows only those rows.'], ['awk -F, \'$2 == "teclado" { s += $3 } END { print s }\' servidor/ventas.csv', 'awk -F, \'$2 == "teclado" { s += $3 } END { print s }\' servidor/ventas.csv']],
+          need: ['awk'],
+          check: (v) => ans(v) === String(sales(v).filter((s) => s.producto === 'teclado').reduce((a, s) => a + s.unidades, 0)) },
+        { lv: 11, t: ['Columnas que se multiplican', 'Columns that multiply'], tag: 'awk · NR',
+          why: ['awk también crea columnas nuevas operando con las que hay. `NR` es el número de línea: `NR > 1` se salta la cabecera.', 'awk also builds new columns by computing on the existing ones. `NR` is the line number: `NR > 1` skips the header.'],
+          goal: ['Guarda en ~/ctf/ingresos.txt una línea por cada venta de servidor/ventas.csv con el producto y su importe (unidades × precio), separados por un espacio, en el mismo orden y sin la cabecera. La primera sería: teclado 75', 'Save to ~/ctf/ingresos.txt one line per sale in servidor/ventas.csv with the product and its amount (units × price), separated by a space, in the same order and without the header. The first would be: teclado 75'],
+          hints: [['print $2, $3 * $4 imprime el producto y el importe.', 'print $2, $3 * $4 prints the product and the amount.'], ['awk -F, \'NR > 1 { print $2, $3 * $4 }\' servidor/ventas.csv > ingresos.txt', 'awk -F, \'NR > 1 { print $2, $3 * $4 }\' servidor/ventas.csv > ingresos.txt']],
+          need: ['awk'],
+          check: (v) => { const want = sales(v).map((s) => s.producto + ' ' + (s.unidades * s.precio)); return want.length > 0 && same(lines(v, 'ingresos.txt').map((l) => l.replace(/\s+/g, ' ')), want); } },
+        { lv: 11, t: ['Los que están en las dos listas', 'The ones on both lists'], tag: 'grep -Fxf · sort',
+          why: ['Comparar dos listas es el pan de cada día: qué equipos están en el inventario y también en la lista de vulnerables. `grep -Fxf lista` se queda con las líneas que aparecen, enteras, en otra lista. Donde está instalado, `comm -12` hace lo mismo con dos archivos ordenados.', 'Comparing two lists is daily bread: which machines are in the inventory and also on the vulnerable list. `grep -Fxf list` keeps the lines appearing, whole, in another list. Where installed, `comm -12` does the same with two sorted files.'],
+          goal: ['lista_a.txt y lista_b.txt tienen nombres de equipos. Guarda en ~/ctf/ambos.txt los que aparecen en las dos, ordenados alfabéticamente, uno por línea.', 'lista_a.txt and lista_b.txt hold machine names. Save to ~/ctf/ambos.txt the ones appearing in both, sorted alphabetically, one per line.'],
+          hints: [['grep -Fxf lista_a.txt lista_b.txt saca las líneas de la segunda que están enteras en la primera.', 'grep -Fxf lista_a.txt lista_b.txt outputs the lines of the second that appear whole in the first.'], ['grep -Fxf lista_a.txt lista_b.txt | sort > ambos.txt', 'grep -Fxf lista_a.txt lista_b.txt | sort > ambos.txt']],
+          need: ['sort'],
+          check: (v) => { const b = new Set(lines(v, 'lista_b.txt').map((l) => l.trim())); const want = lines(v, 'lista_a.txt').map((l) => l.trim()).filter((l) => l && b.has(l)).sort(); return want.length > 0 && same(lines(v, 'ambos.txt'), want); } },
+
+        // ---------- Nivel 12: investigar un servidor web ----------
+        { lv: 12, t: ['Páginas que no existen', 'Pages that do not exist'], tag: 'awk · wc -l',
+          why: ['Cada línea de un registro web trae el código de respuesta: 200 es correcto, 404 «no existe», 500 error del servidor. Muchos 404 seguidos suelen ser alguien buscando a ciegas.', 'Each line of a web log carries the response code: 200 is fine, 404 "not found", 500 a server error. Many 404s in a row usually mean someone probing blindly.'],
+          goal: ['servidor/web.log es el registro de un servidor web. El código de respuesta es el campo 9 de cada línea. ¿Cuántas peticiones terminaron en 404? ' + R[0], 'servidor/web.log is a web server log. The response code is field 9 of each line. How many requests ended in 404? ' + R[1]],
+          hints: [['awk \'$9 == 404\' servidor/web.log enseña esas líneas.', 'awk \'$9 == 404\' servidor/web.log shows those lines.'], ['awk \'$9 == 404\' servidor/web.log | wc -l', 'awk \'$9 == 404\' servidor/web.log | wc -l']],
+          need: [['awk o grep', /\b(awk|grep)\b/]],
+          check: (v) => ans(v) === String(web(v).filter((r) => r.status === 404).length) },
+        { lv: 12, t: ['El visitante más insistente', 'The most persistent visitor'], tag: 'sort · uniq -c',
+          why: ['La primera columna del registro es la IP del cliente. Contar peticiones por IP es lo primero que se mira para ver quién carga el servidor.', 'The first column of the log is the client IP. Counting requests per IP is the first thing to check to see who is loading the server.'],
+          goal: ['¿Qué IP ha hecho más peticiones en servidor/web.log? ' + R[0], 'Which IP made the most requests in servidor/web.log? ' + R[1]],
+          hints: [['awk \'{print $1}\' saca la columna de IPs.', 'awk \'{print $1}\' pulls out the IP column.'], ['awk \'{print $1}\' servidor/web.log | sort | uniq -c | sort -rn | head -1', 'awk \'{print $1}\' servidor/web.log | sort | uniq -c | sort -rn | head -1']],
+          need: [['una tubería (|)', /\|/]],
+          check: (v) => { const top = webByIp(v)[0]; return !!top && ans(v).split(/\s+/).pop() === top[0]; } },
+        { lv: 12, t: ['¿Qué estaban buscando?', 'What were they looking for?'], tag: 'awk · sort -u',
+          why: ['Las rutas que dan 404 cuentan qué buscaba el visitante: copias de seguridad, paneles de administración, archivos de configuración… Es reconocimiento, el primer paso de un ataque.', 'The paths returning 404 tell what the visitor was after: backups, admin panels, configuration files… That is reconnaissance, the first step of an attack.'],
+          goal: ['Guarda en ~/ctf/rutas404.txt las rutas (campo 7) de las peticiones que dieron 404, sin repetir y ordenadas, una por línea.', 'Save to ~/ctf/rutas404.txt the paths (field 7) of the requests that returned 404, without repeats and sorted, one per line.'],
+          hints: [['awk \'$9 == 404 {print $7}\' saca las rutas.', 'awk \'$9 == 404 {print $7}\' pulls out the paths.'], ['awk \'$9 == 404 {print $7}\' servidor/web.log | sort -u > rutas404.txt', 'awk \'$9 == 404 {print $7}\' servidor/web.log | sort -u > rutas404.txt']],
+          need: ['sort'],
+          check: (v) => { const want = [...new Set(web(v).filter((r) => r.status === 404).map((r) => r.path))]; const got = lines(v, 'rutas404.txt').map((l) => l.trim()).filter(Boolean); return want.length > 0 && got.length === want.length && same([...got].sort(), [...want].sort()) && same(got, [...new Set(got)]); } },
+        { lv: 12, t: ['¿Cuánto se ha servido?', 'How much was served?'], tag: 'awk · suma',
+          why: ['El campo 10 del registro son los bytes enviados. Sumarlos sirve para medir tráfico y también para detectar una fuga de datos: alguien descargando mucho más de lo normal.', 'Field 10 of the log is the bytes sent. Adding them measures traffic and also reveals a data leak: someone downloading far more than usual.'],
+          goal: ['¿Cuántos bytes en total se enviaron en las peticiones con código 200 de servidor/web.log? ' + R[0], 'How many bytes in total were sent in the requests with code 200 in servidor/web.log? ' + R[1]],
+          hints: [['Filtra con $9 == 200 y suma $10.', 'Filter with $9 == 200 and add up $10.'], ['awk \'$9 == 200 { s += $10 } END { print s }\' servidor/web.log', 'awk \'$9 == 200 { s += $10 } END { print s }\' servidor/web.log']],
+          need: ['awk'],
+          check: (v) => ans(v) === String(web(v).filter((r) => r.status === 200).reduce((a, r) => a + r.bytes, 0)) },
+        { lv: 12, t: ['La herramienta que se delata', 'The tool that gives itself away'], tag: 'grep · todo junto',
+          why: ['El último campo del registro es el agente de usuario: el programa que hizo la petición. Las herramientas de ataque automáticas suelen anunciarse ahí con su nombre, y eso las hace fáciles de cazar.', 'The last field of the log is the user agent: the program that made the request. Automated attack tools often announce themselves there by name, which makes them easy to catch.'],
+          goal: ['Una IP ha lanzado una herramienta automática contra el servidor: su agente de usuario no es un navegador. Escribe en ~/ctf/escaner.txt una línea con esa IP y cuántas peticiones hizo, separadas por un espacio. Formato: 10.0.0.1 12', 'One IP ran an automated tool against the server: its user agent is not a browser. Write to ~/ctf/escaner.txt one line with that IP and how many requests it made, separated by a space. Format: 10.0.0.1 12'],
+          hints: [['grep -v Mozilla servidor/web.log enseña las peticiones que no vienen de un navegador.', 'grep -v Mozilla servidor/web.log shows the requests not coming from a browser.'], ['Cuenta por IP como antes y dale la vuelta con awk \'{print $2, $1}\'.', 'Count per IP as before and flip it with awk \'{print $2, $1}\'.'], ['grep -v Mozilla servidor/web.log | awk \'{print $1}\' | sort | uniq -c | awk \'{print $2, $1}\' > escaner.txt', 'grep -v Mozilla servidor/web.log | awk \'{print $1}\' | sort | uniq -c | awk \'{print $2, $1}\' > escaner.txt']],
+          need: [['una tubería (|)', /\|/]],
+          check: (v) => { const bad = web(v).filter((r) => !/Mozilla/.test(r.ua)); const ip = bad[0] && bad[0].ip; return !!ip && text(v, 'escaner.txt').replace(/\s+/g, ' ') === ip + ' ' + bad.filter((r) => r.ip === ip).length; } }
     ];
 
     // ---------- Publicación ----------

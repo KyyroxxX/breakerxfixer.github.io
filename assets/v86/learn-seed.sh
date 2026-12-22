@@ -89,6 +89,46 @@ EOF
     md5sum cand3.txt | cut -d' ' -f1 > hash.txt
     echo 'la respuesta es mandarina' | base64 > mensaje.b64
 
+    # --- Niveles 9 a 12: el servidor ---
+    mkdir -p servidor/versiones/v2.2 servidor/versiones/v2.3 servidor/datos
+    echo 'version 2.2' > servidor/versiones/v2.2/VERSION
+    echo 'version 2.3' > servidor/versiones/v2.3/VERSION
+    ln -s versiones/v2.3 servidor/actual
+    dd if=/dev/zero of=servidor/datos/enero.dat bs=1024 count=40 2>/dev/null
+    dd if=/dev/zero of=servidor/datos/febrero.dat bs=1024 count=220 2>/dev/null
+    dd if=/dev/zero of=servidor/datos/marzo.dat bs=1024 count=90 2>/dev/null
+    dd if=/dev/zero of=servidor/datos/abril.dat bs=1024 count=15 2>/dev/null
+    printf '%s\n' '# Configuracion del servidor' 'puerto=8080' '' '# Registro' 'nivel_log=info' \
+        'ruta_log=/var/log/app.log' '' '# Seguridad' 'tls=no' 'max_intentos=5' > servidor/app.conf
+    cat > servidor/ventas.csv <<'EOF'
+fecha,producto,unidades,precio
+2026-12-01,teclado,3,25
+2026-12-01,raton,5,12
+2026-12-02,monitor,1,140
+2026-12-03,teclado,2,25
+2026-12-03,cable,10,4
+2026-12-04,raton,1,12
+2026-12-05,monitor,2,140
+2026-12-06,teclado,4,25
+2026-12-07,cable,6,4
+2026-12-08,webcam,2,39
+EOF
+    printf '%s\n' faro ceres atlas eco borneo delta > lista_a.txt
+    printf '%s\n' delta golfo atlas hotel faro india > lista_b.txt
+    awk 'BEGIN {
+        split("198.51.100.8 192.0.2.61 198.51.100.8 203.0.113.15 192.0.2.140 198.51.100.8 192.0.2.61", ip, " ");
+        split("/ /index.html /productos /contacto /blog /img/logo.png /css/main.css", ok, " ");
+        split("/wp-login.php /admin /backup.zip /.env /phpmyadmin", bad, " ");
+        for (i = 1; i <= 120; i++) {
+            a = ip[i % 7 + 1]; ua = "Mozilla/5.0"; p = ok[(i * 3) % 7 + 1]; st = 200; b = 500 + (i * 137) % 4000;
+            if (i % 6 == 0) { a = "203.0.113.50"; ua = "sqlmap/1.7"; p = bad[(i / 6) % 5 + 1]; st = 404; b = 162; }
+            else if (i % 10 == 3) { p = "/viejo-" (i % 4) ".html"; st = 404; b = 162; }
+            else if (i % 17 == 0) { st = 500; b = 0; }
+            printf "%s - - [22/Dec/2026:%02d:%02d:%02d +0100] \"GET %s HTTP/1.1\" %d %d \"-\" \"%s\"\n",
+                a, 9 + int(i / 40), (i * 7) % 60, (i * 11) % 60, p, st, b, ua;
+        }
+    }' > servidor/web.log
+
     chown -R entity "$H" 2>/dev/null
     chown root system.cfg informe.txt 2>/dev/null
     cd "$H/ctf"

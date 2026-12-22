@@ -1,5 +1,9 @@
 /*
- * Ruta de Bash de Learn: 45 misiones en 9 niveles.
+ * Ruta de Bash de Learn: 60 misiones en 12 niveles.
+ *
+ * Las misiones se identifican por su posición (bash101, bash102…): las
+ * nuevas se añaden SIEMPRE al final, en niveles nuevos, para no descolocar
+ * el progreso ya guardado.
  *
  * En cada misión se escribe un script en el editor. Al enviarlo se guarda
  * como ~/ctf/script.sh en el Linux real y se ejecuta con varios casos de
@@ -39,6 +43,23 @@
         return top ? top[0] + ' ' + top[1] : '';
     };
     const names = (v) => lines(v, 'usuarios.csv').slice(1).filter(Boolean).map((l) => l.split(',')[1]);
+    const byRole = (v, rol) => lines(v, 'usuarios.csv').slice(1).filter(Boolean).map((l) => l.split(',')).filter((c) => c[2] === rol).map((c) => c[1]);
+    const web = (v) => lines(v, 'servidor/web.log').map((l) => {
+        const m = l.match(/^(\S+) \S+ \S+ \[[^\]]+\] "\S+ (\S+) [^"]*" (\d{3}) (\d+)/);
+        return m ? { ip: m[1], path: m[2], status: Number(m[3]), bytes: Number(m[4]) } : null;
+    }).filter(Boolean);
+    const topWeb = (v, n) => {
+        const c = {};
+        web(v).forEach((r) => { c[r.ip] = (c[r.ip] || 0) + 1; });
+        return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n).map((e) => e[0] + ' ' + e[1]).join('\n');
+    };
+    // Recuento de intentos fallidos por lo que capture el patrón (usuario o IP).
+    const failedBy = (v, re) => {
+        const c = {};
+        failedLines(v).forEach((l) => { const m = l.match(re); if (m) c[m[1]] = (c[m[1]] || 0) + 1; });
+        return Object.entries(c);
+    };
+    const suspects = (v, n) => failedBy(v, /from (\S+)/).filter((e) => e[1] >= n).map((e) => e[0]).sort().join('\n');
 
     // Patrones que se repiten en `need`.
     const N = {
@@ -76,7 +97,10 @@
         { n: 6, es: 'Listas y arrays', en: 'Lists and arrays' },
         { n: 7, es: 'Archivos y registros', en: 'Files and logs' },
         { n: 8, es: 'Scripts robustos', en: 'Robust scripts' },
-        { n: 9, es: 'Mini-proyectos', en: 'Mini projects' }
+        { n: 9, es: 'Mini-proyectos', en: 'Mini projects' },
+        { n: 10, es: 'Validar y transformar texto', en: 'Validating and transforming text' },
+        { n: 11, es: 'Herramientas de administración', en: 'Admin tools' },
+        { n: 12, es: 'Seguridad y automatización', en: 'Security and automation' }
     ];
 
     const MISSIONS = [
@@ -328,7 +352,104 @@
           why: ['El proyecto final junta casi todo: argumentos, case, cuentas y un mensaje para lo inesperado.', 'The final project brings nearly everything together: arguments, case, maths and a message for the unexpected.'],
           goal: ['Recibe una operación y dos números. Con suma, resta, mult o div imprime el resultado; con cualquier otra operación, imprime: operacion desconocida', 'Take an operation and two numbers. For suma, resta, mult or div print the result; for any other operation print: operacion desconocida'],
           hints: [['case "$1" in suma) echo $(( $2 + $3 )) ;; …', 'case "$1" in suma) echo $(( $2 + $3 )) ;; …']],
-          need: [N.cas], tests: [{ args: 'suma 4 5', out: '9' }, { args: 'resta 10 3', out: '7' }, { args: 'mult 6 7', out: '42' }, { args: 'div 20 4', out: '5' }, { args: 'raiz 9 0', out: 'operacion desconocida' }] }
+          need: [N.cas], tests: [{ args: 'suma 4 5', out: '9' }, { args: 'resta 10 3', out: '7' }, { args: 'mult 6 7', out: '42' }, { args: 'div 20 4', out: '5' }, { args: 'raiz 9 0', out: 'operacion desconocida' }] },
+
+        // ---------- Nivel 10: validar y transformar texto ----------
+        { lv: 10, t: ['¿Es un número?', 'Is it a number?'], tag: '[[ =~ ]]',
+          why: ['Nunca te fíes de lo que te pasan: antes de operar con un dato, comprueba que tiene la forma esperada. `[[ $x =~ patrón ]]` compara con una expresión regular: ^[0-9]+$ es «solo cifras, de principio a fin».', 'Never trust what you are handed: before computing on a value, check it has the expected shape. `[[ $x =~ pattern ]]` matches a regular expression: ^[0-9]+$ means "digits only, start to end".'],
+          goal: ['El script recibe un argumento e imprime «numero» si está formado solo por cifras, o «no es numero» en cualquier otro caso (también si no le pasan nada).', 'The script takes one argument and prints "numero" if it is made of digits only, or "no es numero" otherwise (also when given nothing).'],
+          hints: [['if [[ "$1" =~ ^[0-9]+$ ]]; then …', 'if [[ "$1" =~ ^[0-9]+$ ]]; then …'], ['El patrón va sin comillas a la derecha de =~.', 'The pattern goes unquoted on the right of =~.']],
+          need: [['[[ … =~ … ]]', /=~/]],
+          tests: [{ args: '42', out: 'numero' }, { args: '007', out: 'numero' }, { args: '4x2', out: 'no es numero' }, { args: '-5', out: 'no es numero' }, { args: '', out: 'no es numero' }] },
+        { lv: 10, t: ['Una IP con buena pinta', 'A well-formed IP'], tag: 'IFS · validación',
+          why: ['Validar una dirección IP es un clásico: cuatro números separados por puntos, cada uno entre 0 y 255. La expresión regular comprueba la forma; el rango hay que mirarlo número a número.', 'Validating an IP address is a classic: four numbers separated by dots, each between 0 and 255. The regular expression checks the shape; the range must be checked number by number.'],
+          goal: ['El script recibe una dirección e imprime «valida» si son cuatro números de 0 a 255 separados por puntos, o «invalida» si no.', 'The script takes an address and prints "valida" if it is four numbers from 0 to 255 separated by dots, or "invalida" otherwise.'],
+          hints: [['Primero la forma: [[ "$1" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$ ]]', 'First the shape: [[ "$1" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$ ]]'], ['Luego trocea por puntos: IFS=. read -r a b c d <<< "$1", y comprueba cada trozo con -le 255.', 'Then split on dots: IFS=. read -r a b c d <<< "$1", and check each piece with -le 255.'], ['Un bucle for n in $a $b $c $d te ahorra repetir la comprobación.', 'A loop for n in $a $b $c $d saves repeating the check.']],
+          need: [N.iff],
+          tests: [{ args: '192.168.1.1', out: 'valida' }, { args: '10.0.0.255', out: 'valida' }, { args: '256.1.1.1', out: 'invalida' }, { args: '1.2.3', out: 'invalida' }, { args: 'a.b.c.d', out: 'invalida' }, { args: '1.2.3.4.5', out: 'invalida' }] },
+        { lv: 10, t: ['Cambiar la extensión', 'Change the extension'], tag: '${var%.*}',
+          why: ['Bash recorta cadenas sin llamar a ningún programa: `${f%.*}` quita desde el último punto hasta el final (la extensión) y `${f##*/}` quita la ruta. Es rápido y funciona con cualquier nombre.', 'Bash trims strings without calling any program: `${f%.*}` removes from the last dot to the end (the extension) and `${f##*/}` removes the path. It is fast and works on any name.'],
+          goal: ['El script recibe un nombre de archivo e imprime el mismo nombre con la extensión cambiada por .bak.', 'The script takes a file name and prints the same name with its extension replaced by .bak.'],
+          hints: [['${1%.*} es el nombre sin la última extensión.', '${1%.*} is the name without its last extension.'], ['echo "${1%.*}.bak"', 'echo "${1%.*}.bak"']],
+          need: [['${variable%…}', /\$\{\w+%/]],
+          tests: [{ args: 'informe.txt', out: 'informe.bak' }, { args: 'foto.tar.gz', out: 'foto.tar.bak' }, { args: 'datos/enero.csv', out: 'datos/enero.bak' }] },
+        { lv: 10, t: ['Si no me dicen nada…', 'If nobody tells me…'], tag: '${1:-valor}',
+          why: ['`${1:-mundo}` vale $1 si existe y no está vacío, y «mundo» si no. Con eso un script tiene valores por defecto sensatos sin un solo if.', '`${1:-mundo}` is $1 when it exists and is not empty, and "mundo" otherwise. That gives a script sensible defaults without a single if.'],
+          goal: ['El script saluda con «Hola, NOMBRE». Si no le pasan nombre, saluda a «mundo».', 'The script greets with "Hola, NAME". If given no name, it greets "mundo".'],
+          hints: [['Usa la expansión con valor por defecto en vez de un if.', 'Use the default-value expansion instead of an if.'], ['echo "Hola, ${1:-mundo}"', 'echo "Hola, ${1:-mundo}"']],
+          need: [['${1:-valor}', /\$\{\w+:-/]],
+          tests: [{ args: 'Ada', out: 'Hola, Ada' }, { args: '', out: 'Hola, mundo' }] },
+        { lv: 10, t: ['Contar vocales', 'Counting vowels'], tag: '${var:i:1}',
+          why: ['`${texto:i:1}` es el carácter en la posición i y `${#texto}` la longitud: con un bucle recorres la cadena letra a letra. Es la base de cualquier validación o cifrado hecho a mano.', '`${text:i:1}` is the character at position i and `${#text}` the length: a loop walks the string letter by letter. It is the basis of any hand-made validation or cipher.'],
+          goal: ['El script recibe un texto como primer argumento e imprime cuántas vocales tiene (a, e, i, o, u, en minúscula o mayúscula).', 'The script takes a text as its first argument and prints how many vowels it has (a, e, i, o, u, lower or upper case).'],
+          hints: [['for (( i = 0; i < ${#1}; i++ )) recorre las posiciones.', 'for (( i = 0; i < ${#1}; i++ )) walks the positions.'], ['case "${1:i:1}" in [aeiouAEIOU]) n=$(( n + 1 )) ;; esac', 'case "${1:i:1}" in [aeiouAEIOU]) n=$(( n + 1 )) ;; esac'], ['Empieza con n=0 para que imprima 0 si no hay ninguna.', 'Start with n=0 so it prints 0 when there are none.']],
+          need: [N.loop],
+          tests: [{ args: 'murcielago', out: '5' }, { args: 'BXF', out: '0' }, { args: 'AEIOU', out: '5' }, { args: '"hola mundo"', out: '4' }] },
+
+        // ---------- Nivel 11: herramientas de administración ----------
+        { lv: 11, t: ['Usuarios de un rol', 'Users with a role'], tag: 'CSV · IFS=,',
+          why: ['`while IFS=, read -r a b c` lee un CSV línea a línea y reparte las columnas en variables. Con eso filtras y conviertes datos sin salir de Bash.', '`while IFS=, read -r a b c` reads a CSV line by line and spreads the columns into variables. That lets you filter and convert data without leaving Bash.'],
+          goal: ['El script recibe un rol e imprime, uno por línea y en el orden del archivo, los nombres de usuarios.csv que tienen ese rol. Si no hay ninguno imprime «ninguno» y termina con código 1.', 'The script takes a role and prints, one per line and in file order, the names in usuarios.csv with that role. If there are none it prints "ninguno" and exits with code 1.'],
+          hints: [['while IFS=, read -r id nombre rol ciudad edad; do … done < usuarios.csv', 'while IFS=, read -r id nombre rol ciudad edad; do … done < usuarios.csv'], ['Lleva la cuenta de cuántos has impreso para saber si al final toca «ninguno» y exit 1.', 'Keep count of how many you printed to know whether "ninguno" and exit 1 apply at the end.']],
+          need: [N.arg1, N.exit],
+          tests: [{ args: 'admin', out: (v) => byRole(v, 'admin').join('\n'), code: 0 }, { args: 'profesor', out: (v) => byRole(v, 'profesor').join('\n'), code: 0 }, { args: 'jefe', out: 'ninguno', code: 1 }] },
+        { lv: 11, t: ['Copia de seguridad con red', 'A backup with a safety net'], tag: 'cp · mkdir -p · >&2',
+          why: ['Un script de copias tiene que comprobar antes de actuar y avisar bien si algo falla: los errores van por la salida de errores (>&2) y con un código distinto de 0, para que quien lo llame se entere.', 'A backup script must check before acting and report failures properly: errors go to standard error (>&2) with a non-zero code, so whoever calls it finds out.'],
+          goal: ['El script recibe un archivo. Si existe, lo copia a la carpeta copias (créala si falta) con el mismo nombre más .bak, e imprime «copiado NOMBRE». Si no existe, imprime «no existe» por la salida de errores y termina con código 2.', 'The script takes a file. If it exists, it copies it into the folder copias (create it if missing) under the same name plus .bak, and prints "copiado NAME". If it does not exist, it prints "no existe" on standard error and exits with code 2.'],
+          hints: [['[ -f "$1" ] comprueba que el archivo existe.', '[ -f "$1" ] checks the file exists.'], ['mkdir -p copias no falla si la carpeta ya está.', 'mkdir -p copias does not fail if the folder is already there.'], ['cp "$1" "copias/$1.bak" && echo "copiado $1"', 'cp "$1" "copias/$1.bak" && echo "copiado $1"']],
+          need: [N.fileTest, N.stderr, N.exit],
+          tests: [{ args: 'informe.txt', out: 'copiado informe.txt', code: 0 }, { args: 'fantasma.txt', out: '', err: 'no existe', code: 2 }],
+          after: (v) => (text(v, 'copias/informe.txt.bak').trim() === 'informe trimestral' ? true : tr('Falta la copia copias/informe.txt.bak o su contenido no coincide.', 'The copy copias/informe.txt.bak is missing or its contents differ.')) },
+        { lv: 11, t: ['Parte del servidor web', 'Web server report'], tag: 'awk dentro de un script',
+          why: ['Un script suele ser pegamento: llama a awk, grep o wc y presenta el resultado con un formato fijo que otro programa (o tu jefe) pueda leer.', 'A script is usually glue: it calls awk, grep or wc and presents the result in a fixed format another program (or your boss) can read.'],
+          goal: ['El script resume servidor/web.log en dos líneas: «total N» con el número de peticiones y «errores M» con las que tienen código 400 o superior (campo 9).', 'The script summarises servidor/web.log in two lines: "total N" with the number of requests and "errores M" with those having code 400 or above (field 9).'],
+          hints: [['wc -l < servidor/web.log da el total sin el nombre del archivo.', 'wc -l < servidor/web.log gives the total without the file name.'], ['awk \'$9 >= 400\' servidor/web.log | wc -l cuenta los errores.', 'awk \'$9 >= 400\' servidor/web.log | wc -l counts the errors.'], ['Guarda cada número en una variable con $( ) y luego haz los dos echo.', 'Store each number in a variable with $( ) and then do the two echos.']],
+          need: [N.echo, ['$( )', /\$\(|`/]],
+          tests: [{ out: (v) => 'total ' + web(v).length + '\nerrores ' + web(v).filter((r) => r.status >= 400).length }] },
+        { lv: 11, t: ['Las N que más piden', 'The top N requesters'], tag: 'sort · uniq -c · head',
+          why: ['Parametrizar una consulta la convierte en herramienta: el mismo script sirve para el top 3 o el top 10 con solo cambiar un argumento.', 'Parameterising a query turns it into a tool: the same script gives the top 3 or the top 10 by changing one argument.'],
+          goal: ['El script recibe un número N e imprime las N IP con más peticiones de servidor/web.log, de más a menos, una por línea con el formato «IP peticiones».', 'The script takes a number N and prints the N IPs with the most requests in servidor/web.log, most first, one per line in the format "IP requests".'],
+          hints: [['awk \'{print $1}\' servidor/web.log | sort | uniq -c | sort -rn', 'awk \'{print $1}\' servidor/web.log | sort | uniq -c | sort -rn'], ['head -n "$1" se queda con las N primeras.', 'head -n "$1" keeps the first N.'], ['uniq -c pone el número delante: dale la vuelta con awk \'{print $2, $1}\'.', 'uniq -c puts the number first: flip it with awk \'{print $2, $1}\'.']],
+          need: [N.arg1],
+          tests: [{ args: '1', out: (v) => topWeb(v, 1) }, { args: '3', out: (v) => topWeb(v, 3) }] },
+        { lv: 11, t: ['El vigilante del umbral', 'The threshold watcher'], tag: '$# · exit',
+          why: ['Los sistemas de monitorización funcionan con scripts así: reciben un valor y un límite, y responden con un código de salida. 0 es «todo bien», 1 «alerta», 2 «me has llamado mal».', 'Monitoring systems run on scripts like this: they take a value and a limit and answer with an exit code. 0 is "all fine", 1 "alert", 2 "you called me wrong".'],
+          goal: ['El script recibe un valor y un umbral. Si el valor es menor que el umbral imprime «OK» y termina con 0; si no, imprime «ALERTA» y termina con 1. Si no recibe exactamente dos argumentos imprime «uso: script.sh VALOR UMBRAL» por la salida de errores y termina con 2.', 'The script takes a value and a threshold. If the value is below the threshold it prints "OK" and exits with 0; otherwise it prints "ALERTA" and exits with 1. If it does not get exactly two arguments it prints "uso: script.sh VALOR UMBRAL" on standard error and exits with 2.'],
+          hints: [['Empieza por el caso de uso incorrecto: if [ $# -ne 2 ]; then … exit 2; fi', 'Start with the wrong-usage case: if [ $# -ne 2 ]; then … exit 2; fi'], ['[ "$1" -lt "$2" ] compara números.', '[ "$1" -lt "$2" ] compares numbers.']],
+          need: [N.argc, N.exit, N.stderr],
+          tests: [{ args: '45 80', out: 'OK', code: 0 }, { args: '92 80', out: 'ALERTA', code: 1 }, { args: '80 80', out: 'ALERTA', code: 1 }, { args: '5', out: '', err: 'uso: script.sh VALOR UMBRAL', code: 2 }] },
+
+        // ---------- Nivel 12: seguridad y automatización ----------
+        { lv: 12, t: ['Fallos por usuario', 'Failures per user'], tag: 'recuento',
+          why: ['Saber contra qué cuentas se concentran los intentos fallidos dice qué buscan los atacantes: casi siempre root y admin. Es un recuento por clave, con `uniq -c` o con un array asociativo.', 'Knowing which accounts the failed attempts target tells what attackers are after: nearly always root and admin. It is a count per key, with `uniq -c` or an associative array.'],
+          goal: ['El script imprime, para cada usuario con intentos fallidos (Failed) en acceso.log, una línea «usuario fallos». El orden de las líneas no importa.', 'The script prints, for each user with failed attempts (Failed) in acceso.log, a line "user failures". The order of the lines does not matter.'],
+          hints: [['En las líneas Failed el usuario es el campo 9.', 'On Failed lines the user is field 9.'], ['grep Failed acceso.log | awk \'{print $9}\' | sort | uniq -c', 'grep Failed acceso.log | awk \'{print $9}\' | sort | uniq -c'], ['Falta darle la vuelta: awk \'{print $2, $1}\'.', 'It still needs flipping: awk \'{print $2, $1}\'.']],
+          need: [['un recuento (uniq -c o declare -A)', /uniq\s+-c|declare\s+-A/]],
+          tests: [{ sorted: true, out: (v) => failedBy(v, /for (\S+) from/).map((e) => e[0] + ' ' + e[1]).join('\n') }] },
+        { lv: 12, t: ['Detector de fuerza bruta', 'Brute-force detector'], tag: 'umbral · awk',
+          why: ['Así empieza una regla de detección real: contar fallos por origen y avisar de los que pasan de un límite. Herramientas como fail2ban hacen exactamente esto.', 'This is how a real detection rule starts: count failures per source and flag those above a limit. Tools like fail2ban do exactly this.'],
+          goal: ['El script recibe un umbral e imprime, ordenadas alfabéticamente y una por línea, las IP con ese número de intentos fallidos o más en acceso.log. Si ninguna llega, imprime «sin sospechosos».', 'The script takes a threshold and prints, sorted alphabetically and one per line, the IPs with that many failed attempts or more in acceso.log. If none reaches it, it prints "sin sospechosos".'],
+          hints: [['En las líneas Failed la IP es el campo 11.', 'On Failed lines the IP is field 11.'], ['uniq -c da «veces IP»: awk -v n="$1" \'$1 >= n {print $2}\' se queda con las que superan el umbral.', 'uniq -c gives "count IP": awk -v n="$1" \'$1 >= n {print $2}\' keeps those reaching the threshold.'], ['Guarda el resultado en una variable y, si está vacía ([ -z "$r" ]), imprime el aviso.', 'Store the result in a variable and, if it is empty ([ -z "$r" ]), print the notice.']],
+          need: [N.arg1, N.iff],
+          tests: [{ args: '10', out: (v) => suspects(v, 10) }, { args: '1', out: (v) => suspects(v, 1) }, { args: '999', out: 'sin sospechosos' }] },
+        { lv: 12, t: ['Cifrado César', 'Caesar cipher'], tag: 'tr · aritmética',
+          why: ['El cifrado más antiguo: desplazar cada letra n posiciones en el abecedario, dando la vuelta al llegar a la z. No protege nada, pero programarlo enseña a trabajar con códigos de carácter y con el módulo.', 'The oldest cipher: shift each letter n places along the alphabet, wrapping round after z. It protects nothing, but coding it teaches character codes and the modulo.'],
+          goal: ['El script recibe un desplazamiento (de 1 a 25) y un texto en minúsculas, e imprime el texto con cada letra desplazada ese número de posiciones. Lo que no sea una letra se queda igual.', 'The script takes a shift (1 to 25) and a lowercase text, and prints the text with each letter shifted that many places. Anything that is not a letter stays the same.'],
+          hints: [['Con el abecedario en una variable, ${abc:n}${abc:0:n} es el abecedario girado n posiciones.', 'With the alphabet in a variable, ${abc:n}${abc:0:n} is the alphabet rotated n places.'], ['tr traduce de un abecedario al otro: echo "$2" | tr "$abc" "$girado"', 'tr translates from one alphabet to the other: echo "$2" | tr "$abc" "$girado"']],
+          need: [['tr o aritmética', /\btr\b|\$\(\(/]],
+          tests: [{ args: '3 hola', out: 'krod' }, { args: '1 xyz', out: 'yza' }, { args: '13 "hola mundo"', out: 'ubyn zhaqb' }, { args: '25 "b-c 2"', out: 'a-b 2' }] },
+        { lv: 12, t: ['¿Cuál han cambiado?', 'Which one was changed?'], tag: 'md5sum · bucle',
+          why: ['Comparar huellas es como se comprueba que un archivo no ha sido manipulado. Un script que recorre varios archivos y compara cada huella con la buena automatiza una verificación de integridad.', 'Comparing fingerprints is how you check a file has not been tampered with. A script walking several files and comparing each fingerprint with the good one automates an integrity check.'],
+          goal: ['hash.txt guarda una huella MD5. El script recorre cand1.txt, cand2.txt y cand3.txt e imprime el nombre del archivo cuya huella coincide.', 'hash.txt holds an MD5 fingerprint. The script walks cand1.txt, cand2.txt and cand3.txt and prints the name of the file whose fingerprint matches.'],
+          hints: [['md5sum archivo | cut -d\' \' -f1 da solo la huella.', 'md5sum file | cut -d\' \' -f1 gives just the fingerprint.'], ['for f in cand*.txt; do … done, comparando con $(cat hash.txt).', 'for f in cand*.txt; do … done, comparing with $(cat hash.txt).']],
+          need: [N.forr, ['md5sum', /\bmd5sum\b/]],
+          tests: [{ out: 'cand3.txt' }] },
+        { lv: 12, t: ['Opciones como las de verdad', 'Options like the real thing'], tag: 'getopts',
+          why: ['Las órdenes de Linux aceptan opciones con guion en cualquier orden. `getopts` las procesa por ti: en `"u:n:"` los dos puntos dicen que esa opción lleva un valor, que llega en $OPTARG.', 'Linux commands take dash options in any order. `getopts` parses them for you: in `"u:n:"` the colon says that option takes a value, delivered in $OPTARG.'],
+          goal: ['El script acepta -u USUARIO y -n NUMERO en cualquier orden e imprime «usuario=USUARIO n=NUMERO». Si no se pasa -n, vale 1. Con una opción desconocida termina con un código distinto de 0.', 'The script accepts -u USER and -n NUMBER in any order and prints "usuario=USER n=NUMBER". Without -n it defaults to 1. With an unknown option it exits with a non-zero code.'],
+          hints: [['while getopts "u:n:" opt; do case "$opt" in u) usuario=$OPTARG ;; n) n=$OPTARG ;; *) exit 1 ;; esac; done', 'while getopts "u:n:" opt; do case "$opt" in u) usuario=$OPTARG ;; n) n=$OPTARG ;; *) exit 1 ;; esac; done'], ['Da el valor por defecto antes del bucle: n=1', 'Set the default before the loop: n=1']],
+          need: [['getopts', /\bgetopts\b/], N.cas],
+          tests: [{ args: '-u ana -n 3', out: 'usuario=ana n=3', code: 0 }, { args: '-u luis', out: 'usuario=luis n=1', code: 0 }, { args: '-n 2 -u eva', out: 'usuario=eva n=2', code: 0 }, { args: '-x', codeNot: 0 }] }
     ];
 
     // ---------- De los casos de prueba a la comprobación ----------

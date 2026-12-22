@@ -36,7 +36,7 @@
 
     // El escenario de las lecciones es un script de shell aparte: se descarga,
     // se copia a la máquina y define la función bxf_seed.
-    const seedScript = fetch('/assets/v86/learn-seed.sh?v=1').then((r) => {
+    const seedScript = fetch('/assets/v86/learn-seed.sh?v=2').then((r) => {
         if (!r.ok) throw new Error('learn-seed.sh: HTTP ' + r.status);
         return r.text();
     });
