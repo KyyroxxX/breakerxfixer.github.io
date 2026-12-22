@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reto del concurso — Breaker x Fixer</title>
+    <meta name="robots" content="noindex">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="/main.js?v=3.0.0" defer></script>
+    <script src="/social.js?v=3.0.0" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <link rel="stylesheet" href="/css/pages/terminal.css?v=3.2.0">
+    <link rel="stylesheet" href="/css/pages/contest-room.css?v=3.2.0">
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js" defer></script>
+    <script src="/js/linux-vm.js?v=3.2.0" defer></script>
+    <script src="/js/contest-room.js?v=3.2.0" defer></script>
+</head>
+
+<body class="page-terminal page-room">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main" class="room">
+        <aside class="room__side" aria-label="Reto">
+            <div class="room__top">
+                <a class="room__back" id="room-back" href="/contests.html">← <span data-en="Contest" data-es="Concurso">Concurso</span></a>
+                <span class="room__contest" id="room-contest"></span>
+            </div>
+
+            <section class="room__statement">
+                <div class="room__statement-head">
+                    <span class="chip chip--tone is-fixer" id="room-code">—</span>
+                    <span class="chip" id="room-points"></span>
+                    <span class="chip chip--easy" id="room-solved" hidden data-en="solved" data-es="resuelto">resuelto</span>
+                </div>
+                <h1 id="room-title">Reto</h1>
+                <pre class="room__text" id="room-text"></pre>
+            </section>
+
+            <details class="room__rules">
+                <summary data-en="Rules of the contest" data-es="Normas del concurso">Normas del concurso</summary>
+                <ul>
+                    <li data-en="Write the solution here. Pasting a finished solution counts as copying: your work on the challenge is deleted and you get a warning. Three warnings disqualify you." data-es="La solución se escribe aquí. Pegar una solución ya hecha cuenta como copia: se borra tu trabajo en el reto y recibes un aviso. Con tres avisos quedas descalificado.">La solución se escribe aquí. Pegar una solución ya hecha cuenta como copia: se borra tu trabajo en el reto y recibes un aviso. Con tres avisos quedas descalificado.</li>
+                    <li data-en="Every submission is run and graded by an AI judge (Claude). To detect copying we record pastes (size only), tab switches, test runs and submissions." data-es="Cada envío lo ejecuta y lo evalúa un juez de IA (Claude). Para detectar copias se registran los pegados (solo su tamaño), los cambios de pestaña, las pruebas y los envíos.">Cada envío lo ejecuta y lo evalúa un juez de IA (Claude). Para detectar copias se registran los pegados (solo su tamaño), los cambios de pestaña, las pruebas y los envíos.</li>
+                </ul>
+            </details>
+
+            <section class="ide" id="room-ide">
+                <div class="ide__bar">
+                    <span class="ide__file">solucion.sh</span>
+                    <span class="ide__state" id="ide-state" aria-live="polite"></span>
+                    <button type="button" class="btn btn--sm" id="ide-run" title="Ctrl+Enter"><span aria-hidden="true">▶</span> <span data-en="Test" data-es="Probar">Probar</span></button>
+                    <button type="button" class="btn btn--sm ide__send" id="ide-send" title="Ctrl+Mayús+Enter" data-en="Submit" data-es="Enviar">Enviar</button>
+                </div>
+                <div class="ide__body">
+                    <div class="ide__gutter" id="ide-gutter" aria-hidden="true">1</div>
+                    <textarea class="ide__code" id="ide-code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="solucion.sh"></textarea>
+                </div>
+                <div class="ide__foot">
+                    <span id="ide-strikes" class="ide__strikes" hidden></span>
+                    <span id="ide-pos">Ln 1, Col 1</span>
+                    <span class="ide__keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> <span data-en="test" data-es="probar">probar</span> · <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Enter</kbd> <span data-en="submit" data-es="enviar">enviar</span></span>
+                </div>
+            </section>
+        </aside>
+
+        <section class="tty__window room__vm" id="tty-window" aria-label="Terminal Linux">
+            <div class="tty__bar">
+                <span class="tty__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tty__title"><b>root@bxf</b><span class="tty__path">: ~</span></span>
+                <span class="tty__state" id="tty-state" aria-live="polite">apagada</span>
+                <div class="tty__actions">
+                    <button type="button" class="tty__btn" id="tty-clear" data-en="Clear" data-es="Limpiar">Limpiar</button>
+                    <button type="button" class="tty__btn" id="tty-restart" data-en="Restart" data-es="Reiniciar">Reiniciar</button>
+                </div>
+            </div>
+            <div class="tty__screen">
+                <div class="tty__term" id="tty-term"></div>
+                <div class="tty__boot" id="tty-boot">
+                    <p class="tty__boot-title" id="tty-boot-title">Arrancando Linux</p>
+                    <div class="tty__boot-track"><i id="tty-boot-fill"></i></div>
+                    <p class="tty__boot-step" id="tty-boot-step">preparando el emulador…</p>
+                    <button type="button" class="btn btn--primary" id="tty-retry" hidden>Reintentar</button>
+                </div>
+            </div>
+            <div class="tty__status">
+                <span>Linux 6.8 · Bash 5.2</span>
+                <span data-en="your script: /mnt/solucion.sh" data-es="tu script: /mnt/solucion.sh">tu script: /mnt/solucion.sh</span>
+            </div>
+        </section>
+    </main>
+
+    <div class="verdict" id="verdict" hidden role="dialog" aria-modal="true" aria-labelledby="verdict-title">
+        <div class="verdict__card">
+            <p class="verdict__kicker" id="verdict-kicker"></p>
+            <h2 id="verdict-title"></h2>
+            <p class="verdict__text" id="verdict-text"></p>
+            <ul class="verdict__tests" id="verdict-tests"></ul>
+            <div class="verdict__actions">
+                <a class="btn" id="verdict-back" href="/contests.html" data-en="Back to the contest" data-es="Volver al concurso">Volver al concurso</a>
+                <button type="button" class="btn btn--primary" id="verdict-close" data-en="Keep going" data-es="Seguir">Seguir</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

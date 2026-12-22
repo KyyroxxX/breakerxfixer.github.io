@@ -1,0 +1,398 @@
+/*
+ * Sala de un reto de concurso (reto.html).
+ *
+ * El participante escribe su script en el editor, lo prueba en un Linux real
+ * con Bash (js/linux-vm.js) y lo envía. Cada envío lo evalúa la Edge Function
+ * `contest-judge` (Claude ejecuta el script contra el enunciado) y la función
+ * `contest-integrity` vigila las copias. Ver supabase/README.md.
+ *
+ * El reto llega desde contests.html en localStorage (bxf_contest_terminal_ctx).
+ */
+(function () {
+    const CTX_KEY = 'bxf_contest_terminal_ctx';
+    const BLANK = '#!/bin/bash\n\n';
+    const BIG_PASTE_CHARS = 150;
+    const $ = (id) => document.getElementById(id);
+
+    let ctx = null;
+    try {
+        ctx = JSON.parse(localStorage.getItem(CTX_KEY) || 'null');
+    } catch (_) {
+        ctx = null;
+    }
+    if (!ctx || !ctx.contestId || !ctx.challengeCode) {
+        window.location.replace('/contests.html');
+        return;
+    }
+    if (!window.BXFLinux) return;
+
+    const code = $('ide-code');
+    const gutter = $('ide-gutter');
+    const stateEl = $('ide-state');
+    const runBtn = $('ide-run');
+    const sendBtn = $('ide-send');
+    const verdictEl = $('verdict');
+    const draftKey = 'bxf_room_draft_' + ctx.contestId + '_' + ctx.challengeCode;
+    const returnUrl = ctx.returnUrl || '/contests.html?id=' + encodeURIComponent(ctx.contestId);
+
+    let sb = null;
+    let busy = false;
+    let locked = false;
+    let reviewTimer = null;
+
+    const es = () => document.documentElement.lang !== 'en';
+    const tr = (a, b) => (es() ? a : b);
+
+    // ---------- Enunciado ----------
+    $('room-code').textContent = ctx.challengeCode;
+    $('room-points').textContent = (ctx.challengePoints || '0') + ' pts';
+    $('room-title').textContent = ctx.challengeTitle || ctx.challengeCode;
+    $('room-text').textContent = (ctx.challengeDescription || '').trim();
+    $('room-contest').textContent = ctx.contestTitle || '';
+    $('room-back').href = returnUrl;
+    $('verdict-back').href = returnUrl;
+    document.title = ctx.challengeCode + ' · ' + (ctx.contestTitle || 'Concurso') + ' — Breaker x Fixer';
+
+    // ---------- Editor ----------
+    const setState = (text, kind) => {
+        stateEl.textContent = text;
+        stateEl.dataset.kind = kind || '';
+    };
+
+    const renderGutter = () => {
+        const lines = code.value.split('\n').length;
+        let out = '';
+        for (let i = 1; i <= lines; i++) out += i + '\n';
+        gutter.textContent = out;
+        gutter.scrollTop = code.scrollTop;
+    };
+
+    const renderPos = () => {
+        const before = code.value.slice(0, code.selectionStart).split('\n');
+        $('ide-pos').textContent = 'Ln ' + before.length + ', Col ' + (before[before.length - 1].length + 1);
+    };
+
+    let saveTimer = null;
+    const saveDraft = () => {
+        try { localStorage.setItem(draftKey, code.value); } catch (_) { /* sin almacenamiento */ }
+        setState(tr('guardado', 'saved'), '');
+    };
+
+    try { code.value = localStorage.getItem(draftKey) || BLANK; } catch (_) { code.value = BLANK; }
+    renderGutter();
+
+    code.addEventListener('input', () => {
+        renderGutter();
+        renderPos();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveDraft, 400);
+    });
+    code.addEventListener('scroll', () => { gutter.scrollTop = code.scrollTop; });
+    ['keyup', 'click', 'focus'].forEach((evt) => code.addEventListener(evt, renderPos));
+    code.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            if (e.shiftKey) submit();
+            else runScript();
+        } else if (e.key === 'Tab' && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            code.setRangeText('    ', code.selectionStart, code.selectionEnd, 'end');
+            code.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    });
+
+    const setBusy = (value) => {
+        busy = value;
+        runBtn.disabled = value || locked;
+        sendBtn.disabled = value || locked;
+    };
+
+    // ---------- Máquina Linux ----------
+    const bootEl = $('tty-boot');
+    const ttyState = $('tty-state');
+    const STEP = {
+        emulator: ['descargando el emulador…', 'downloading the emulator…'],
+        image: ['descargando Linux', 'downloading Linux'],
+        kernel: ['iniciando el núcleo…', 'starting the kernel…'],
+        shell: ['instalando Bash…', 'installing Bash…']
+    };
+    const setTty = (state, label) => {
+        ttyState.dataset.state = state;
+        ttyState.textContent = label;
+    };
+
+    const vm = window.BXFLinux.create({
+        termEl: $('tty-term'),
+        fontSize: 13,
+        welcome: tr(
+            'Escribe tu solución a la izquierda. «Probar» la ejecuta aquí; «Enviar» la manda al juez.',
+            'Write your solution on the left. "Test" runs it here; "Submit" sends it to the judge.'
+        ),
+        onProgress(pct, step, loaded, total) {
+            $('tty-boot-fill').style.width = Math.round(pct) + '%';
+            if (!STEP[step]) return;
+            const text = tr(STEP[step][0], STEP[step][1]);
+            $('tty-boot-step').textContent = step === 'image' && total
+                ? text + ' · ' + (loaded / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB'
+                : text;
+        },
+        onReady() {
+            setTty('ready', tr('encendida', 'running'));
+            bootEl.classList.add('is-done');
+            setBusy(false);
+        },
+        onError(err) {
+            setTty('error', 'error');
+            bootEl.classList.add('is-error');
+            $('tty-boot-title').textContent = tr('No ha podido arrancar', 'Could not boot');
+            $('tty-boot-step').textContent = String((err && err.message) || err);
+            $('tty-retry').hidden = false;
+        }
+    });
+
+    const bootVm = (restart) => {
+        $('tty-retry').hidden = true;
+        bootEl.classList.remove('is-error', 'is-done');
+        $('tty-boot-title').textContent = tr('Arrancando Linux', 'Booting Linux');
+        setTty('booting', tr('arrancando', 'booting'));
+        setBusy(true);
+        return restart ? vm.restart() : vm.boot();
+    };
+    $('tty-clear').addEventListener('click', () => { vm.clear(); vm.focus(); });
+    $('tty-restart').addEventListener('click', () => bootVm(true));
+    $('tty-retry').addEventListener('click', () => bootVm(true));
+
+    // ---------- Veredicto y avisos ----------
+    const showVerdict = (kind, kicker, title, text, tests, closable) => {
+        verdictEl.dataset.kind = kind;
+        $('verdict-kicker').textContent = kicker;
+        $('verdict-title').textContent = title;
+        $('verdict-text').textContent = text;
+        const list = $('verdict-tests');
+        list.innerHTML = '';
+        (tests || []).forEach((t) => {
+            const li = document.createElement('li');
+            const mark = document.createElement('span');
+            mark.className = t.passed ? 'is-ok' : 'is-ko';
+            mark.textContent = t.passed ? '✓' : '✗';
+            const body = document.createElement('span');
+            const name = document.createElement('b');
+            name.textContent = t.name;
+            body.append(name, document.createTextNode(t.detail ? ' — ' + t.detail : ''));
+            li.append(mark, body);
+            list.appendChild(li);
+        });
+        $('verdict-close').hidden = closable === false;
+        $('verdict-back').hidden = kind !== 'pass' && kind !== 'out';
+        verdictEl.hidden = false;
+        if (closable !== false) $('verdict-close').focus();
+    };
+    $('verdict-close').addEventListener('click', () => { verdictEl.hidden = true; code.focus(); });
+
+    const showStrikes = (n) => {
+        if (!n) return;
+        const el = $('ide-strikes');
+        el.hidden = false;
+        el.textContent = tr('Avisos: ', 'Warnings: ') + Math.min(3, n) + ' / 3';
+    };
+
+    const lock = (label) => {
+        locked = true;
+        code.readOnly = true;
+        setBusy(false);
+        setState(label, 'err');
+    };
+
+    const markSolved = () => {
+        $('room-solved').hidden = false;
+        sendBtn.disabled = true;
+        sendBtn.textContent = tr('Resuelto', 'Solved');
+        locked = true;
+        runBtn.disabled = false;
+    };
+
+    // ---------- Registro de actividad e integridad ----------
+    const logActivity = (event, detail, withScript) => {
+        if (!sb) return;
+        sb.rpc('log_contest_activity', {
+            p_contest_id: ctx.contestId,
+            p_challenge_code: String(ctx.challengeCode),
+            p_event: event,
+            p_detail: detail || {},
+            p_script: withScript ? code.value.slice(0, 20000) : null
+        }).then(() => {}, () => {});
+    };
+
+    const applyReview = (result) => {
+        if (!result || !result.strike) return;
+        code.value = BLANK;
+        code.dispatchEvent(new Event('input', { bubbles: true }));
+        saveDraft();
+        showStrikes(result.strikes);
+        if (result.disqualified) {
+            showStrikes(3);
+            lock(tr('descalificado', 'disqualified'));
+            showVerdict('out', tr('descalificación', 'disqualification'),
+                tr('Quedas fuera de este concurso', 'You are out of this contest'),
+                tr('Has acumulado tres avisos por copia. Tus envíos se han anulado y ya no puedes puntuar aquí. Si crees que es un error, escribe a soporte desde tu panel de cuenta.',
+                    'You have three warnings for copying. Your submissions are void and you can no longer score here. If you think this is a mistake, contact support from your account panel.'));
+        } else {
+            showVerdict('strike', tr('aviso de integridad', 'integrity warning'),
+                tr('Aviso ' + result.strikes + ' de 3', 'Warning ' + result.strikes + ' of 3'),
+                (result.summary ? result.summary + ' ' : '') +
+                tr('Se ha borrado tu trabajo en este reto. Escribe la solución en el editor: al tercer aviso quedas descalificado.',
+                    'Your work on this challenge was deleted. Write the solution in the editor: the third warning disqualifies you.'));
+        }
+    };
+
+    const requestReview = () => {
+        if (!sb || locked) return;
+        sb.functions
+            .invoke('contest-integrity', {
+                body: { contest_id: ctx.contestId, challenge_code: String(ctx.challengeCode), script: code.value.slice(0, 20000) }
+            })
+            .then((res) => applyReview(res && res.data), () => {});
+    };
+    const scheduleReview = (ms) => {
+        clearTimeout(reviewTimer);
+        reviewTimer = setTimeout(requestReview, ms);
+    };
+
+    code.addEventListener('paste', (e) => {
+        const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        logActivity('paste', { chars: text.length, lines: text.split('\n').length });
+        if (text.length >= BIG_PASTE_CHARS) scheduleReview(1800);
+    });
+    window.addEventListener('blur', () => logActivity('blur'));
+    window.addEventListener('focus', () => logActivity('focus'));
+
+    // ---------- Probar y enviar ----------
+    async function runScript() {
+        if (busy || !vm.ready) return;
+        setBusy(true);
+        setState(tr('ejecutando…', 'running…'), 'run');
+        try {
+            await vm.writeFile('solucion.sh', code.value);
+            vm.run('bash /mnt/solucion.sh');
+            logActivity('run', { lines: code.value.split('\n').length }, true);
+            setState(tr('en ejecución en la terminal', 'running in the terminal'), 'ok');
+        } catch (_) {
+            setState(tr('no se ha podido ejecutar', 'could not run'), 'err');
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    const JUDGE_ERRORS = {
+        NOT_AUTHENTICATED: ['Entra con tu cuenta para enviar soluciones.', 'Sign in to submit solutions.'],
+        CONTEST_NOT_ACTIVE: ['El concurso todavía no admite envíos.', 'The contest is not accepting submissions yet.'],
+        CONTEST_ENDED: ['El concurso ha terminado: ya no se admiten envíos.', 'The contest is over: submissions are closed.'],
+        CONTEST_DISQUALIFIED: ['Estás descalificado de este concurso.', 'You are disqualified from this contest.'],
+        CONTEST_NOT_FOUND: ['No se ha encontrado el concurso.', 'Contest not found.'],
+        CHALLENGE_NOT_FOUND: ['No se ha encontrado el reto.', 'Challenge not found.'],
+        EMPTY_SCRIPT: ['El script está vacío.', 'The script is empty.'],
+        SCRIPT_TOO_LONG: ['El script es demasiado largo.', 'The script is too long.'],
+        TOO_FAST: ['Espera unos segundos antes de volver a enviar.', 'Wait a few seconds before submitting again.'],
+        JUDGE_BUSY: ['El juez está ocupado. Vuelve a enviarlo en un momento.', 'The judge is busy. Try again in a moment.'],
+        JUDGE_UNAVAILABLE: ['El juez no está disponible ahora mismo. Tu script no se ha evaluado.', 'The judge is unavailable right now. Your script was not graded.'],
+        JUDGE_NO_VERDICT: ['El juez no ha llegado a un veredicto. Vuelve a enviarlo.', 'The judge did not reach a verdict. Please submit again.']
+    };
+
+    async function submit() {
+        if (busy || locked) return;
+        if (!sb) return;
+        const { data: sessionData } = await sb.auth.getSession();
+        if (!sessionData || !sessionData.session) {
+            showVerdict('fail', tr('envío', 'submission'), tr('Hace falta una cuenta', 'You need an account'),
+                tr(JUDGE_ERRORS.NOT_AUTHENTICATED[0], JUDGE_ERRORS.NOT_AUTHENTICATED[1]));
+            return;
+        }
+        setBusy(true);
+        setState(tr('el juez está evaluando…', 'the judge is grading…'), 'run');
+        logActivity('submit', { lines: code.value.split('\n').length }, true);
+        showVerdict('wait', tr('juez', 'judge'), tr('Evaluando tu envío', 'Grading your submission'),
+            tr('Claude está ejecutando tu script con varios casos de prueba. Suele tardar menos de un minuto.',
+                'Claude is running your script against several test cases. It usually takes under a minute.'), [], false);
+        $('verdict-title').insertAdjacentHTML('afterbegin', '<span class="verdict__spinner" aria-hidden="true"></span>');
+
+        let data = null;
+        let errorCode = null;
+        try {
+            const res = await sb.functions.invoke('contest-judge', {
+                body: { contest_id: ctx.contestId, challenge_code: String(ctx.challengeCode), script: code.value }
+            });
+            data = res.data;
+            if (res.error) {
+                errorCode = 'JUDGE_UNAVAILABLE';
+                try {
+                    const body = await res.error.context.json();
+                    if (body && body.error) errorCode = body.error;
+                } catch (_) { /* respuesta sin cuerpo JSON */ }
+            } else if (data && data.error) {
+                errorCode = data.error;
+            }
+        } catch (_) {
+            errorCode = 'JUDGE_UNAVAILABLE';
+        }
+        setBusy(false);
+
+        if (errorCode || !data) {
+            const msg = JUDGE_ERRORS[errorCode] || JUDGE_ERRORS.JUDGE_UNAVAILABLE;
+            setState(tr('sin evaluar', 'not graded'), 'err');
+            showVerdict('fail', tr('envío', 'submission'), tr('No se ha podido evaluar', 'Could not be graded'), tr(msg[0], msg[1]));
+            return;
+        }
+
+        if (data.passed) {
+            setState(tr('reto superado', 'challenge solved'), 'ok');
+            markSolved();
+            showVerdict('pass', tr('reto superado', 'challenge solved'),
+                data.already_solved ? tr('Ya lo tenías resuelto', 'Already solved') : '+' + (data.points || 0) + ' ' + tr('puntos', 'points'),
+                data.feedback || '', data.tests);
+        } else {
+            setState(tr('no supera las pruebas', 'does not pass the tests'), 'err');
+            showVerdict('fail', tr('todavía no', 'not yet'), tr('No supera las pruebas', 'It does not pass the tests'),
+                data.feedback || '', data.tests);
+        }
+        scheduleReview(400);
+    }
+
+    runBtn.addEventListener('click', runScript);
+    sendBtn.addEventListener('click', submit);
+
+    // ---------- Arranque ----------
+    const loadStanding = async () => {
+        logActivity('open');
+        sb.from('contest_integrity_reviews').select('id', { count: 'exact', head: true })
+            .eq('contest_id', ctx.contestId).eq('action', 'strike')
+            .then((res) => { if (res && res.count) showStrikes(res.count); }, () => {});
+        sb.from('contest_disqualifications').select('user_id').eq('contest_id', ctx.contestId)
+            .then((res) => {
+                if (res && res.data && res.data.length) {
+                    showStrikes(3);
+                    lock(tr('descalificado', 'disqualified'));
+                }
+            }, () => {});
+        if (ctx.challengeId) {
+            const { data: sessionData } = await sb.auth.getSession();
+            const uid = sessionData && sessionData.session ? sessionData.session.user.id : null;
+            if (!uid) return;
+            sb.from('contest_solves').select('id').eq('challenge_id', ctx.challengeId).eq('user_id', uid).limit(1)
+                .then((res) => { if (res && res.data && res.data.length) markSolved(); }, () => {});
+        }
+    };
+
+    const waitForSupabase = (tries) => {
+        if (window._sbClient) {
+            sb = window._sbClient;
+            loadStanding();
+            return;
+        }
+        if (tries < 120) setTimeout(() => waitForSupabase(tries + 1), 50);
+    };
+
+    setState(tr('guardado', 'saved'), '');
+    bootVm(false);
+    document.addEventListener('DOMContentLoaded', () => waitForSupabase(0));
+    if (document.readyState !== 'loading') waitForSupabase(0);
+})();

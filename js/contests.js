@@ -762,7 +762,7 @@
                         localStorage.setItem('bxf_contest_terminal_ctx', JSON.stringify(payload));
                 } catch (_) { /* ignore */ }
                     window.location.href =
-                        '/sandbox.html?contest=1&cid=' +
+                        '/reto.html?contest=1&cid=' +
                         encodeURIComponent(String(activeContestId || '')) +
                         '&v=2.6.57';
                     return;
