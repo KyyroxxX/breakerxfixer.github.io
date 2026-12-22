@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: 'CYBER_ENTITY', min: 1500, color: '#f38ba8' },
         { name: 'DATA_BREACHER', min: 3000, color: '#ff8c00' },
         { name: 'VOID_WALKER', min: 6000, color: '#9ef01a' },
-        { name: 'OMNISCIENT_BREAKER', min: 8000, color: '#ffffff' }
+        { name: 'OMNISCIENT_BREAKER', min: 10000, color: '#ffffff' }
     ];
 
     const getRankInfo = (pts) => {

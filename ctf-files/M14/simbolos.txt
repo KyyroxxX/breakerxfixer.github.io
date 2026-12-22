@@ -1,0 +1,5 @@
+08049000 T _start
+08049162 T saluda
+080491d6 T sala_secreta
+0804921b T main
+0804c020 B canary

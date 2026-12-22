@@ -1,0 +1,5 @@
+Protocolo RELAY 1.0 (extracto)
+- Todas las tramas empiezan por el texto  RELAY/1.0 TRAMA=NN  seguido del mensaje.
+- Cada trama se cifra con XOR y una clave de 8 caracteres que se repite.
+- La clave vuelve a empezar desde el principio en cada trama.
+- tramas.hex trae una trama por linea, en hexadecimal.

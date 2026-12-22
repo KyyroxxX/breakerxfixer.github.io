@@ -1,0 +1,6 @@
+usuario     cargo
+p.soler     tenor
+i.marin     contralto
+n.vega      directora del coro (administra el sistema)
+j.prat      baritono
+l.duran     archivo

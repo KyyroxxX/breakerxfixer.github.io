@@ -12,7 +12,7 @@
     }
 
     function diffEs(d) {
-        return String(d).replace('Easy', 'Fácil').replace('Medium', 'Media').replace('Hard', 'Difícil');
+        return String(d).replace('Easy', 'Fácil').replace('Medium', 'Media').replace('Hard', 'Difícil').replace('Insane', 'Extrema');
     }
 
     function esc(s) {
