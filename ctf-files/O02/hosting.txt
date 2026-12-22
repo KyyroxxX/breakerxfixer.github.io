@@ -1,0 +1,4 @@
+Aviso del proveedor NubeBarata (archivo publico de bajas, 2021):
+"El rango 198.51.100.0/24 corresponde a servidores compartidos. Las cuentas
+dadas de baja liberan su IP, que se reasigna al siguiente cliente que la pida."
+Cuentas dadas de baja en 2020: ..., acme-logistica (campana promocional), ...

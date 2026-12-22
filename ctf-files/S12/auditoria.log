@@ -1,0 +1,1080 @@
+2026-03-12 10:15:01 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_5673.pdf
+2026-03-12 10:15:06 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_7471.pptx
+2026-03-12 10:15:09 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_4373.pptx
+2026-03-12 10:15:14 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_3608.txt
+2026-03-12 10:15:19 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_2918.jpg
+2026-03-12 10:15:19 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_3890.xlsx
+2026-03-12 10:15:24 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_4364.pdf
+2026-03-12 10:15:28 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_7695.pdf
+2026-03-12 10:15:33 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_3744.txt
+2026-03-12 10:15:37 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_7125.pptx
+2026-03-12 10:15:37 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_3658.xlsx
+2026-03-12 10:15:42 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_7095.pptx
+2026-03-12 10:15:46 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_1170.xlsx
+2026-03-12 10:15:50 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_2347.txt
+2026-03-12 10:15:54 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_5998.xlsx
+2026-03-12 10:15:54 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_4933.jpg
+2026-03-12 10:15:55 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_0348.jpg
+2026-03-12 10:15:55 pid=3300 proc=backup.exe op=close path=C:\Compartido\Contabilidad\archivo_7968.txt
+2026-03-12 10:15:58 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_7482.txt
+2026-03-12 10:16:02 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_8091.pdf
+2026-03-12 10:16:04 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_7693.pptx
+2026-03-12 10:16:06 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_6689.jpg
+2026-03-12 10:16:11 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Fotos\archivo_8420.pptx
+2026-03-12 10:16:15 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Fotos\archivo_7799.txt
+2026-03-12 10:16:18 pid=6012 proc=chrome.exe op=close path=C:\Users\luis\Escritorio\archivo_8566.pptx
+2026-03-12 10:16:23 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Fotos\archivo_2002.pdf
+2026-03-12 10:16:24 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_8948.pdf
+2026-03-12 10:16:24 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Fotos\archivo_7537.xlsx
+2026-03-12 10:16:25 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_6232.pptx
+2026-03-12 10:16:27 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_3183.pdf
+2026-03-12 10:16:29 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_0732.pptx
+2026-03-12 10:16:31 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_0196.pdf
+2026-03-12 10:16:33 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Fotos\archivo_0263.jpg
+2026-03-12 10:16:33 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_5914.pdf
+2026-03-12 10:16:33 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_8597.jpg
+2026-03-12 10:16:38 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_0718.txt
+2026-03-12 10:16:43 pid=908 proc=svchost.exe op=open path=C:\Compartido\Contabilidad\archivo_8415.pptx
+2026-03-12 10:16:47 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Fotos\archivo_2428.pdf
+2026-03-12 10:16:49 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_0444.pdf
+2026-03-12 10:16:51 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_7981.pdf
+2026-03-12 10:16:51 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_0369.pptx
+2026-03-12 10:16:54 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_3598.xlsx
+2026-03-12 10:16:59 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_6252.pptx
+2026-03-12 10:17:04 pid=5388 proc=excel.exe op=write path=C:\Compartido\Contabilidad\archivo_0418.pdf
+2026-03-12 10:17:06 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_3584.xlsx
+2026-03-12 10:17:08 pid=5120 proc=winword.exe op=open path=C:\Users\luis\Escritorio\archivo_3590.txt
+2026-03-12 10:17:08 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_6431.jpg
+2026-03-12 10:17:09 pid=908 proc=svchost.exe op=close path=C:\Users\luis\Escritorio\archivo_7828.xlsx
+2026-03-12 10:17:09 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_4744.jpg
+2026-03-12 10:17:13 pid=6012 proc=chrome.exe op=open path=C:\Users\ana\Fotos\archivo_8671.docx
+2026-03-12 10:17:16 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_0162.pptx
+2026-03-12 10:17:18 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_1008.docx
+2026-03-12 10:17:21 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_8107.txt
+2026-03-12 10:17:22 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_1398.jpg
+2026-03-12 10:17:23 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Documentos\archivo_4752.txt
+2026-03-12 10:17:24 pid=6012 proc=chrome.exe op=read path=C:\Compartido\RRHH\archivo_7224.pdf
+2026-03-12 10:17:26 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_6244.pdf
+2026-03-12 10:17:26 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_0816.pdf
+2026-03-12 10:17:29 pid=6012 proc=chrome.exe op=close path=C:\Compartido\Contabilidad\archivo_6371.pptx
+2026-03-12 10:17:34 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_0175.txt
+2026-03-12 10:17:35 pid=6012 proc=chrome.exe op=close path=C:\Compartido\RRHH\archivo_0390.xlsx
+2026-03-12 10:17:40 pid=5120 proc=winword.exe op=open path=C:\Users\luis\Escritorio\archivo_2377.pdf
+2026-03-12 10:17:45 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_0844.docx
+2026-03-12 10:17:46 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_3910.pdf
+2026-03-12 10:17:48 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_1790.pptx
+2026-03-12 10:17:51 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Fotos\archivo_5105.jpg
+2026-03-12 10:17:54 pid=6012 proc=chrome.exe op=write path=C:\Users\luis\Escritorio\archivo_5443.xlsx
+2026-03-12 10:17:58 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_8220.jpg
+2026-03-12 10:17:59 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Documentos\archivo_7040.pptx
+2026-03-12 10:18:02 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_1093.pptx
+2026-03-12 10:18:02 pid=3300 proc=backup.exe op=open path=C:\Compartido\Contabilidad\archivo_8888.jpg
+2026-03-12 10:18:06 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_3324.jpg
+2026-03-12 10:18:10 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_8565.txt
+2026-03-12 10:18:10 pid=5120 proc=winword.exe op=close path=C:\Compartido\Contabilidad\archivo_0646.pptx
+2026-03-12 10:18:10 pid=5388 proc=excel.exe op=write path=C:\Compartido\Contabilidad\archivo_4962.docx
+2026-03-12 10:18:15 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_4094.xlsx
+2026-03-12 10:18:17 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_4920.jpg
+2026-03-12 10:18:18 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_4369.docx
+2026-03-12 10:18:18 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_3351.txt
+2026-03-12 10:18:21 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_4853.jpg
+2026-03-12 10:18:24 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_2657.jpg
+2026-03-12 10:18:28 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_4197.txt
+2026-03-12 10:18:32 pid=6012 proc=chrome.exe op=write path=C:\Users\luis\Escritorio\archivo_3447.pptx
+2026-03-12 10:18:35 pid=6012 proc=chrome.exe op=open path=C:\Compartido\RRHH\archivo_6630.pptx
+2026-03-12 10:18:35 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_8030.txt
+2026-03-12 10:18:37 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_4757.pptx
+2026-03-12 10:18:38 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_2002.jpg
+2026-03-12 10:18:39 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_4956.docx
+2026-03-12 10:18:44 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_1742.xlsx
+2026-03-12 10:18:45 pid=5120 proc=winword.exe op=open path=C:\Users\luis\Escritorio\archivo_1607.xlsx
+2026-03-12 10:18:46 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_3593.txt
+2026-03-12 10:18:51 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_8633.jpg
+2026-03-12 10:18:56 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_8456.jpg
+2026-03-12 10:18:58 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_4727.jpg
+2026-03-12 10:19:01 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_1916.jpg
+2026-03-12 10:19:02 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_4461.txt
+2026-03-12 10:19:02 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_2653.pptx
+2026-03-12 10:19:04 pid=3300 proc=backup.exe op=read path=C:\Compartido\Contabilidad\archivo_5203.txt
+2026-03-12 10:19:07 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_8984.xlsx
+2026-03-12 10:19:11 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_0777.pptx
+2026-03-12 10:19:13 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_0832.txt
+2026-03-12 10:19:15 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_6350.docx
+2026-03-12 10:19:17 pid=908 proc=svchost.exe op=open path=C:\Compartido\Contabilidad\archivo_5247.pptx
+2026-03-12 10:19:18 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_0600.docx
+2026-03-12 10:19:23 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_8921.pptx
+2026-03-12 10:19:28 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_4503.docx
+2026-03-12 10:19:31 pid=6012 proc=chrome.exe op=open path=C:\Compartido\Contabilidad\archivo_3686.pdf
+2026-03-12 10:19:34 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_8484.pptx
+2026-03-12 10:19:39 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Fotos\archivo_7040.pdf
+2026-03-12 10:19:43 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_0443.txt
+2026-03-12 10:19:44 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_4802.xlsx
+2026-03-12 10:19:47 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_0592.txt
+2026-03-12 10:19:48 pid=5120 proc=winword.exe op=rename path=C:\Compartido\Contabilidad\archivo_0955.tmp newpath=C:\Compartido\Contabilidad\archivo_0955.txt
+2026-03-12 10:19:50 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_7626.xlsx
+2026-03-12 10:19:52 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_2866.jpg
+2026-03-12 10:19:52 pid=6012 proc=chrome.exe op=close path=C:\Users\luis\Escritorio\archivo_6370.pptx
+2026-03-12 10:19:56 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_4216.pptx
+2026-03-12 10:19:59 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_2111.pptx
+2026-03-12 10:20:00 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_0448.xlsx
+2026-03-12 10:20:01 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Documentos\archivo_8687.txt
+2026-03-12 10:20:01 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_5825.pptx
+2026-03-12 10:20:04 pid=3300 proc=backup.exe op=open path=C:\Users\luis\Escritorio\archivo_0150.xlsx
+2026-03-12 10:20:06 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_1965.jpg
+2026-03-12 10:20:07 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_4863.jpg
+2026-03-12 10:20:08 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_0880.xlsx
+2026-03-12 10:20:12 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_4541.pdf
+2026-03-12 10:20:14 pid=5120 proc=winword.exe op=read path=C:\Compartido\RRHH\archivo_6515.docx
+2026-03-12 10:20:15 pid=5120 proc=winword.exe op=rename path=C:\Compartido\RRHH\archivo_2012.tmp newpath=C:\Compartido\RRHH\archivo_2012.jpg
+2026-03-12 10:20:18 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_5555.txt
+2026-03-12 10:20:23 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_7951.jpg
+2026-03-12 10:20:27 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_4674.xlsx
+2026-03-12 10:20:29 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_5181.xlsx
+2026-03-12 10:20:32 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_2284.jpg
+2026-03-12 10:20:32 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_4251.txt
+2026-03-12 10:20:37 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_2489.pptx
+2026-03-12 10:20:39 pid=5388 proc=excel.exe op=write path=C:\Compartido\Contabilidad\archivo_3563.xlsx
+2026-03-12 10:20:43 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Documentos\archivo_8235.docx
+2026-03-12 10:20:48 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_4450.jpg
+2026-03-12 10:20:50 pid=3300 proc=backup.exe op=read path=C:\Compartido\Contabilidad\archivo_4501.xlsx
+2026-03-12 10:20:53 pid=908 proc=svchost.exe op=close path=C:\Users\luis\Escritorio\archivo_5310.pdf
+2026-03-12 10:20:54 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_3173.pptx
+2026-03-12 10:20:54 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_8632.docx
+2026-03-12 10:20:57 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_1564.txt
+2026-03-12 10:21:01 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_0289.pdf
+2026-03-12 10:21:04 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_0763.pptx
+2026-03-12 10:21:08 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_7478.docx
+2026-03-12 10:21:10 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_7554.jpg
+2026-03-12 10:21:13 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_5201.xlsx
+2026-03-12 10:21:14 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_4253.txt
+2026-03-12 10:21:17 pid=3300 proc=backup.exe op=open path=C:\Compartido\Contabilidad\archivo_6152.pptx
+2026-03-12 10:21:17 pid=5120 proc=winword.exe op=write path=C:\Compartido\RRHH\archivo_5183.xlsx
+2026-03-12 10:21:17 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_1390.docx
+2026-03-12 10:21:19 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Fotos\archivo_3105.docx
+2026-03-12 10:21:20 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_4050.pptx
+2026-03-12 10:21:22 pid=3300 proc=backup.exe op=open path=C:\Compartido\RRHH\archivo_6639.txt
+2026-03-12 10:21:26 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_5182.xlsx
+2026-03-12 10:21:31 pid=5388 proc=excel.exe op=read path=C:\Compartido\Contabilidad\archivo_2732.pdf
+2026-03-12 10:21:31 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_0408.txt
+2026-03-12 10:21:33 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_1689.pdf
+2026-03-12 10:21:35 pid=6012 proc=chrome.exe op=close path=C:\Compartido\Contabilidad\archivo_5486.docx
+2026-03-12 10:21:39 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Documentos\archivo_2080.txt
+2026-03-12 10:21:43 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_7866.txt
+2026-03-12 10:21:45 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_1298.pdf
+2026-03-12 10:21:49 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_1411.pdf
+2026-03-12 10:21:52 pid=6012 proc=chrome.exe op=write path=C:\Compartido\RRHH\archivo_1303.jpg
+2026-03-12 10:21:54 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_8372.docx
+2026-03-12 10:21:59 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_7722.txt
+2026-03-12 10:22:01 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_6484.jpg
+2026-03-12 10:22:02 pid=5120 proc=winword.exe op=rename path=C:\Compartido\Contabilidad\archivo_5173.tmp newpath=C:\Compartido\Contabilidad\archivo_5173.docx
+2026-03-12 10:22:03 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_3285.jpg
+2026-03-12 10:22:06 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_3346.jpg
+2026-03-12 10:22:08 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Fotos\archivo_1364.xlsx
+2026-03-12 10:22:10 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_5513.jpg
+2026-03-12 10:22:12 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Documentos\archivo_0238.xlsx
+2026-03-12 10:22:14 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_0751.txt
+2026-03-12 10:22:14 pid=3300 proc=backup.exe op=open path=C:\Compartido\RRHH\archivo_3537.jpg
+2026-03-12 10:22:17 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_5400.txt
+2026-03-12 10:22:21 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_2021.xlsx
+2026-03-12 10:22:25 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_7678.xlsx
+2026-03-12 10:22:26 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_6539.pptx
+2026-03-12 10:22:29 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_8134.jpg
+2026-03-12 10:22:30 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_5233.docx
+2026-03-12 10:22:31 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_3238.xlsx
+2026-03-12 10:22:31 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_3242.txt
+2026-03-12 10:22:36 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_5856.xlsx
+2026-03-12 10:22:39 pid=6012 proc=chrome.exe op=close path=C:\Compartido\RRHH\archivo_6527.txt
+2026-03-12 10:22:44 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_1937.txt
+2026-03-12 10:22:47 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_3597.pdf
+2026-03-12 10:22:50 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_0269.jpg
+2026-03-12 10:22:53 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_0897.docx
+2026-03-12 10:22:53 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_7330.jpg
+2026-03-12 10:22:56 pid=6012 proc=chrome.exe op=open path=C:\Users\ana\Fotos\archivo_1175.pptx
+2026-03-12 10:22:59 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_4773.txt
+2026-03-12 10:23:03 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_6025.pdf
+2026-03-12 10:23:03 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_6586.pptx
+2026-03-12 10:23:03 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_7043.xlsx
+2026-03-12 10:23:08 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_6502.xlsx
+2026-03-12 10:23:13 pid=908 proc=svchost.exe op=write path=C:\Compartido\RRHH\archivo_4052.xlsx
+2026-03-12 10:23:16 pid=2104 proc=explorer.exe op=close path=C:\Compartido\Contabilidad\archivo_7645.txt
+2026-03-12 10:23:16 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Fotos\archivo_5871.docx
+2026-03-12 10:23:17 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_0998.pdf
+2026-03-12 10:23:21 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_3364.jpg
+2026-03-12 10:23:24 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_2913.xlsx
+2026-03-12 10:23:25 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_0328.pptx
+2026-03-12 10:23:30 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_5508.xlsx
+2026-03-12 10:23:34 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_7231.pdf
+2026-03-12 10:23:37 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_7938.pptx
+2026-03-12 10:23:37 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_6351.xlsx
+2026-03-12 10:23:39 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_1846.jpg
+2026-03-12 10:23:44 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_0292.xlsx
+2026-03-12 10:23:48 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_7221.pdf
+2026-03-12 10:23:49 pid=3300 proc=backup.exe op=write path=C:\Users\luis\Escritorio\archivo_5947.xlsx
+2026-03-12 10:23:52 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Documentos\archivo_2469.jpg
+2026-03-12 10:23:52 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_3045.pdf
+2026-03-12 10:23:56 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_2227.docx
+2026-03-12 10:23:56 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_5685.pdf
+2026-03-12 10:23:57 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_0836.pptx
+2026-03-12 10:23:57 pid=5120 proc=winword.exe op=close path=C:\Compartido\Contabilidad\archivo_5633.docx
+2026-03-12 10:23:58 pid=5388 proc=excel.exe op=close path=C:\Users\luis\Escritorio\archivo_3821.pdf
+2026-03-12 10:24:03 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Fotos\archivo_2022.xlsx
+2026-03-12 10:24:06 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_7232.xlsx
+2026-03-12 10:24:09 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Fotos\archivo_3291.docx
+2026-03-12 10:24:12 pid=3300 proc=backup.exe op=read path=C:\Compartido\RRHH\archivo_2725.jpg
+2026-03-12 10:24:17 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_7054.pptx
+2026-03-12 10:24:18 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Fotos\archivo_1082.xlsx
+2026-03-12 10:24:18 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_3884.txt
+2026-03-12 10:24:23 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_3138.xlsx
+2026-03-12 10:24:26 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_8205.jpg
+2026-03-12 10:24:28 pid=6012 proc=chrome.exe op=write path=C:\Users\luis\Escritorio\archivo_7380.pdf
+2026-03-12 10:24:28 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_4996.pptx
+2026-03-12 10:24:33 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_8519.docx
+2026-03-12 10:24:34 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_1759.jpg
+2026-03-12 10:24:36 pid=2104 proc=explorer.exe op=write path=C:\Compartido\RRHH\archivo_8108.pdf
+2026-03-12 10:24:38 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_4033.docx
+2026-03-12 10:24:40 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_7497.pdf
+2026-03-12 10:24:40 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Documentos\archivo_8982.xlsx
+2026-03-12 10:24:44 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_0542.pptx
+2026-03-12 10:24:46 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_1755.txt
+2026-03-12 10:24:46 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_0159.docx
+2026-03-12 10:24:46 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_1918.docx
+2026-03-12 10:24:48 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_8073.docx
+2026-03-12 10:24:49 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_2599.pdf
+2026-03-12 10:24:50 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Documentos\archivo_2386.pdf
+2026-03-12 10:24:54 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_5740.pptx
+2026-03-12 10:24:59 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_8591.pptx
+2026-03-12 10:25:00 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_6049.xlsx
+2026-03-12 10:25:05 pid=5120 proc=winword.exe op=open path=C:\Users\luis\Escritorio\archivo_2612.txt
+2026-03-12 10:25:10 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_0788.pptx
+2026-03-12 10:25:10 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_3660.pptx
+2026-03-12 10:25:14 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Documentos\archivo_3193.jpg
+2026-03-12 10:25:16 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Documentos\archivo_3263.jpg
+2026-03-12 10:25:21 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_5163.pdf
+2026-03-12 10:25:22 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_7594.docx
+2026-03-12 10:25:25 pid=2104 proc=explorer.exe op=open path=C:\Users\luis\Escritorio\archivo_5428.jpg
+2026-03-12 10:25:27 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_0246.pptx
+2026-03-12 10:25:31 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_6950.txt
+2026-03-12 10:25:35 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_2114.pptx
+2026-03-12 10:25:36 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_3113.docx
+2026-03-12 10:25:39 pid=3300 proc=backup.exe op=open path=C:\Compartido\Contabilidad\archivo_1206.pdf
+2026-03-12 10:25:43 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_5808.pptx
+2026-03-12 10:25:48 pid=6012 proc=chrome.exe op=open path=C:\Compartido\RRHH\archivo_6630.xlsx
+2026-03-12 10:25:52 pid=3300 proc=backup.exe op=write path=C:\Compartido\RRHH\archivo_2714.jpg
+2026-03-12 10:25:57 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_2793.jpg
+2026-03-12 10:25:59 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_3800.docx
+2026-03-12 10:26:02 pid=3300 proc=backup.exe op=write path=C:\Users\luis\Escritorio\archivo_5182.docx
+2026-03-12 10:26:06 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_3760.jpg
+2026-03-12 10:26:09 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_3984.txt
+2026-03-12 10:26:12 pid=6012 proc=chrome.exe op=write path=C:\Users\luis\Escritorio\archivo_1953.docx
+2026-03-12 10:26:13 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_6855.pdf
+2026-03-12 10:26:13 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_4633.docx
+2026-03-12 10:26:13 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_5467.txt
+2026-03-12 10:26:13 pid=2104 proc=explorer.exe op=write path=C:\Compartido\RRHH\archivo_3090.txt
+2026-03-12 10:26:16 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_7958.pdf
+2026-03-12 10:26:18 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_4894.jpg
+2026-03-12 10:26:20 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_2328.xlsx
+2026-03-12 10:26:21 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_8056.docx
+2026-03-12 10:26:24 pid=2104 proc=explorer.exe op=open path=C:\Users\luis\Escritorio\archivo_6426.jpg
+2026-03-12 10:26:29 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_5518.pdf
+2026-03-12 10:26:31 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_2669.xlsx
+2026-03-12 10:26:32 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_3444.jpg
+2026-03-12 10:26:36 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_6857.pdf
+2026-03-12 10:26:36 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_8011.docx
+2026-03-12 10:26:40 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_8491.jpg
+2026-03-12 10:26:41 pid=908 proc=svchost.exe op=open path=C:\Compartido\Contabilidad\archivo_1404.pptx
+2026-03-12 10:26:42 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_3164.xlsx
+2026-03-12 10:26:47 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Documentos\archivo_5995.xlsx
+2026-03-12 10:26:49 pid=908 proc=svchost.exe op=open path=C:\Compartido\Contabilidad\archivo_0968.xlsx
+2026-03-12 10:26:52 pid=2104 proc=explorer.exe op=write path=C:\Compartido\RRHH\archivo_0108.txt
+2026-03-12 10:26:57 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_1245.docx
+2026-03-12 10:27:00 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_2379.xlsx
+2026-03-12 10:27:02 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_1387.docx
+2026-03-12 10:27:04 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_6807.xlsx
+2026-03-12 10:27:06 pid=6012 proc=chrome.exe op=close path=C:\Compartido\RRHH\archivo_3073.pdf
+2026-03-12 10:27:10 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Documentos\archivo_0800.pdf
+2026-03-12 10:27:11 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_6288.pdf
+2026-03-12 10:27:12 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Fotos\archivo_5361.docx
+2026-03-12 10:27:12 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_2442.pptx
+2026-03-12 10:27:17 pid=2104 proc=explorer.exe op=open path=C:\Users\luis\Escritorio\archivo_8480.pdf
+2026-03-12 10:27:17 pid=6012 proc=chrome.exe op=close path=C:\Compartido\Contabilidad\archivo_1869.pdf
+2026-03-12 10:27:18 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_0421.docx
+2026-03-12 10:27:23 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_0085.jpg
+2026-03-12 10:27:25 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_7125.pdf
+2026-03-12 10:27:29 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_7482.pptx
+2026-03-12 10:27:34 pid=3300 proc=backup.exe op=write path=C:\Compartido\RRHH\archivo_5328.docx
+2026-03-12 10:27:35 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_3111.pptx
+2026-03-12 10:27:40 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_3930.xlsx
+2026-03-12 10:27:40 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_8960.pptx
+2026-03-12 10:27:43 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_5032.txt
+2026-03-12 10:27:43 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Documentos\archivo_2653.pptx
+2026-03-12 10:27:45 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_0156.pdf
+2026-03-12 10:27:48 pid=5388 proc=excel.exe op=read path=C:\Compartido\Contabilidad\archivo_7739.txt
+2026-03-12 10:27:48 pid=908 proc=svchost.exe op=write path=C:\Compartido\RRHH\archivo_6142.pptx
+2026-03-12 10:27:52 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_6275.jpg
+2026-03-12 10:27:56 pid=5388 proc=excel.exe op=read path=C:\Compartido\Contabilidad\archivo_0108.docx
+2026-03-12 10:28:01 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_7099.jpg
+2026-03-12 10:28:03 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Documentos\archivo_4409.txt
+2026-03-12 10:28:06 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_5067.pdf
+2026-03-12 10:28:08 pid=908 proc=svchost.exe op=write path=C:\Compartido\Contabilidad\archivo_2694.jpg
+2026-03-12 10:28:08 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_4488.pdf
+2026-03-12 10:28:13 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_0687.docx
+2026-03-12 10:28:16 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_8461.jpg
+2026-03-12 10:28:18 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Fotos\archivo_0055.jpg
+2026-03-12 10:28:22 pid=908 proc=svchost.exe op=close path=C:\Users\luis\Escritorio\archivo_4698.txt
+2026-03-12 10:28:24 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_8543.xlsx
+2026-03-12 10:28:26 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_1607.pptx
+2026-03-12 10:28:26 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_2020.docx
+2026-03-12 10:28:28 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Documentos\archivo_0750.docx
+2026-03-12 10:28:28 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_4364.docx
+2026-03-12 10:28:29 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_4705.pptx
+2026-03-12 10:28:29 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Fotos\archivo_2408.txt
+2026-03-12 10:28:31 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_3577.jpg
+2026-03-12 10:28:35 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_0880.jpg
+2026-03-12 10:28:39 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Documentos\archivo_8908.txt
+2026-03-12 10:28:40 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_8400.docx
+2026-03-12 10:28:42 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_7114.pptx
+2026-03-12 10:28:44 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_4625.pptx
+2026-03-12 10:28:47 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_4432.docx
+2026-03-12 10:28:49 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_2392.xlsx
+2026-03-12 10:28:51 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Documentos\archivo_8090.txt
+2026-03-12 10:28:53 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_4884.docx
+2026-03-12 10:28:55 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_1159.jpg
+2026-03-12 10:28:57 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_4892.xlsx
+2026-03-12 10:29:02 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_4767.docx
+2026-03-12 10:29:02 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_4206.pdf
+2026-03-12 10:29:06 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_4447.xlsx
+2026-03-12 10:29:11 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_6156.xlsx
+2026-03-12 10:29:12 pid=3300 proc=backup.exe op=open path=C:\Compartido\RRHH\archivo_4986.pptx
+2026-03-12 10:29:17 pid=2104 proc=explorer.exe op=open path=C:\Users\luis\Escritorio\archivo_5510.pdf
+2026-03-12 10:29:22 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_7009.pptx
+2026-03-12 10:29:24 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_8337.docx
+2026-03-12 10:29:25 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_4273.pptx
+2026-03-12 10:29:27 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Fotos\archivo_7307.docx
+2026-03-12 10:29:30 pid=6012 proc=chrome.exe op=write path=C:\Users\luis\Escritorio\archivo_2526.txt
+2026-03-12 10:29:32 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_4975.txt
+2026-03-12 10:29:33 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_0330.txt
+2026-03-12 10:29:34 pid=5388 proc=excel.exe op=open path=C:\Compartido\Contabilidad\archivo_3439.txt
+2026-03-12 10:29:35 pid=5120 proc=winword.exe op=write path=C:\Compartido\RRHH\archivo_7288.xlsx
+2026-03-12 10:29:37 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_4716.xlsx
+2026-03-12 10:29:42 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Fotos\archivo_4023.txt
+2026-03-12 10:29:44 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_7152.pdf
+2026-03-12 10:29:48 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Fotos\archivo_2372.pptx
+2026-03-12 10:29:52 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_2097.txt
+2026-03-12 10:29:57 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_4033.xlsx
+2026-03-12 10:29:59 pid=908 proc=svchost.exe op=write path=C:\Compartido\Contabilidad\archivo_5159.pdf
+2026-03-12 10:29:59 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_3940.txt
+2026-03-12 10:30:04 pid=6012 proc=chrome.exe op=open path=C:\Compartido\RRHH\archivo_1248.xlsx
+2026-03-12 10:30:05 pid=3300 proc=backup.exe op=close path=C:\Compartido\Contabilidad\archivo_5541.pdf
+2026-03-12 10:30:08 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_8677.txt
+2026-03-12 10:30:11 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_7914.docx
+2026-03-12 10:30:16 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Documentos\archivo_7261.pptx
+2026-03-12 10:30:18 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_7798.pdf
+2026-03-12 10:30:19 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_6233.jpg
+2026-03-12 10:30:23 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_2754.jpg
+2026-03-12 10:30:25 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_7897.pptx
+2026-03-12 10:30:29 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_2095.xlsx
+2026-03-12 10:30:32 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_5274.xlsx
+2026-03-12 10:30:36 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_7207.xlsx
+2026-03-12 10:30:36 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_6170.jpg
+2026-03-12 10:30:37 pid=3300 proc=backup.exe op=close path=C:\Compartido\Contabilidad\archivo_4553.docx
+2026-03-12 10:30:42 pid=908 proc=svchost.exe op=write path=C:\Compartido\RRHH\archivo_0345.pptx
+2026-03-12 10:30:43 pid=5120 proc=winword.exe op=read path=C:\Compartido\RRHH\archivo_5801.pdf
+2026-03-12 10:30:46 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_6185.xlsx
+2026-03-12 10:30:47 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_3268.pdf
+2026-03-12 10:30:47 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Documentos\archivo_1844.txt
+2026-03-12 10:30:50 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_2422.pdf
+2026-03-12 10:30:54 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_4429.docx
+2026-03-12 10:30:54 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Documentos\archivo_0660.xlsx
+2026-03-12 10:30:55 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_3957.txt
+2026-03-12 10:30:56 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_3669.txt
+2026-03-12 10:30:58 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_1464.docx
+2026-03-12 10:30:58 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_7454.pptx
+2026-03-12 10:30:59 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_7593.xlsx
+2026-03-12 10:31:02 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Documentos\archivo_0676.xlsx
+2026-03-12 10:31:06 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_4755.jpg
+2026-03-12 10:31:11 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_1476.docx
+2026-03-12 10:31:11 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Fotos\archivo_7679.jpg
+2026-03-12 10:31:15 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_4883.pdf
+2026-03-12 10:31:17 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_5052.pdf
+2026-03-12 10:31:19 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_7434.txt
+2026-03-12 10:31:21 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_5302.txt
+2026-03-12 10:31:24 pid=3300 proc=backup.exe op=read path=C:\Compartido\Contabilidad\archivo_8693.pdf
+2026-03-12 10:31:27 pid=5120 proc=winword.exe op=rename path=C:\Users\luis\Escritorio\archivo_2450.tmp newpath=C:\Users\luis\Escritorio\archivo_2450.pdf
+2026-03-12 10:31:29 pid=3300 proc=backup.exe op=open path=C:\Users\luis\Escritorio\archivo_3448.jpg
+2026-03-12 10:31:29 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_7071.txt
+2026-03-12 10:31:30 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_1683.pptx
+2026-03-12 10:31:32 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_7128.pdf
+2026-03-12 10:31:33 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_1877.pptx
+2026-03-12 10:31:38 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_8494.pdf
+2026-03-12 10:31:40 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_5031.docx
+2026-03-12 10:31:44 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_4555.jpg
+2026-03-12 10:31:47 pid=5120 proc=winword.exe op=read path=C:\Users\luis\Escritorio\archivo_4439.pptx
+2026-03-12 10:31:50 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Documentos\archivo_3149.docx
+2026-03-12 10:31:52 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_8750.jpg
+2026-03-12 10:31:55 pid=6012 proc=chrome.exe op=close path=C:\Users\luis\Escritorio\archivo_6135.docx
+2026-03-12 10:31:59 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_6547.jpg
+2026-03-12 10:32:00 pid=3300 proc=backup.exe op=open path=C:\Compartido\RRHH\archivo_4739.xlsx
+2026-03-12 10:32:05 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_4477.pptx
+2026-03-12 10:32:06 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_6019.xlsx
+2026-03-12 10:32:08 pid=5120 proc=winword.exe op=close path=C:\Compartido\Contabilidad\archivo_6414.jpg
+2026-03-12 10:32:08 pid=3300 proc=backup.exe op=write path=C:\Compartido\RRHH\archivo_6503.docx
+2026-03-12 10:32:10 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_6799.jpg
+2026-03-12 10:32:11 pid=3300 proc=backup.exe op=write path=C:\Users\luis\Escritorio\archivo_5380.pdf
+2026-03-12 10:32:15 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_6978.docx
+2026-03-12 10:32:17 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_5561.jpg
+2026-03-12 10:32:21 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Fotos\archivo_4437.jpg
+2026-03-12 10:32:26 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Fotos\archivo_6164.docx
+2026-03-12 10:32:30 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_1802.txt
+2026-03-12 10:32:32 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_1535.pdf
+2026-03-12 10:32:32 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_2975.txt
+2026-03-12 10:32:35 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_0925.pptx
+2026-03-12 10:32:35 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_2002.jpg
+2026-03-12 10:32:38 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_8431.jpg
+2026-03-12 10:32:41 pid=5120 proc=winword.exe op=read path=C:\Compartido\RRHH\archivo_5112.pptx
+2026-03-12 10:32:42 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_8356.docx
+2026-03-12 10:32:42 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_1660.pptx
+2026-03-12 10:32:43 pid=908 proc=svchost.exe op=close path=C:\Users\luis\Escritorio\archivo_2680.jpg
+2026-03-12 10:32:46 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_1646.docx
+2026-03-12 10:32:46 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_8061.pptx
+2026-03-12 10:32:48 pid=908 proc=svchost.exe op=write path=C:\Compartido\Contabilidad\archivo_8592.jpg
+2026-03-12 10:32:50 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Fotos\archivo_5456.pdf
+2026-03-12 10:32:55 pid=3300 proc=backup.exe op=read path=C:\Compartido\Contabilidad\archivo_1197.pptx
+2026-03-12 10:32:59 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_7775.txt
+2026-03-12 10:33:01 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_3719.pptx
+2026-03-12 10:33:02 pid=5388 proc=excel.exe op=read path=C:\Compartido\Contabilidad\archivo_2762.jpg
+2026-03-12 10:33:02 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_6898.xlsx
+2026-03-12 10:33:03 pid=5120 proc=winword.exe op=rename path=C:\Users\ana\Fotos\archivo_6975.tmp newpath=C:\Users\ana\Fotos\archivo_6975.jpg
+2026-03-12 10:33:05 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_0605.docx
+2026-03-12 10:33:05 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_6614.xlsx
+2026-03-12 10:33:10 pid=5120 proc=winword.exe op=write path=C:\Compartido\RRHH\archivo_5377.xlsx
+2026-03-12 10:33:15 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_4982.txt
+2026-03-12 10:33:19 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_3008.pdf
+2026-03-12 10:33:23 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_3130.docx
+2026-03-12 10:33:27 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_1623.txt
+2026-03-12 10:33:30 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_4359.pptx
+2026-03-12 10:33:32 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_4968.pdf
+2026-03-12 10:33:34 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_7263.pdf
+2026-03-12 10:33:34 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_0944.pdf
+2026-03-12 10:33:37 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_2929.jpg
+2026-03-12 10:33:41 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Fotos\archivo_6448.pptx
+2026-03-12 10:33:46 pid=3300 proc=backup.exe op=open path=C:\Users\luis\Escritorio\archivo_3685.docx
+2026-03-12 10:33:51 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Documentos\archivo_5545.pptx
+2026-03-12 10:33:52 pid=2104 proc=explorer.exe op=close path=C:\Compartido\Contabilidad\archivo_4455.pdf
+2026-03-12 10:33:54 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_8381.txt
+2026-03-12 10:33:57 pid=6012 proc=chrome.exe op=open path=C:\Users\ana\Fotos\archivo_1568.xlsx
+2026-03-12 10:34:00 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_2864.txt
+2026-03-12 10:34:03 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_5436.docx
+2026-03-12 10:34:03 pid=2104 proc=explorer.exe op=open path=C:\Users\luis\Escritorio\archivo_6492.jpg
+2026-03-12 10:34:06 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_7528.jpg
+2026-03-12 10:34:08 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_7317.docx
+2026-03-12 10:34:08 pid=5120 proc=winword.exe op=write path=C:\Compartido\RRHH\archivo_6422.docx
+2026-03-12 10:34:08 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_8888.jpg
+2026-03-12 10:34:12 pid=6012 proc=chrome.exe op=open path=C:\Users\ana\Documentos\archivo_6643.txt
+2026-03-12 10:34:17 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Fotos\archivo_2731.pptx
+2026-03-12 10:34:21 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_0756.pdf
+2026-03-12 10:34:21 pid=5120 proc=winword.exe op=open path=C:\Compartido\RRHH\archivo_7799.xlsx
+2026-03-12 10:34:22 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_8661.pptx
+2026-03-12 10:34:24 pid=5388 proc=excel.exe op=read path=C:\Compartido\RRHH\archivo_3966.pptx
+2026-03-12 10:34:25 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Fotos\archivo_5687.pdf
+2026-03-12 10:34:25 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_5976.txt
+2026-03-12 10:34:27 pid=3300 proc=backup.exe op=open path=C:\Compartido\Contabilidad\archivo_6561.txt
+2026-03-12 10:34:30 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_8648.pptx
+2026-03-12 10:34:35 pid=6012 proc=chrome.exe op=open path=C:\Compartido\Contabilidad\archivo_4280.pptx
+2026-03-12 10:34:40 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_8078.pptx
+2026-03-12 10:34:44 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_8733.pptx
+2026-03-12 10:34:47 pid=6012 proc=chrome.exe op=open path=C:\Compartido\Contabilidad\archivo_3486.xlsx
+2026-03-12 10:34:50 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_7425.xlsx
+2026-03-12 10:34:52 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_2978.jpg
+2026-03-12 10:34:52 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_1023.pptx
+2026-03-12 10:34:54 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_2449.txt
+2026-03-12 10:34:59 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_0663.txt
+2026-03-12 10:35:01 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_6186.docx
+2026-03-12 10:35:03 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_3935.xlsx
+2026-03-12 10:35:06 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_1117.txt
+2026-03-12 10:35:08 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_2417.pdf
+2026-03-12 10:35:08 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_4598.pptx
+2026-03-12 10:35:13 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_8214.jpg
+2026-03-12 10:35:17 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_2733.pptx
+2026-03-12 10:35:20 pid=6012 proc=chrome.exe op=write path=C:\Compartido\RRHH\archivo_1486.pptx
+2026-03-12 10:35:24 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_3500.txt
+2026-03-12 10:35:27 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_1983.txt
+2026-03-12 10:35:29 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_6977.docx
+2026-03-12 10:35:33 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_7526.pptx
+2026-03-12 10:35:36 pid=3300 proc=backup.exe op=read path=C:\Compartido\RRHH\archivo_4199.pptx
+2026-03-12 10:35:37 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_5503.xlsx
+2026-03-12 10:35:40 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_6114.docx
+2026-03-12 10:35:43 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_2440.pdf
+2026-03-12 10:35:43 pid=908 proc=svchost.exe op=write path=C:\Compartido\RRHH\archivo_7826.pdf
+2026-03-12 10:35:44 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_4505.xlsx
+2026-03-12 10:35:49 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_2112.docx
+2026-03-12 10:35:50 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_5381.pdf
+2026-03-12 10:35:54 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_2711.xlsx
+2026-03-12 10:35:55 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_0883.jpg
+2026-03-12 10:35:55 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_4394.xlsx
+2026-03-12 10:36:00 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_4233.pptx
+2026-03-12 10:36:03 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Documentos\archivo_6347.jpg
+2026-03-12 10:36:06 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Fotos\archivo_0332.xlsx
+2026-03-12 10:36:07 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Fotos\archivo_8269.jpg
+2026-03-12 10:36:12 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_7129.txt
+2026-03-12 10:36:13 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_4291.txt
+2026-03-12 10:36:17 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_7316.jpg
+2026-03-12 10:36:19 pid=3300 proc=backup.exe op=open path=C:\Users\luis\Escritorio\archivo_7581.xlsx
+2026-03-12 10:36:20 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_2695.txt
+2026-03-12 10:36:24 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_2334.pdf
+2026-03-12 10:36:25 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_8483.pdf
+2026-03-12 10:36:27 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Fotos\archivo_8955.pptx
+2026-03-12 10:36:30 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_5315.pdf
+2026-03-12 10:36:35 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_8098.txt
+2026-03-12 10:36:35 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_0365.xlsx
+2026-03-12 10:36:40 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_4935.jpg
+2026-03-12 10:36:41 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_8783.jpg
+2026-03-12 10:36:43 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_5635.jpg
+2026-03-12 10:36:45 pid=5388 proc=excel.exe op=write path=C:\Compartido\Contabilidad\archivo_4874.txt
+2026-03-12 10:36:45 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_1584.jpg
+2026-03-12 10:36:47 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_0260.pptx
+2026-03-12 10:36:47 pid=3300 proc=backup.exe op=close path=C:\Compartido\Contabilidad\archivo_8809.docx
+2026-03-12 10:36:51 pid=6012 proc=chrome.exe op=write path=C:\Compartido\RRHH\archivo_4790.txt
+2026-03-12 10:36:56 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Documentos\archivo_5484.jpg
+2026-03-12 10:36:57 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_8465.docx
+2026-03-12 10:36:58 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Documentos\archivo_4188.pdf
+2026-03-12 10:37:03 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_1014.pptx
+2026-03-12 10:37:06 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_3776.jpg
+2026-03-12 10:37:06 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_6502.pdf
+2026-03-12 10:37:06 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_2740.txt
+2026-03-12 10:37:11 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_7991.pptx
+2026-03-12 10:37:11 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_4685.xlsx
+2026-03-12 10:37:12 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Fotos\archivo_8688.pdf
+2026-03-12 10:37:12 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_0039.docx
+2026-03-12 10:37:15 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_5237.docx
+2026-03-12 10:37:17 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_1117.docx
+2026-03-12 10:37:19 pid=3300 proc=backup.exe op=open path=C:\Users\luis\Escritorio\archivo_2155.xlsx
+2026-03-12 10:37:20 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_7705.pdf
+2026-03-12 10:37:23 pid=5120 proc=winword.exe op=close path=C:\Compartido\RRHH\archivo_3457.jpg
+2026-03-12 10:37:28 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_5166.pptx
+2026-03-12 10:37:31 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_2896.jpg
+2026-03-12 10:37:31 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Documentos\archivo_6626.pptx
+2026-03-12 10:37:35 pid=5388 proc=excel.exe op=open path=C:\Users\ana\Documentos\archivo_4221.docx
+2026-03-12 10:37:36 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_5929.pptx
+2026-03-12 10:37:37 pid=5388 proc=excel.exe op=close path=C:\Users\luis\Escritorio\archivo_2272.jpg
+2026-03-12 10:37:39 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_7977.pdf
+2026-03-12 10:37:44 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_1627.pdf
+2026-03-12 10:37:44 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_5736.pdf
+2026-03-12 10:37:47 pid=2104 proc=explorer.exe op=open path=C:\Compartido\RRHH\archivo_6825.docx
+2026-03-12 10:37:51 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_5319.txt
+2026-03-12 10:37:51 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_5847.pdf
+2026-03-12 10:37:52 pid=6012 proc=chrome.exe op=open path=C:\Users\ana\Fotos\archivo_2878.docx
+2026-03-12 10:37:57 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_7549.pdf
+2026-03-12 10:37:58 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_7962.txt
+2026-03-12 10:38:03 pid=3300 proc=backup.exe op=write path=C:\Compartido\RRHH\archivo_0806.docx
+2026-03-12 10:38:06 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_1094.jpg
+2026-03-12 10:38:06 pid=5388 proc=excel.exe op=read path=C:\Compartido\Contabilidad\archivo_2513.docx
+2026-03-12 10:38:09 pid=3300 proc=backup.exe op=open path=C:\Users\ana\Fotos\archivo_5461.docx
+2026-03-12 10:38:13 pid=6012 proc=chrome.exe op=write path=C:\Compartido\RRHH\archivo_6660.xlsx
+2026-03-12 10:38:17 pid=3300 proc=backup.exe op=close path=C:\Compartido\Contabilidad\archivo_0453.xlsx
+2026-03-12 10:38:21 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_4964.pdf
+2026-03-12 10:38:26 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_2486.docx
+2026-03-12 10:38:31 pid=2104 proc=explorer.exe op=write path=C:\Users\luis\Escritorio\archivo_3054.docx
+2026-03-12 10:38:34 pid=5388 proc=excel.exe op=write path=C:\Users\luis\Escritorio\archivo_0916.txt
+2026-03-12 10:38:37 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_8772.xlsx
+2026-03-12 10:38:42 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_3410.txt
+2026-03-12 10:38:43 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_1460.pdf
+2026-03-12 10:38:45 pid=6012 proc=chrome.exe op=close path=C:\Users\luis\Escritorio\archivo_4649.txt
+2026-03-12 10:38:48 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Fotos\archivo_1184.pptx
+2026-03-12 10:38:51 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_6776.jpg
+2026-03-12 10:38:54 pid=908 proc=svchost.exe op=open path=C:\Compartido\Contabilidad\archivo_0178.jpg
+2026-03-12 10:38:55 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_7265.txt
+2026-03-12 10:38:56 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_3565.xlsx
+2026-03-12 10:39:01 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_7325.xlsx
+2026-03-12 10:39:03 pid=3300 proc=backup.exe op=open path=C:\Compartido\RRHH\archivo_1809.pdf
+2026-03-12 10:39:05 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_3395.docx
+2026-03-12 10:39:05 pid=3300 proc=backup.exe op=read path=C:\Compartido\RRHH\archivo_8843.docx
+2026-03-12 10:39:06 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_3550.pdf
+2026-03-12 10:39:08 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_1255.jpg
+2026-03-12 10:39:08 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_8499.docx
+2026-03-12 10:39:13 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_2007.pptx
+2026-03-12 10:39:18 pid=5388 proc=excel.exe op=close path=C:\Compartido\Contabilidad\archivo_8692.jpg
+2026-03-12 10:39:21 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_5468.pdf
+2026-03-12 10:39:23 pid=3300 proc=backup.exe op=write path=C:\Users\luis\Escritorio\archivo_7547.pptx
+2026-03-12 10:39:23 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_7011.pptx
+2026-03-12 10:39:23 pid=3300 proc=backup.exe op=read path=C:\Compartido\Contabilidad\archivo_8794.xlsx
+2026-03-12 10:39:27 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Documentos\archivo_4312.pdf
+2026-03-12 10:39:31 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_5104.pptx
+2026-03-12 10:39:34 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_1962.txt
+2026-03-12 10:39:34 pid=5120 proc=winword.exe op=rename path=C:\Users\luis\Escritorio\archivo_4995.tmp newpath=C:\Users\luis\Escritorio\archivo_4995.jpg
+2026-03-12 10:39:39 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Fotos\archivo_8839.txt
+2026-03-12 10:39:41 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_5060.jpg
+2026-03-12 10:39:42 pid=908 proc=svchost.exe op=open path=C:\Users\luis\Escritorio\archivo_7499.docx
+2026-03-12 10:39:46 pid=908 proc=svchost.exe op=read path=C:\Users\ana\Documentos\archivo_7468.pdf
+2026-03-12 10:39:51 pid=2104 proc=explorer.exe op=write path=C:\Users\luis\Escritorio\archivo_1133.jpg
+2026-03-12 10:39:53 pid=2104 proc=explorer.exe op=read path=C:\Users\luis\Escritorio\archivo_6091.xlsx
+2026-03-12 10:39:57 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_4159.docx
+2026-03-12 10:39:58 pid=5388 proc=excel.exe op=write path=C:\Compartido\Contabilidad\archivo_6443.pptx
+2026-03-12 10:39:58 pid=3300 proc=backup.exe op=close path=C:\Compartido\RRHH\archivo_3934.xlsx
+2026-03-12 10:40:02 pid=5120 proc=winword.exe op=write path=C:\Users\ana\Fotos\archivo_0465.xlsx
+2026-03-12 10:40:02 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Fotos\archivo_3714.docx
+2026-03-12 10:40:07 pid=6012 proc=chrome.exe op=write path=C:\Users\ana\Documentos\archivo_0603.pdf
+2026-03-12 10:40:10 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_1897.txt
+2026-03-12 10:40:14 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_2028.pptx
+2026-03-12 10:40:16 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Fotos\archivo_2338.pptx
+2026-03-12 10:40:18 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_1284.jpg
+2026-03-12 10:40:23 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Fotos\archivo_5209.pdf
+2026-03-12 10:40:26 pid=908 proc=svchost.exe op=close path=C:\Compartido\RRHH\archivo_8742.pptx
+2026-03-12 10:40:30 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_1757.jpg
+2026-03-12 10:40:30 pid=5120 proc=winword.exe op=write path=C:\Users\luis\Escritorio\archivo_7032.pdf
+2026-03-12 10:40:30 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_1253.txt
+2026-03-12 10:40:31 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_2870.jpg
+2026-03-12 10:40:31 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_6656.pdf
+2026-03-12 10:40:33 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_2796.txt
+2026-03-12 10:40:33 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_2415.jpg
+2026-03-12 10:40:35 pid=5388 proc=excel.exe op=read path=C:\Users\ana\Documentos\archivo_4595.pdf
+2026-03-12 10:40:38 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Fotos\archivo_8606.jpg
+2026-03-12 10:40:38 pid=5388 proc=excel.exe op=close path=C:\Users\luis\Escritorio\archivo_4285.jpg
+2026-03-12 10:40:40 pid=2104 proc=explorer.exe op=close path=C:\Users\luis\Escritorio\archivo_4040.txt
+2026-03-12 10:40:42 pid=908 proc=svchost.exe op=close path=C:\Users\ana\Fotos\archivo_6560.pptx
+2026-03-12 10:40:42 pid=3300 proc=backup.exe op=write path=C:\Compartido\Contabilidad\archivo_0374.txt
+2026-03-12 10:40:43 pid=5120 proc=winword.exe op=open path=C:\Compartido\Contabilidad\archivo_4376.pdf
+2026-03-12 10:40:43 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_5745.jpg
+2026-03-12 10:40:45 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Fotos\archivo_5662.txt
+2026-03-12 10:40:47 pid=5388 proc=excel.exe op=open path=C:\Compartido\RRHH\archivo_6325.pptx
+2026-03-12 10:40:52 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_4140.docx
+2026-03-12 10:40:53 pid=5388 proc=excel.exe op=close path=C:\Compartido\RRHH\archivo_3155.pptx
+2026-03-12 10:40:56 pid=908 proc=svchost.exe op=read path=C:\Users\luis\Escritorio\archivo_1315.docx
+2026-03-12 10:41:00 pid=2104 proc=explorer.exe op=close path=C:\Compartido\RRHH\archivo_6765.jpg
+2026-03-12 10:41:01 pid=908 proc=svchost.exe op=write path=C:\Users\luis\Escritorio\archivo_4281.jpg
+2026-03-12 10:41:01 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6300.jpg
+2026-03-12 10:41:01 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6300.jpg newpath=C:\Users\ana\Documentos\archivo_6300.jpg.locked
+2026-03-12 10:41:01 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_4050.docx
+2026-03-12 10:41:01 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_4050.docx newpath=C:\Users\ana\Documentos\archivo_4050.docx.locked
+2026-03-12 10:41:02 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_0694.xlsx
+2026-03-12 10:41:02 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_0694.xlsx newpath=C:\Users\ana\Fotos\archivo_0694.xlsx.locked
+2026-03-12 10:41:03 pid=5120 proc=winword.exe op=rename path=C:\Users\ana\Documentos\archivo_6042.tmp newpath=C:\Users\ana\Documentos\archivo_6042.txt
+2026-03-12 10:41:03 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_4052.pptx
+2026-03-12 10:41:03 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_4052.pptx newpath=C:\Users\luis\Escritorio\archivo_4052.pptx.locked
+2026-03-12 10:41:04 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_3845.jpg
+2026-03-12 10:41:04 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_3845.jpg newpath=C:\Compartido\Contabilidad\archivo_3845.jpg.locked
+2026-03-12 10:41:05 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Documentos\archivo_6723.docx
+2026-03-12 10:41:05 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_0034.txt
+2026-03-12 10:41:05 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_0034.txt newpath=C:\Compartido\RRHH\archivo_0034.txt.locked
+2026-03-12 10:41:06 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_5118.txt
+2026-03-12 10:41:06 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_5118.txt newpath=C:\Compartido\Contabilidad\archivo_5118.txt.locked
+2026-03-12 10:41:06 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_0908.pdf
+2026-03-12 10:41:06 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_0908.pdf newpath=C:\Users\luis\Escritorio\archivo_0908.pdf.locked
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_5808.txt
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_5808.txt newpath=C:\Users\ana\Fotos\archivo_5808.txt.locked
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4396.txt
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4396.txt newpath=C:\Compartido\Contabilidad\archivo_4396.txt.locked
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_6105.xlsx
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_6105.xlsx newpath=C:\Users\ana\Fotos\archivo_6105.xlsx.locked
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_1394.xlsx
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_1394.xlsx newpath=C:\Users\ana\Fotos\archivo_1394.xlsx.locked
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8999.txt
+2026-03-12 10:41:07 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8999.txt newpath=C:\Compartido\RRHH\archivo_8999.txt.locked
+2026-03-12 10:41:08 pid=908 proc=svchost.exe op=close path=C:\Users\luis\Escritorio\archivo_6161.jpg
+2026-03-12 10:41:08 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_5284.pptx
+2026-03-12 10:41:08 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_5284.pptx newpath=C:\Compartido\Contabilidad\archivo_5284.pptx.locked
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_5438.pdf
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_5438.pdf newpath=C:\Users\luis\Escritorio\archivo_5438.pdf.locked
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_5211.pptx
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_5211.pptx newpath=C:\Compartido\RRHH\archivo_5211.pptx.locked
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2034.docx
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2034.docx newpath=C:\Users\ana\Documentos\archivo_2034.docx.locked
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_3152.txt
+2026-03-12 10:41:09 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_3152.txt newpath=C:\Compartido\RRHH\archivo_3152.txt.locked
+2026-03-12 10:41:10 pid=5120 proc=winword.exe op=rename path=C:\Users\luis\Escritorio\archivo_2689.tmp newpath=C:\Users\luis\Escritorio\archivo_2689.jpg
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3538.txt
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3538.txt newpath=C:\Users\ana\Documentos\archivo_3538.txt.locked
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7857.xlsx
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7857.xlsx newpath=C:\Users\ana\Documentos\archivo_7857.xlsx.locked
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7121.txt
+2026-03-12 10:41:10 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7121.txt newpath=C:\Users\luis\Escritorio\archivo_7121.txt.locked
+2026-03-12 10:41:11 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_5374.pptx
+2026-03-12 10:41:11 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_5374.pptx newpath=C:\Compartido\RRHH\archivo_5374.pptx.locked
+2026-03-12 10:41:12 pid=908 proc=svchost.exe op=write path=C:\Users\ana\Fotos\archivo_7402.xlsx
+2026-03-12 10:41:12 pid=5120 proc=winword.exe op=write path=C:\Compartido\Contabilidad\archivo_0452.docx
+2026-03-12 10:41:12 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_0206.pptx
+2026-03-12 10:41:12 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_0206.pptx newpath=C:\Compartido\Contabilidad\archivo_0206.pptx.locked
+2026-03-12 10:41:13 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Documentos\archivo_5635.pdf
+2026-03-12 10:41:13 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1932.pptx
+2026-03-12 10:41:13 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1932.pptx newpath=C:\Users\ana\Documentos\archivo_1932.pptx.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2256.docx
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2256.docx newpath=C:\Users\ana\Documentos\archivo_2256.docx.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_6421.pdf
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_6421.pdf newpath=C:\Users\ana\Fotos\archivo_6421.pdf.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_2422.docx
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_2422.docx newpath=C:\Compartido\Contabilidad\archivo_2422.docx.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6547.jpg
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6547.jpg newpath=C:\Users\ana\Documentos\archivo_6547.jpg.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_2434.jpg
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_2434.jpg newpath=C:\Users\luis\Escritorio\archivo_2434.jpg.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_1034.jpg
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_1034.jpg newpath=C:\Users\ana\Fotos\archivo_1034.jpg.locked
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_8437.xlsx
+2026-03-12 10:41:14 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_8437.xlsx newpath=C:\Compartido\Contabilidad\archivo_8437.xlsx.locked
+2026-03-12 10:41:15 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_6921.docx
+2026-03-12 10:41:15 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_6921.docx newpath=C:\Compartido\Contabilidad\archivo_6921.docx.locked
+2026-03-12 10:41:16 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_4746.pdf
+2026-03-12 10:41:16 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_4746.pdf newpath=C:\Users\ana\Fotos\archivo_4746.pdf.locked
+2026-03-12 10:41:16 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_8060.jpg
+2026-03-12 10:41:16 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_8060.jpg newpath=C:\Users\ana\Fotos\archivo_8060.jpg.locked
+2026-03-12 10:41:17 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Documentos\archivo_6031.docx
+2026-03-12 10:41:17 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_2650.pdf
+2026-03-12 10:41:17 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_2650.pdf newpath=C:\Users\ana\Fotos\archivo_2650.pdf.locked
+2026-03-12 10:41:18 pid=6012 proc=chrome.exe op=write path=C:\Compartido\Contabilidad\archivo_0654.txt
+2026-03-12 10:41:18 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_3447.txt
+2026-03-12 10:41:18 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_3447.txt newpath=C:\Compartido\Contabilidad\archivo_3447.txt.locked
+2026-03-12 10:41:19 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8465.txt
+2026-03-12 10:41:19 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8465.txt newpath=C:\Users\luis\Escritorio\archivo_8465.txt.locked
+2026-03-12 10:41:20 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_3886.txt
+2026-03-12 10:41:20 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_3886.txt newpath=C:\Compartido\RRHH\archivo_3886.txt.locked
+2026-03-12 10:41:20 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7003.pdf
+2026-03-12 10:41:20 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7003.pdf newpath=C:\Users\luis\Escritorio\archivo_7003.pdf.locked
+2026-03-12 10:41:21 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_2787.txt
+2026-03-12 10:41:21 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_2787.txt newpath=C:\Users\luis\Escritorio\archivo_2787.txt.locked
+2026-03-12 10:41:22 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_8504.jpg
+2026-03-12 10:41:22 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_8504.jpg newpath=C:\Users\ana\Fotos\archivo_8504.jpg.locked
+2026-03-12 10:41:23 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_2028.jpg
+2026-03-12 10:41:23 pid=2104 proc=explorer.exe op=open path=C:\Compartido\Contabilidad\archivo_6812.pdf
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_8644.jpg
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_8644.jpg newpath=C:\Users\ana\Documentos\archivo_8644.jpg.locked
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_2887.jpg
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_2887.jpg newpath=C:\Compartido\Contabilidad\archivo_2887.jpg.locked
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1789.pdf
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1789.pdf newpath=C:\Users\ana\Documentos\archivo_1789.pdf.locked
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_6827.jpg
+2026-03-12 10:41:23 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_6827.jpg newpath=C:\Users\ana\Fotos\archivo_6827.jpg.locked
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_3609.pdf
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_3609.pdf newpath=C:\Users\ana\Fotos\archivo_3609.pdf.locked
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7796.jpg
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7796.jpg newpath=C:\Users\luis\Escritorio\archivo_7796.jpg.locked
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_8284.pptx
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_8284.pptx newpath=C:\Users\ana\Documentos\archivo_8284.pptx.locked
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7712.jpg
+2026-03-12 10:41:24 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7712.jpg newpath=C:\Users\luis\Escritorio\archivo_7712.jpg.locked
+2026-03-12 10:41:25 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_8467.docx
+2026-03-12 10:41:25 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_8467.docx newpath=C:\Compartido\Contabilidad\archivo_8467.docx.locked
+2026-03-12 10:41:25 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8213.pptx
+2026-03-12 10:41:25 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8213.pptx newpath=C:\Users\luis\Escritorio\archivo_8213.pptx.locked
+2026-03-12 10:41:26 pid=3300 proc=backup.exe op=read path=C:\Compartido\RRHH\archivo_4660.docx
+2026-03-12 10:41:26 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_1062.jpg
+2026-03-12 10:41:26 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_1062.jpg newpath=C:\Users\luis\Escritorio\archivo_1062.jpg.locked
+2026-03-12 10:41:26 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_0953.pdf
+2026-03-12 10:41:26 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_0953.pdf newpath=C:\Users\luis\Escritorio\archivo_0953.pdf.locked
+2026-03-12 10:41:27 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_1297.pdf
+2026-03-12 10:41:27 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_1385.pptx
+2026-03-12 10:41:27 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_1385.pptx newpath=C:\Users\luis\Escritorio\archivo_1385.pptx.locked
+2026-03-12 10:41:28 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_1473.jpg
+2026-03-12 10:41:28 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_1473.jpg newpath=C:\Users\ana\Fotos\archivo_1473.jpg.locked
+2026-03-12 10:41:29 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3575.jpg
+2026-03-12 10:41:29 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3575.jpg newpath=C:\Users\ana\Documentos\archivo_3575.jpg.locked
+2026-03-12 10:41:29 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_2380.xlsx
+2026-03-12 10:41:29 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_2380.xlsx newpath=C:\Users\ana\Fotos\archivo_2380.xlsx.locked
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6048.docx
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6048.docx newpath=C:\Users\ana\Documentos\archivo_6048.docx.locked
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_5588.pptx
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_5588.pptx newpath=C:\Compartido\Contabilidad\archivo_5588.pptx.locked
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_7171.pptx
+2026-03-12 10:41:30 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_7171.pptx newpath=C:\Compartido\Contabilidad\archivo_7171.pptx.locked
+2026-03-12 10:41:31 pid=2104 proc=explorer.exe op=write path=C:\Users\luis\Escritorio\archivo_4558.docx
+2026-03-12 10:41:31 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7297.pptx
+2026-03-12 10:41:31 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7297.pptx newpath=C:\Users\ana\Fotos\archivo_7297.pptx.locked
+2026-03-12 10:41:31 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_6102.docx
+2026-03-12 10:41:31 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_6102.docx newpath=C:\Compartido\Contabilidad\archivo_6102.docx.locked
+2026-03-12 10:41:32 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_6274.txt
+2026-03-12 10:41:32 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_6274.txt newpath=C:\Users\ana\Fotos\archivo_6274.txt.locked
+2026-03-12 10:41:33 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3906.xlsx
+2026-03-12 10:41:33 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3906.xlsx newpath=C:\Users\ana\Documentos\archivo_3906.xlsx.locked
+2026-03-12 10:41:33 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2715.xlsx
+2026-03-12 10:41:33 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2715.xlsx newpath=C:\Users\ana\Documentos\archivo_2715.xlsx.locked
+2026-03-12 10:41:34 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6663.txt
+2026-03-12 10:41:34 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6663.txt newpath=C:\Users\ana\Documentos\archivo_6663.txt.locked
+2026-03-12 10:41:35 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_1660.docx
+2026-03-12 10:41:35 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_1660.docx newpath=C:\Users\luis\Escritorio\archivo_1660.docx.locked
+2026-03-12 10:41:35 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_4240.xlsx
+2026-03-12 10:41:35 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_4240.xlsx newpath=C:\Users\ana\Fotos\archivo_4240.xlsx.locked
+2026-03-12 10:41:36 pid=6012 proc=chrome.exe op=close path=C:\Users\luis\Escritorio\archivo_4788.docx
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6481.pdf
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6481.pdf newpath=C:\Users\ana\Documentos\archivo_6481.pdf.locked
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_6835.xlsx
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_6835.xlsx newpath=C:\Compartido\RRHH\archivo_6835.xlsx.locked
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_1435.xlsx
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_1435.xlsx newpath=C:\Compartido\RRHH\archivo_1435.xlsx.locked
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7164.pptx
+2026-03-12 10:41:36 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7164.pptx newpath=C:\Users\ana\Fotos\archivo_7164.pptx.locked
+2026-03-12 10:41:37 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4679.xlsx
+2026-03-12 10:41:37 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4679.xlsx newpath=C:\Compartido\Contabilidad\archivo_4679.xlsx.locked
+2026-03-12 10:41:38 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_0397.xlsx
+2026-03-12 10:41:38 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_0397.xlsx newpath=C:\Users\luis\Escritorio\archivo_0397.xlsx.locked
+2026-03-12 10:41:38 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1398.txt
+2026-03-12 10:41:38 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1398.txt newpath=C:\Users\ana\Documentos\archivo_1398.txt.locked
+2026-03-12 10:41:39 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_3425.jpg
+2026-03-12 10:41:39 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_0556.pdf
+2026-03-12 10:41:39 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_0556.pdf newpath=C:\Compartido\RRHH\archivo_0556.pdf.locked
+2026-03-12 10:41:39 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_2904.txt
+2026-03-12 10:41:39 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_2904.txt newpath=C:\Compartido\RRHH\archivo_2904.txt.locked
+2026-03-12 10:41:40 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_7095.pdf
+2026-03-12 10:41:40 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_7095.pdf newpath=C:\Compartido\RRHH\archivo_7095.pdf.locked
+2026-03-12 10:41:41 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_1673.jpg
+2026-03-12 10:41:41 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_1673.jpg newpath=C:\Users\ana\Fotos\archivo_1673.jpg.locked
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8831.pdf
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8831.pdf newpath=C:\Users\luis\Escritorio\archivo_8831.pdf.locked
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_4274.txt
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_4274.txt newpath=C:\Users\luis\Escritorio\archivo_4274.txt.locked
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_4213.pdf
+2026-03-12 10:41:42 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_4213.pdf newpath=C:\Users\luis\Escritorio\archivo_4213.pdf.locked
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4059.xlsx
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4059.xlsx newpath=C:\Compartido\Contabilidad\archivo_4059.xlsx.locked
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_0160.txt
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_0160.txt newpath=C:\Users\ana\Documentos\archivo_0160.txt.locked
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8310.pdf
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8310.pdf newpath=C:\Users\luis\Escritorio\archivo_8310.pdf.locked
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8344.txt
+2026-03-12 10:41:43 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8344.txt newpath=C:\Users\luis\Escritorio\archivo_8344.txt.locked
+2026-03-12 10:41:44 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_4939.xlsx
+2026-03-12 10:41:44 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7260.xlsx
+2026-03-12 10:41:44 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7260.xlsx newpath=C:\Users\ana\Fotos\archivo_7260.xlsx.locked
+2026-03-12 10:41:45 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_7839.docx
+2026-03-12 10:41:45 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_7839.docx newpath=C:\Compartido\RRHH\archivo_7839.docx.locked
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_1017.pdf
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_1017.pdf newpath=C:\Users\ana\Fotos\archivo_1017.pdf.locked
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_1542.txt
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_1542.txt newpath=C:\Compartido\RRHH\archivo_1542.txt.locked
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_2988.docx
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_2988.docx newpath=C:\Users\luis\Escritorio\archivo_2988.docx.locked
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3584.xlsx
+2026-03-12 10:41:46 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3584.xlsx newpath=C:\Users\ana\Documentos\archivo_3584.xlsx.locked
+2026-03-12 10:41:47 pid=2104 proc=explorer.exe op=close path=C:\Users\ana\Fotos\archivo_6147.pptx
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7810.xlsx
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7810.xlsx newpath=C:\Users\luis\Escritorio\archivo_7810.xlsx.locked
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1282.pdf
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1282.pdf newpath=C:\Users\ana\Documentos\archivo_1282.pdf.locked
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_5170.txt
+2026-03-12 10:41:47 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_5170.txt newpath=C:\Compartido\RRHH\archivo_5170.txt.locked
+2026-03-12 10:41:48 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_7814.pdf
+2026-03-12 10:41:48 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_7814.pdf newpath=C:\Compartido\Contabilidad\archivo_7814.pdf.locked
+2026-03-12 10:41:49 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4130.jpg
+2026-03-12 10:41:49 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4130.jpg newpath=C:\Compartido\Contabilidad\archivo_4130.jpg.locked
+2026-03-12 10:41:50 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Fotos\archivo_3725.pptx
+2026-03-12 10:41:50 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8894.docx
+2026-03-12 10:41:50 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8894.docx newpath=C:\Compartido\RRHH\archivo_8894.docx.locked
+2026-03-12 10:41:50 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_2750.xlsx
+2026-03-12 10:41:50 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_2750.xlsx newpath=C:\Compartido\Contabilidad\archivo_2750.xlsx.locked
+2026-03-12 10:41:51 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_6228.docx
+2026-03-12 10:41:51 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_6228.docx newpath=C:\Users\ana\Fotos\archivo_6228.docx.locked
+2026-03-12 10:41:51 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_2862.txt
+2026-03-12 10:41:51 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_2862.txt newpath=C:\Compartido\Contabilidad\archivo_2862.txt.locked
+2026-03-12 10:41:52 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_5408.pdf
+2026-03-12 10:41:52 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_5408.pdf newpath=C:\Users\ana\Fotos\archivo_5408.pdf.locked
+2026-03-12 10:41:52 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7821.txt
+2026-03-12 10:41:52 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7821.txt newpath=C:\Users\ana\Documentos\archivo_7821.txt.locked
+2026-03-12 10:41:53 pid=5388 proc=excel.exe op=read path=C:\Users\luis\Escritorio\archivo_5006.pptx
+2026-03-12 10:41:53 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_0211.txt
+2026-03-12 10:41:53 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_0211.txt newpath=C:\Users\ana\Fotos\archivo_0211.txt.locked
+2026-03-12 10:41:54 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_0937.pptx
+2026-03-12 10:41:54 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_0937.pptx newpath=C:\Users\ana\Documentos\archivo_0937.pptx.locked
+2026-03-12 10:41:54 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_3983.pptx
+2026-03-12 10:41:54 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_3983.pptx newpath=C:\Compartido\RRHH\archivo_3983.pptx.locked
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_4090.jpg
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_4090.jpg newpath=C:\Compartido\RRHH\archivo_4090.jpg.locked
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7887.pptx
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7887.pptx newpath=C:\Users\luis\Escritorio\archivo_7887.pptx.locked
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_0706.docx
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_0706.docx newpath=C:\Users\ana\Fotos\archivo_0706.docx.locked
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8340.docx
+2026-03-12 10:41:55 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8340.docx newpath=C:\Users\luis\Escritorio\archivo_8340.docx.locked
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7887.pptx
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7887.pptx newpath=C:\Users\ana\Documentos\archivo_7887.pptx.locked
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_5855.docx
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_5855.docx newpath=C:\Compartido\RRHH\archivo_5855.docx.locked
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8969.jpg
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8969.jpg newpath=C:\Users\luis\Escritorio\archivo_8969.jpg.locked
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_7880.jpg
+2026-03-12 10:41:56 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_7880.jpg newpath=C:\Compartido\RRHH\archivo_7880.jpg.locked
+2026-03-12 10:41:57 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_6234.pdf
+2026-03-12 10:41:57 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_6234.pdf newpath=C:\Users\luis\Escritorio\archivo_6234.pdf.locked
+2026-03-12 10:41:58 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Documentos\archivo_0029.txt
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1920.pptx
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1920.pptx newpath=C:\Users\ana\Documentos\archivo_1920.pptx.locked
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8762.pptx
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8762.pptx newpath=C:\Compartido\RRHH\archivo_8762.pptx.locked
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_7414.docx
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_7414.docx newpath=C:\Compartido\RRHH\archivo_7414.docx.locked
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_6696.jpg
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_6696.jpg newpath=C:\Users\luis\Escritorio\archivo_6696.jpg.locked
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_8364.pptx
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_8364.pptx newpath=C:\Compartido\Contabilidad\archivo_8364.pptx.locked
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_0269.docx
+2026-03-12 10:41:58 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_0269.docx newpath=C:\Users\ana\Documentos\archivo_0269.docx.locked
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_1677.xlsx
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_1677.xlsx newpath=C:\Compartido\RRHH\archivo_1677.xlsx.locked
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4009.txt
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4009.txt newpath=C:\Compartido\Contabilidad\archivo_4009.txt.locked
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2559.txt
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2559.txt newpath=C:\Users\ana\Documentos\archivo_2559.txt.locked
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2475.pdf
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2475.pdf newpath=C:\Users\ana\Documentos\archivo_2475.pdf.locked
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_5050.jpg
+2026-03-12 10:41:59 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_5050.jpg newpath=C:\Users\ana\Fotos\archivo_5050.jpg.locked
+2026-03-12 10:42:00 pid=5120 proc=winword.exe op=read path=C:\Users\ana\Documentos\archivo_0612.pdf
+2026-03-12 10:42:00 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_3716.jpg
+2026-03-12 10:42:00 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_3716.jpg newpath=C:\Compartido\Contabilidad\archivo_3716.jpg.locked
+2026-03-12 10:42:01 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8975.txt
+2026-03-12 10:42:01 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8975.txt newpath=C:\Compartido\RRHH\archivo_8975.txt.locked
+2026-03-12 10:42:02 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_8413.xlsx
+2026-03-12 10:42:02 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_8413.xlsx newpath=C:\Compartido\Contabilidad\archivo_8413.xlsx.locked
+2026-03-12 10:42:02 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_6177.jpg
+2026-03-12 10:42:02 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_6177.jpg newpath=C:\Users\luis\Escritorio\archivo_6177.jpg.locked
+2026-03-12 10:42:03 pid=5120 proc=winword.exe op=close path=C:\Users\luis\Escritorio\archivo_0996.pdf
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_2310.xlsx
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_2310.xlsx newpath=C:\Compartido\RRHH\archivo_2310.xlsx.locked
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_6874.docx
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_6874.docx newpath=C:\Users\ana\Documentos\archivo_6874.docx.locked
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_6130.pptx
+2026-03-12 10:42:03 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_6130.pptx newpath=C:\Compartido\Contabilidad\archivo_6130.pptx.locked
+2026-03-12 10:42:04 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_7384.txt
+2026-03-12 10:42:04 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_7384.txt newpath=C:\Users\luis\Escritorio\archivo_7384.txt.locked
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_5614.docx
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_5614.docx newpath=C:\Compartido\Contabilidad\archivo_5614.docx.locked
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_0261.pptx
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_0261.pptx newpath=C:\Compartido\RRHH\archivo_0261.pptx.locked
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_8732.docx
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_8732.docx newpath=C:\Users\ana\Documentos\archivo_8732.docx.locked
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_5099.xlsx
+2026-03-12 10:42:05 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_5099.xlsx newpath=C:\Users\luis\Escritorio\archivo_5099.xlsx.locked
+2026-03-12 10:42:06 pid=3300 proc=backup.exe op=read path=C:\Users\luis\Escritorio\archivo_1572.xlsx
+2026-03-12 10:42:06 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7386.pptx
+2026-03-12 10:42:06 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7386.pptx newpath=C:\Users\ana\Fotos\archivo_7386.pptx.locked
+2026-03-12 10:42:07 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_3869.pdf
+2026-03-12 10:42:07 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_3869.pdf newpath=C:\Users\luis\Escritorio\archivo_3869.pdf.locked
+2026-03-12 10:42:07 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3112.xlsx
+2026-03-12 10:42:07 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3112.xlsx newpath=C:\Users\ana\Documentos\archivo_3112.xlsx.locked
+2026-03-12 10:42:08 pid=3300 proc=backup.exe op=write path=C:\Users\ana\Documentos\archivo_0502.pptx
+2026-03-12 10:42:08 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_3674.pptx
+2026-03-12 10:42:08 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_3674.pptx newpath=C:\Users\ana\Documentos\archivo_3674.pptx.locked
+2026-03-12 10:42:08 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_5399.docx
+2026-03-12 10:42:08 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_5399.docx newpath=C:\Users\luis\Escritorio\archivo_5399.docx.locked
+2026-03-12 10:42:09 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_7244.pptx
+2026-03-12 10:42:09 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_7244.pptx newpath=C:\Compartido\Contabilidad\archivo_7244.pptx.locked
+2026-03-12 10:42:09 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_8244.jpg
+2026-03-12 10:42:09 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_8244.jpg newpath=C:\Users\ana\Fotos\archivo_8244.jpg.locked
+2026-03-12 10:42:10 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_4306.docx
+2026-03-12 10:42:10 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_4306.docx newpath=C:\Users\luis\Escritorio\archivo_4306.docx.locked
+2026-03-12 10:42:11 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8465.pdf
+2026-03-12 10:42:11 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8465.pdf newpath=C:\Compartido\RRHH\archivo_8465.pdf.locked
+2026-03-12 10:42:12 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_8231.xlsx
+2026-03-12 10:42:12 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_8231.xlsx newpath=C:\Compartido\Contabilidad\archivo_8231.xlsx.locked
+2026-03-12 10:42:13 pid=2104 proc=explorer.exe op=read path=C:\Compartido\Contabilidad\archivo_8233.pdf
+2026-03-12 10:42:13 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4130.docx
+2026-03-12 10:42:13 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4130.docx newpath=C:\Compartido\Contabilidad\archivo_4130.docx.locked
+2026-03-12 10:42:13 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_2972.xlsx
+2026-03-12 10:42:13 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_2972.xlsx newpath=C:\Users\luis\Escritorio\archivo_2972.xlsx.locked
+2026-03-12 10:42:14 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_8157.pptx
+2026-03-12 10:42:14 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_8157.pptx newpath=C:\Users\ana\Documentos\archivo_8157.pptx.locked
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_2399.pptx
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_2399.pptx newpath=C:\Compartido\Contabilidad\archivo_2399.pptx.locked
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7792.jpg
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7792.jpg newpath=C:\Users\ana\Fotos\archivo_7792.jpg.locked
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_6551.xlsx
+2026-03-12 10:42:15 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_6551.xlsx newpath=C:\Compartido\Contabilidad\archivo_6551.xlsx.locked
+2026-03-12 10:42:16 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_8211.xlsx
+2026-03-12 10:42:16 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_8211.xlsx newpath=C:\Users\ana\Fotos\archivo_8211.xlsx.locked
+2026-03-12 10:42:17 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Fotos\archivo_7698.docx
+2026-03-12 10:42:17 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_6223.pdf
+2026-03-12 10:42:17 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_6223.pdf newpath=C:\Compartido\RRHH\archivo_6223.pdf.locked
+2026-03-12 10:42:17 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7896.jpg
+2026-03-12 10:42:17 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7896.jpg newpath=C:\Users\ana\Documentos\archivo_7896.jpg.locked
+2026-03-12 10:42:18 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_6570.pdf
+2026-03-12 10:42:18 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_6570.pdf newpath=C:\Compartido\RRHH\archivo_6570.pdf.locked
+2026-03-12 10:42:18 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8849.jpg
+2026-03-12 10:42:18 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8849.jpg newpath=C:\Compartido\RRHH\archivo_8849.jpg.locked
+2026-03-12 10:42:19 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_5059.txt
+2026-03-12 10:42:19 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_5059.txt newpath=C:\Compartido\RRHH\archivo_5059.txt.locked
+2026-03-12 10:42:20 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_2890.txt
+2026-03-12 10:42:20 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_2890.txt newpath=C:\Users\ana\Fotos\archivo_2890.txt.locked
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_5239.pdf
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_5239.pdf newpath=C:\Compartido\Contabilidad\archivo_5239.pdf.locked
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7508.pptx
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7508.pptx newpath=C:\Users\ana\Documentos\archivo_7508.pptx.locked
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_7221.docx
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_7221.docx newpath=C:\Users\ana\Fotos\archivo_7221.docx.locked
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_2760.xlsx
+2026-03-12 10:42:21 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_2760.xlsx newpath=C:\Users\ana\Documentos\archivo_2760.xlsx.locked
+2026-03-12 10:42:22 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_6687.pptx
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_1710.docx
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_1710.docx newpath=C:\Users\luis\Escritorio\archivo_1710.docx.locked
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_7712.docx
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_7712.docx newpath=C:\Compartido\RRHH\archivo_7712.docx.locked
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_0709.pdf
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_0709.pdf newpath=C:\Users\ana\Fotos\archivo_0709.pdf.locked
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_0772.xlsx
+2026-03-12 10:42:22 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_0772.xlsx newpath=C:\Compartido\RRHH\archivo_0772.xlsx.locked
+2026-03-12 10:42:23 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_5847.pdf
+2026-03-12 10:42:23 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_1720.pptx
+2026-03-12 10:42:23 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_1720.pptx newpath=C:\Compartido\RRHH\archivo_1720.pptx.locked
+2026-03-12 10:42:23 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_3083.xlsx
+2026-03-12 10:42:23 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_3083.xlsx newpath=C:\Compartido\RRHH\archivo_3083.xlsx.locked
+2026-03-12 10:42:24 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_7389.jpg
+2026-03-12 10:42:24 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_7389.jpg newpath=C:\Users\ana\Documentos\archivo_7389.jpg.locked
+2026-03-12 10:42:24 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_4805.pdf
+2026-03-12 10:42:24 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_4805.pdf newpath=C:\Compartido\RRHH\archivo_4805.pdf.locked
+2026-03-12 10:42:25 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_6417.docx
+2026-03-12 10:42:25 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_8069.docx
+2026-03-12 10:42:25 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_8069.docx newpath=C:\Users\luis\Escritorio\archivo_8069.docx.locked
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\Contabilidad\archivo_4725.pptx
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\Contabilidad\archivo_4725.pptx newpath=C:\Compartido\Contabilidad\archivo_4725.pptx.locked
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=write path=C:\Compartido\RRHH\archivo_8675.txt
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=rename path=C:\Compartido\RRHH\archivo_8675.txt newpath=C:\Compartido\RRHH\archivo_8675.txt.locked
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_4154.xlsx
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_4154.xlsx newpath=C:\Users\ana\Documentos\archivo_4154.xlsx.locked
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Fotos\archivo_5583.jpg
+2026-03-12 10:42:26 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Fotos\archivo_5583.jpg newpath=C:\Users\ana\Fotos\archivo_5583.jpg.locked
+2026-03-12 10:42:27 pid=4412 proc=svch0st.exe op=write path=C:\Users\luis\Escritorio\archivo_2458.pdf
+2026-03-12 10:42:27 pid=4412 proc=svch0st.exe op=rename path=C:\Users\luis\Escritorio\archivo_2458.pdf newpath=C:\Users\luis\Escritorio\archivo_2458.pdf.locked
+2026-03-12 10:42:28 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_5011.txt
+2026-03-12 10:42:28 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_5011.txt newpath=C:\Users\ana\Documentos\archivo_5011.txt.locked
+2026-03-12 10:42:29 pid=5388 proc=excel.exe op=open path=C:\Users\luis\Escritorio\archivo_5080.jpg
+2026-03-12 10:42:29 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1896.pptx
+2026-03-12 10:42:29 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1896.pptx newpath=C:\Users\ana\Documentos\archivo_1896.pptx.locked
+2026-03-12 10:42:30 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_1508.pdf
+2026-03-12 10:42:30 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_1508.pdf newpath=C:\Users\ana\Documentos\archivo_1508.pdf.locked
+2026-03-12 10:42:30 pid=4412 proc=svch0st.exe op=write path=C:\Users\ana\Documentos\archivo_4669.xlsx
+2026-03-12 10:42:30 pid=4412 proc=svch0st.exe op=rename path=C:\Users\ana\Documentos\archivo_4669.xlsx newpath=C:\Users\ana\Documentos\archivo_4669.xlsx.locked
+2026-03-12 10:42:34 pid=908 proc=svchost.exe op=write path=C:\Compartido\Contabilidad\archivo_2726.docx
+2026-03-12 10:42:38 pid=2104 proc=explorer.exe op=open path=C:\Users\ana\Documentos\archivo_0215.txt
+2026-03-12 10:42:38 pid=2104 proc=explorer.exe op=write path=C:\Users\luis\Escritorio\archivo_6536.pptx
+2026-03-12 10:42:43 pid=6012 proc=chrome.exe op=close path=C:\Users\ana\Documentos\archivo_0214.jpg
+2026-03-12 10:42:45 pid=3300 proc=backup.exe op=write path=C:\Compartido\RRHH\archivo_3160.pptx
+2026-03-12 10:42:50 pid=908 proc=svchost.exe op=read path=C:\Compartido\RRHH\archivo_5294.pdf
+2026-03-12 10:42:50 pid=2104 proc=explorer.exe op=write path=C:\Users\ana\Documentos\archivo_4626.docx
+2026-03-12 10:42:51 pid=6012 proc=chrome.exe op=close path=C:\Compartido\Contabilidad\archivo_5319.docx
+2026-03-12 10:42:51 pid=5120 proc=winword.exe op=read path=C:\Compartido\Contabilidad\archivo_2590.xlsx
+2026-03-12 10:42:51 pid=6012 proc=chrome.exe op=read path=C:\Compartido\RRHH\archivo_0959.txt
+2026-03-12 10:42:54 pid=5388 proc=excel.exe op=close path=C:\Users\ana\Documentos\archivo_2526.docx
+2026-03-12 10:42:56 pid=5388 proc=excel.exe op=write path=C:\Users\ana\Documentos\archivo_1918.pptx
+2026-03-12 10:42:57 pid=908 proc=svchost.exe op=open path=C:\Users\ana\Fotos\archivo_8907.txt
+2026-03-12 10:43:01 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_6234.pdf
+2026-03-12 10:43:05 pid=908 proc=svchost.exe op=open path=C:\Compartido\RRHH\archivo_6367.pptx
+2026-03-12 10:43:07 pid=908 proc=svchost.exe op=write path=C:\Compartido\RRHH\archivo_7517.pdf
+2026-03-12 10:43:09 pid=2104 proc=explorer.exe op=write path=C:\Compartido\Contabilidad\archivo_1426.docx
+2026-03-12 10:43:14 pid=908 proc=svchost.exe op=read path=C:\Compartido\Contabilidad\archivo_6852.pptx
+2026-03-12 10:43:18 pid=5120 proc=winword.exe op=open path=C:\Users\ana\Fotos\archivo_4178.txt
+2026-03-12 10:43:21 pid=6012 proc=chrome.exe op=read path=C:\Users\ana\Documentos\archivo_4736.pptx
+2026-03-12 10:43:25 pid=2104 proc=explorer.exe op=read path=C:\Users\ana\Fotos\archivo_3267.txt
+2026-03-12 10:43:25 pid=6012 proc=chrome.exe op=read path=C:\Compartido\Contabilidad\archivo_1634.docx
+2026-03-12 10:43:30 pid=5388 proc=excel.exe op=write path=C:\Compartido\RRHH\archivo_7658.pptx
+2026-03-12 10:43:34 pid=2104 proc=explorer.exe op=write path=C:\Users\luis\Escritorio\archivo_7730.jpg
+2026-03-12 10:43:35 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_1672.jpg
+2026-03-12 10:43:40 pid=3300 proc=backup.exe op=read path=C:\Users\ana\Documentos\archivo_4107.pptx
+2026-03-12 10:43:43 pid=908 proc=svchost.exe op=close path=C:\Compartido\Contabilidad\archivo_8911.pptx
+2026-03-12 10:43:46 pid=3300 proc=backup.exe op=close path=C:\Users\ana\Fotos\archivo_2431.docx
+2026-03-12 10:43:50 pid=5120 proc=winword.exe op=close path=C:\Users\ana\Fotos\archivo_5308.docx
+2026-03-12 10:43:50 pid=3300 proc=backup.exe op=close path=C:\Users\luis\Escritorio\archivo_7171.txt
+2026-03-12 10:43:55 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_6194.txt
+2026-03-12 10:44:00 pid=6012 proc=chrome.exe op=read path=C:\Users\luis\Escritorio\archivo_2519.jpg
+2026-03-12 10:44:05 pid=2104 proc=explorer.exe op=read path=C:\Compartido\RRHH\archivo_4953.xlsx
+2026-03-12 10:44:05 pid=6012 proc=chrome.exe op=open path=C:\Users\luis\Escritorio\archivo_4217.jpg
+2026-03-12 10:44:37 pid=5120 proc=winword.exe op=rename path=C:\Users\ana\Fotos\archivo_6305.tmp newpath=C:\Users\ana\Fotos\archivo_6305.docx
+2026-03-12 10:46:21 pid=5120 proc=winword.exe op=rename path=C:\Users\ana\Documentos\archivo_2418.tmp newpath=C:\Users\ana\Documentos\archivo_2418.txt
+2026-03-12 10:50:47 pid=5120 proc=winword.exe op=rename path=C:\Compartido\RRHH\archivo_2377.tmp newpath=C:\Compartido\RRHH\archivo_2377.docx
+2026-03-12 10:55:48 pid=5120 proc=winword.exe op=rename path=C:\Users\ana\Fotos\archivo_4383.tmp newpath=C:\Users\ana\Fotos\archivo_4383.docx
+2026-03-12 10:57:18 pid=5120 proc=winword.exe op=rename path=C:\Users\luis\Escritorio\archivo_5090.tmp newpath=C:\Users\luis\Escritorio\archivo_5090.jpg
+2026-03-12 11:02:35 pid=5120 proc=winword.exe op=rename path=C:\Compartido\Contabilidad\archivo_8869.tmp newpath=C:\Compartido\Contabilidad\archivo_8869.jpg

@@ -1,0 +1,30 @@
+; Zona acme-logistica.example (exportacion)
+acme-logistica.example. 3600 IN MX    10 mail.acme-logistica.example.
+api.acme-logistica.example. 3600 IN A     203.0.113.15
+blog.acme-logistica.example. 3600 IN A     203.0.113.41
+cdn.acme-logistica.example. 3600 IN A     203.0.113.53
+ci.acme-logistica.example. 3600 IN A     203.0.113.72
+crm.acme-logistica.example. 3600 IN A     203.0.113.113
+dev.acme-logistica.example. 3600 IN A     203.0.113.93
+docs.acme-logistica.example. 3600 IN A     203.0.113.60
+erp.acme-logistica.example. 3600 IN A     203.0.113.117
+ftp.acme-logistica.example. 3600 IN A     203.0.113.121
+git.acme-logistica.example. 3600 IN A     203.0.113.69
+intranet.acme-logistica.example. 3600 IN A     203.0.113.31
+mail.acme-logistica.example. 3600 IN A     203.0.113.19
+monitor.acme-logistica.example. 3600 IN A     203.0.113.78
+nominas.acme-logistica.example. 3600 IN A     203.0.113.103
+ns1.acme-logistica.example. 3600 IN A     203.0.113.124
+ns2.acme-logistica.example. 3600 IN A     203.0.113.131
+pagos.acme-logistica.example. 3600 IN A     203.0.113.84
+portal.acme-logistica.example. 3600 IN A     203.0.113.64
+promo-2019.acme-logistica.example. 3600 IN A     198.51.100.77
+soporte.acme-logistica.example. 3600 IN A     203.0.113.46
+staging.acme-logistica.example. 3600 IN A     203.0.113.90
+status.acme-logistica.example. 3600 IN A     203.0.113.136
+test.acme-logistica.example. 3600 IN A     203.0.113.98
+tienda.acme-logistica.example. 3600 IN A     203.0.113.38
+vpn.acme-logistica.example. 3600 IN A     203.0.113.24
+web.acme-logistica.example. 3600 IN CNAME www.acme-logistica.example.
+wiki.acme-logistica.example. 3600 IN A     203.0.113.110
+www.acme-logistica.example. 3600 IN A     203.0.113.10

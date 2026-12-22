@@ -1,0 +1,27 @@
+Return-Path: <bounce-7731@mailer.envios-rapidos.example>
+Received: from mx2.empresa.example (mx2.empresa.example [10.20.0.12])
+	by buzon.empresa.example with ESMTP id 8F21A; Tue, 10 Mar 2026 09:14:07 +0100
+Received: from relay.envios-rapidos.example (relay.envios-rapidos.example [192.0.2.44])
+	by mx2.empresa.example with ESMTP id 55C0D; Tue, 10 Mar 2026 09:14:05 +0100
+Received: from [198.51.100.23] (unknown [198.51.100.23])
+	by relay.envios-rapidos.example with ESMTPSA id A91B2; Tue, 10 Mar 2026 09:14:02 +0100
+Authentication-Results: mx2.empresa.example;
+	spf=fail smtp.mailfrom=mailer.envios-rapidos.example;
+	dkim=none; dmarc=fail header.from=banco-seguro.example
+From: "Banco Seguro - Soporte" <soporte@banco-seguro.example>
+Reply-To: verificacion@banco-segur0.example
+To: contabilidad@empresa.example
+Subject: URGENTE: su cuenta sera bloqueada en 24 horas
+Date: Tue, 10 Mar 2026 09:13:58 +0100
+Message-ID: <20260310091358.7731@mailer.envios-rapidos.example>
+X-Mailer: MassMailer 2.4
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Estimado cliente:
+
+Hemos detectado un acceso no autorizado. Verifique su identidad en las
+proximas 24 horas en http://banco-segur0.example/verificar o su cuenta
+quedara bloqueada.
+
+Atentamente, Soporte.

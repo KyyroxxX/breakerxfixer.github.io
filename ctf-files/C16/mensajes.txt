@@ -1,0 +1,5 @@
+# Dos mensajes cifrados con XOR y LA MISMA clave aleatoria (tan larga como el mensaje).
+# Del primero conocemos el texto original.
+c1 = 129a1078e6ac96ed0205ceb47c5a5299840b3937f6d649a8107b36ca165e4df6b67d3d05605d8ab37f2ccc6fd7cdc57fc580549945f02e45c49c2cf933e59fea1e6d756ce8a7d81bd9a2e4ee3685ac40646d88f8180d42891517e6e32312951df1ecbbcd1b92
+c2 = 00a3354489fcb0da2d60f690560501dc931a7863edcb44af5b7b06c0525445ebe27878496d1cc6a56461c9789681c53cd993598204f02a5f979b26e921edc4c71872617ebed8840be7f1e39f64f1a910623a94bc18480e894145a7a16258da1db0a2ef88489c
+p1 = AVISO GENERAL: esta noche se corta la luz de la sala de servidores de 2 a 4. Guardad el trabajo antes.

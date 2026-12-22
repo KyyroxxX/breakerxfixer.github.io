@@ -1,0 +1,4 @@
+# La contrasena esta en diccionario.txt.
+# hash = sha256(sal + contrasena)   (la sal va delante, sin separador)
+sal  = x9K2-vault-
+hash = fbae54be00f3f3dee8481e1773d100ad0ea0f9a3c0dc0c7f49fe2b5b6f782453

@@ -1,0 +1,240 @@
+Mar 11 08:01:07 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:04:11 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 08:07:41 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:08:49 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 08:11:45 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 08:14:06 srv01 sudo:   mlopez : TTY=pts/1 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 08:15:09 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 08:17:02 srv01 sudo:  agarcia : TTY=pts/1 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 08:20:39 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 08:23:16 srv01 sudo:    pvega : TTY=pts/2 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 08:26:28 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:27:06 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:30:03 srv01 sudo:  agarcia : TTY=pts/1 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 08:31:56 srv01 sudo:    csanz : TTY=pts/1 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:33:47 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 08:34:58 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:36:49 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 08:37:46 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 08:39:34 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 08:40:39 srv01 sudo:   mlopez : TTY=pts/1 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 08:43:39 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:44:19 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 08:45:50 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 08:47:36 srv01 sudo:   mlopez : TTY=pts/3 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 08:49:03 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 08:50:19 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 08:53:58 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 08:56:05 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 08:58:16 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 08:58:47 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 08:59:42 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 09:00:09 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 09:03:04 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 09:04:17 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:05:41 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:07:08 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 09:08:14 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 09:11:37 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 09:12:01 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 09:13:34 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 09:14:49 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 09:18:02 srv01 sudo:   mlopez : TTY=pts/1 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 09:19:05 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 09:19:51 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 09:23:26 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 09:25:51 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 09:28:40 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 09:31:37 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 09:33:19 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 09:35:06 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 09:36:41 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:37:21 srv01 sudo:    pvega : TTY=pts/2 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 09:39:09 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 09:40:03 srv01 sudo:    pvega : TTY=pts/2 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:42:03 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 09:43:57 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 09:46:58 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:49:45 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 09:50:48 srv01 sudo:  ltorres : TTY=pts/3 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 09:53:41 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 09:56:40 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 09:57:12 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 09:58:54 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 10:01:27 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 10:04:37 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 10:07:31 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 10:08:03 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 10:09:42 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:12:44 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 10:13:42 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 10:17:06 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 10:20:16 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 10:23:03 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:24:14 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 10:25:22 srv01 sudo:    admin : TTY=pts/3 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 10:27:45 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:29:33 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 10:31:30 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 10:32:42 srv01 sudo:   mlopez : TTY=pts/3 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 10:34:18 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:35:22 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 10:36:03 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 10:38:17 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:40:55 srv01 sudo:    admin : TTY=pts/3 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 10:42:37 srv01 sudo:    admin : TTY=pts/3 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:46:00 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 10:48:16 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:48:54 srv01 sudo:    pvega : TTY=pts/2 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 10:51:31 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 10:53:44 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/ls -l /etc/shadow
+Mar 11 10:56:31 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 10:57:02 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 10:58:31 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 10:59:53 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 11:00:53 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 11:02:19 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 11:05:46 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 11:07:21 srv01 sudo:  ltorres : TTY=pts/3 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 11:07:58 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 11:10:01 srv01 sudo:  ltorres : TTY=pts/3 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:13:25 srv01 sudo:  agarcia : TTY=pts/1 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 11:15:31 srv01 sudo:    admin : TTY=pts/3 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:17:39 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 11:18:01 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 11:19:25 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 11:21:32 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 11:22:45 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:25:26 srv01 sudo:    pvega : TTY=pts/3 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 11:27:26 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:29:20 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 11:30:13 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:30:40 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:32:50 srv01 sudo:   mlopez : TTY=pts/3 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 11:33:45 srv01 sudo:    pvega : TTY=pts/0 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 11:35:09 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 11:36:09 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:39:17 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 11:40:48 srv01 sudo:    pvega : TTY=pts/1 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 11:42:43 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 11:45:33 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 11:48:44 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 11:52:16 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 11:54:43 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 11:57:53 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 11:59:06 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 12:02:35 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 12:04:50 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 12:07:53 srv01 sudo:  agarcia : TTY=pts/1 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 12:11:07 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 12:13:29 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 12:14:49 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 12:17:59 srv01 sudo:    admin : TTY=pts/3 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 12:21:20 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 12:24:56 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 12:27:45 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 12:28:12 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 12:31:12 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 12:31:32 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 12:32:59 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 12:36:35 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 12:38:20 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 12:40:26 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 12:41:01 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 12:43:39 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 12:45:10 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 12:46:38 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 12:48:12 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 12:50:28 srv01 sudo:    pvega : TTY=pts/0 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 12:53:24 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 12:55:53 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 12:58:44 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 13:01:31 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 13:05:03 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 13:08:25 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 13:09:17 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 13:11:59 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 13:13:59 srv01 sudo:  ltorres : TTY=pts/2 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 13:17:07 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 13:19:03 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 13:21:17 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 13:24:02 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 13:27:27 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 13:29:29 srv01 sudo:    csanz : TTY=pts/1 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 13:29:52 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 13:33:28 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 13:36:49 srv01 sudo:  ltorres : TTY=pts/3 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 13:38:55 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 13:41:25 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 13:44:01 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 13:47:31 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 13:48:16 srv01 sudo:    pvega : TTY=pts/0 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/less /etc/shadow
+Mar 11 13:51:22 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 13:52:43 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 13:54:56 srv01 sudo:    pvega : TTY=pts/2 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 13:58:33 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:01:04 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 14:04:07 srv01 sudo:  ltorres : TTY=pts/3 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 14:05:47 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 14:08:51 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 14:12:26 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 14:13:02 srv01 sudo:    csanz : TTY=pts/1 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 14:14:57 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 14:17:12 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:19:22 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 14:20:49 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 14:23:13 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:25:39 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 14:28:22 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 14:31:17 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 14:31:38 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 14:34:11 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 14:34:56 srv01 sudo:    pvega : TTY=pts/3 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 14:37:42 srv01 sudo:    csanz : TTY=pts/1 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:38:19 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 14:39:45 srv01 sudo:  agarcia : TTY=pts/1 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 14:41:46 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 14:42:30 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 14:44:13 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 14:47:41 srv01 sudo:  ltorres : TTY=pts/2 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 14:49:39 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 14:50:17 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:50:57 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 14:54:05 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 14:57:21 srv01 sudo:   deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 15:01:00 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 15:04:03 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 15:04:53 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:05:19 srv01 sudo:   mlopez : TTY=pts/2 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 15:06:18 srv01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:08:54 srv01 sudo:   mlopez : TTY=pts/3 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 15:09:17 srv01 sudo:   deploy : TTY=pts/3 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 15:09:54 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:11:18 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 15:13:14 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 15:15:31 srv01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 15:16:55 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 15:20:12 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 15:23:38 srv01 sudo:   mlopez : TTY=pts/1 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 15:25:10 srv01 sudo:    csanz : TTY=pts/1 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 15:28:26 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 15:30:32 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:30:54 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 15:33:18 srv01 sudo:    jruiz : TTY=pts/3 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 15:35:15 srv01 sudo:    admin : TTY=pts/1 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/less /etc/passwd
+Mar 11 15:36:12 srv01 sudo:    csanz : TTY=pts/2 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 15:38:27 srv01 sudo:   mlopez : TTY=pts/0 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 15:39:04 srv01 sudo:  agarcia : TTY=pts/2 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 15:39:44 srv01 sudo:    admin : TTY=pts/2 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:43:21 srv01 sudo:  agarcia : TTY=pts/0 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/cat /etc/hosts
+Mar 11 15:46:17 srv01 sudo:    pvega : TTY=pts/3 ; PWD=/home/pvega ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:49:50 srv01 sudo:    jruiz : TTY=pts/0 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+Mar 11 15:51:55 srv01 sudo:    jruiz : TTY=pts/2 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/ls -l /etc
+Mar 11 15:54:35 srv01 sudo:  ltorres : TTY=pts/1 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 15:58:14 srv01 sudo:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh
+Mar 11 15:58:58 srv01 sudo:  ltorres : TTY=pts/0 ; PWD=/home/ltorres ; USER=root ; COMMAND=/usr/bin/vim /etc/nginx/nginx.conf
+Mar 11 16:00:34 srv01 sudo:    jruiz : TTY=pts/1 ; PWD=/home/jruiz ; USER=root ; COMMAND=/usr/bin/docker ps
+Mar 11 16:04:10 srv01 sudo:   mlopez : TTY=pts/1 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Mar 11 16:05:21 srv01 sudo:   mlopez : TTY=pts/3 ; PWD=/home/mlopez ; USER=root ; COMMAND=/usr/bin/tail -n 50 /var/log/syslog
+Mar 11 16:05:42 srv01 sudo:    csanz : TTY=pts/0 ; PWD=/home/csanz ; USER=root ; COMMAND=/usr/bin/apt update
+Mar 11 16:06:19 srv01 sudo:  agarcia : TTY=pts/3 ; PWD=/home/agarcia ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx

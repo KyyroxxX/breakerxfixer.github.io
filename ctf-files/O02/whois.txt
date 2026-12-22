@@ -1,0 +1,6 @@
+% Registro de red (extracto)
+inetnum:        203.0.113.0 - 203.0.113.255
+netname:        ACME-LOGISTICA-NET
+descr:          Acme Logistica S.L. - centro de datos propio
+country:        ES
+status:         ASSIGNED PA

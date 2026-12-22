@@ -1,0 +1,22 @@
+# Segmentos encendidos en cada digito del display, de izquierda a derecha.
+#
+#    aaa
+#   f   b
+#   f   b
+#    ggg
+#   e   c
+#   e   c
+#    ddd
+#
+bgcf
+cdeabf
+bac
+cbdga
+cb
+gfcad
+dfagbc
+bedga
+fadcge
+cefadbg
+cgfb
+cb

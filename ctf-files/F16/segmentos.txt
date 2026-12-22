@@ -1,0 +1,14 @@
+# Segmentos de una conexion TCP tal como llegaron (desordenados y con retransmisiones).
+seq=730011 len=15 data=05c1310e83300c00c03daff0070aa1
+seq=730109 len=10 data=c95fee06001c0d4e6600
+seq=730071 len=15 data=c1a8cebd7825cc7f045ae6246c5840
+seq=730059 len=12 data=5bd458ed118ec42d18ef5626
+seq=730001 len=10 data=1f8b0800000000000203
+seq=730037 len=9 data=552463a2602110e2ef
+seq=730037 len=9 data=552463a2602110e2ef
+seq=730086 len=13 data=27b8314c0c12899522b630eebf
+seq=730099 len=10 data=d3280db9ae756de6519a
+seq=730119 len=2 data=0000
+seq=730046 len=13 data=dcbd43f8965551c1d37be83fae
+seq=730026 len=11 data=30b1d2a152073a6447c6b8
+seq=730086 len=13 data=27b8314c0c12899522b630eebf
