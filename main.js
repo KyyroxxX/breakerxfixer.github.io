@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: 'CYBER_ENTITY', min: 1500, color: '#f38ba8' },
         { name: 'DATA_BREACHER', min: 3000, color: '#ff8c00' },
         { name: 'VOID_WALKER', min: 6000, color: '#9ef01a' },
-        { name: 'OMNISCIENT_BREAKER', min: 10000, color: '#ffffff' }
+        { name: 'OMNISCIENT_BREAKER', min: 8000, color: '#ffffff' }
     ];
 
     const getRankInfo = (pts) => {
@@ -4010,8 +4010,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!container && !lbSelectorLegacy && !lbSeasonSelect) return;
 
         try {
-            const { data: seasons, error } = await supabase.rpc('get_seasons');
+            const { data: allSeasons, error } = await supabase.rpc('get_seasons');
             if (error) throw error;
+            // Una temporada sin retos no aporta nada al filtro: solo se ofrecen las que tienen alguno.
+            const { data: used, error: usedErr } = await supabase.from('challenges').select('season_id');
+            const withChallenges = new Set((used || []).map((c) => String(c.season_id)));
+            const seasons = usedErr || !withChallenges.size
+                ? allSeasons
+                : (allSeasons || []).filter((s) => withChallenges.has(String(s.id)));
 
             if (container) renderTimeline(seasons, container);
             if (lbSeasonSelect) {
