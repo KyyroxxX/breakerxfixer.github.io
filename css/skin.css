@@ -3334,3 +3334,108 @@ body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-column: 1; 
 @media (min-width: 941px) and (max-width: 1280px) {
   .site-nav a[href="/aboutus.html"] { display: none; }
 }
+
+/* Clasificación de CiberRuta: filas con foto, barra de avance y datos */
+.cr-board__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.cr-board__head .cr-note { margin-top: var(--sp-1); max-width: 62ch; }
+
+.cr-list {
+  list-style: none;
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.cr-row {
+  display: grid;
+  grid-template-columns: 2rem 44px minmax(0, 1.4fr) minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.cr-row:hover,
+.cr-row:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  outline: none;
+}
+
+.cr-row__pos {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.cr-row:first-child .cr-row__pos { color: var(--fixer); font-weight: 700; }
+
+.cr-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+}
+
+.cr-avatar__letter { color: var(--text-2); font-weight: 700; }
+
+.cr-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cr-row__who { min-width: 0; display: grid; gap: 2px; }
+.cr-row__who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cr-row__who small {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-row__progress { display: flex; align-items: center; gap: var(--sp-3); }
+.cr-row__progress .cr-bar { flex: 1; display: block; }
+.cr-row__progress .cr-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--fixer); }
+.cr-row__progress b { font-family: var(--font-mono); font-size: var(--fs-sm); min-width: 3ch; text-align: right; }
+
+.cr-row__chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+
+.cr-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.cr-chip b { color: var(--text); font-family: var(--font-mono); }
+
+@media (max-width: 820px) {
+  .cr-row { grid-template-columns: 1.6rem 40px minmax(0, 1fr); row-gap: var(--sp-2); }
+  .cr-avatar { width: 40px; height: 40px; }
+  .cr-row__progress, .cr-row__chips { grid-column: 2 / -1; justify-content: flex-start; }
+}

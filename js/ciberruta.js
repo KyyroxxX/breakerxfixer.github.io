@@ -136,16 +136,38 @@
                 .select('user_id, username, route, percent, level, cases, investigations, streak')
                 .order('percent', { ascending: false }).order('level', { ascending: false }).limit(25);
             if (error || !data || !data.length) return;
+            // Foto y alias de verdad: salen del perfil de esta web, no de lo que declare la fila.
+            const profs = {};
+            try {
+                const { data: pr } = await sb.from('profiles').select('id, username, avatar_url').in('id', data.map((r) => r.user_id));
+                (pr || []).forEach((p) => { profs[p.id] = p; });
+            } catch (_) { /* sin fotos */ }
+            const avatar = (p, name) => {
+                const url = p && typeof p.avatar_url === 'string' && /^https:\/\//i.test(p.avatar_url) ? p.avatar_url : '';
+                const letter = '<span class="cr-avatar__letter">' + esc((name || '?').charAt(0).toUpperCase()) + '</span>';
+                return '<span class="cr-avatar">' + letter + (url ? '<img src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
+            };
+            const chip = (v, a, b) => '<span class="cr-chip"><b>' + v + '</b> ' + tr(a, b) + '</span>';
             const rows = data.map((r, i) => {
                 const d = clean(r);
-                return '<tr><td>' + (i + 1) + '</td><td>' + esc(d.username || '—') + '</td><td>' + esc(d.route || '—') + '</td><td>' + d.percent + '%</td><td>' +
-                    d.level + '</td><td>' + d.cases + '</td><td>' + d.investigations + '</td><td>' + d.streak + '</td></tr>';
+                const p = profs[r.user_id];
+                const name = (p && p.username) || d.username || '—';
+                return '<li class="cr-row" data-user-id="' + esc(r.user_id) + '" role="button" tabindex="0">' +
+                    '<span class="cr-row__pos">' + (i + 1) + '</span>' + avatar(p, name) +
+                    '<span class="cr-row__who"><b>' + esc(name) + '</b><small>' + esc(d.route || tr('Sin ruta elegida', 'No route chosen')) + '</small></span>' +
+                    '<span class="cr-row__progress"><span class="cr-bar"><span style="width:' + d.percent + '%"></span></span><b>' + d.percent + '%</b></span>' +
+                    '<span class="cr-row__chips">' + chip(d.level, 'nivel', 'level') + chip(d.cases, 'casos', 'cases') +
+                    chip(d.investigations, 'investig.', 'investig.') + chip(d.streak, 'días racha', 'day streak') + '</span></li>';
             }).join('');
-            const th = (a, b) => '<th>' + tr(a, b) + '</th>';
-            box.innerHTML = '<h2 class="cr-board__title">' + tr('Clasificación de CiberRuta', 'CiberRuta board') + '</h2>' +
-                '<p class="cr-note">' + tr('Va aparte del ranking de esta web: es el progreso que cada usuario ha decidido publicar desde CiberRuta, sin verificar, y no da puntos.', 'Separate from this site\'s ranking: it is the progress each user chose to publish from CiberRuta, unverified, and it gives no points.') + '</p>' +
-                '<div class="lb-table-wrapper"><table class="lb-table cr-table"><thead><tr><th>#</th>' + th('Usuario', 'User') + th('Ruta', 'Route') + th('Avance', 'Progress') +
-                th('Nivel', 'Level') + th('Casos', 'Cases') + th('Investigaciones', 'Investigations') + th('Racha', 'Streak') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+            box.innerHTML = '<div class="cr-board__head"><div><h2 class="cr-board__title">' + tr('Clasificación de CiberRuta', 'CiberRuta board') + '</h2>' +
+                '<p class="cr-note">' + tr('Va aparte del ranking de esta web: es el progreso que cada usuario ha decidido publicar desde CiberRuta, sin verificar, y no da puntos.', 'Separate from this site\'s ranking: it is the progress each user chose to publish from CiberRuta, unverified, and it gives no points.') + '</p></div>' +
+                '<a class="btn btn--tone btn--sm" href="' + APP + '" target="_blank" rel="noopener">' + tr('Abrir CiberRuta', 'Open CiberRuta') + '</a></div>' +
+                '<ol class="cr-list">' + rows + '</ol>';
+            const open = (el) => window.dispatchEvent(new CustomEvent('bxf-open-profile', { detail: { userId: el.dataset.userId } }));
+            box.querySelectorAll('.cr-row').forEach((el) => {
+                el.addEventListener('click', () => open(el));
+                el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+            });
             box.hidden = false;
         } catch (_) { /* no se muestra */ }
     }

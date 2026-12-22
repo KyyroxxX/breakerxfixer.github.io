@@ -2856,6 +2856,8 @@ document.addEventListener("DOMContentLoaded", () => {
     window._bxfGetLbAvatarHtml = getLbAvatarHtml;
     window._bxfGetPodiumAvatarHtml = getPodiumAvatarHtml;
 
+    // Otros módulos (js/ciberruta.js) piden abrir un perfil con este evento.
+    window.addEventListener('bxf-open-profile', (e) => { if (e.detail && e.detail.userId) openPublicProfileFromLb(e.detail.userId); });
     const openPublicProfileFromLb = async (userId) => {
         if (!supabase) return;
         let p = lbProfileMap.get(userId);
