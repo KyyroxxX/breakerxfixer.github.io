@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Terminal: un Linux real en tu navegador — Breaker x Fixer</title>
-    <meta name="description" content="Una terminal de verdad sin instalar nada: Linux 6.8 con BusyBox arrancando en tu navegador. Practica comandos, permisos, procesos y scripts de shell.">
+    <meta name="description" content="Una terminal de verdad sin instalar nada: Linux 6.8 con Bash arrancando en tu navegador. Practica comandos, permisos, procesos y scripts de shell.">
     <link rel="canonical" href="https://breakerxfixer.online/terminal.html">
     <meta property="og:title" content="Terminal: un Linux real en tu navegador">
     <meta property="og:description" content="Núcleo real y shell de verdad, sin instalar nada.">
@@ -36,7 +36,8 @@
     <link rel="stylesheet" href="/css/pages/terminal.css?v=3.1.0">
     <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js" defer></script>
-    <script src="/js/terminal-vm.js?v=3.1.0" defer></script>
+    <script src="/js/linux-vm.js?v=3.2.0" defer></script>
+    <script src="/js/terminal-vm.js?v=3.2.0" defer></script>
 </head>
 
 <body class="page-terminal">
@@ -126,7 +127,7 @@
             </div>
 
             <div class="tty__status status-bar">
-                <span>Linux 6.8 · BusyBox</span>
+                <span>Linux 6.8 · Bash 5.2</span>
                 <span id="tty-size">—</span>
                 <span id="tty-uptime">00:00</span>
                 <span class="tty__status-right" data-en="in your browser · no network · nothing is saved" data-es="en tu navegador · sin red · no se guarda nada">en tu navegador · sin red · no se guarda nada</span>
@@ -141,7 +142,7 @@
             <button type="button" data-cmd="ps">ps</button>
             <button type="button" data-cmd="df -h">df -h</button>
             <button type="button" data-cmd="top">top</button>
-            <button type="button" data-cmd="vi nota.txt">vi nota.txt</button>
+            <button type="button" data-cmd="echo $BASH_VERSION">echo $BASH_VERSION</button>
         </div>
     </main>
 </body>
