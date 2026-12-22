@@ -63,7 +63,7 @@
         async onReady() {
             await vm.exec(SEED).catch(() => {});
             await vm.exec('adduser -D -H entity 2>/dev/null; export HOME=' + HOME + '; bxf_seed; cd ~/ctf').catch(() => {});
-            vm.send('\x0c');
+            vm.clear();
             $('tty-boot').classList.add('is-done');
             vm.focus();
         },

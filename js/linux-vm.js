@@ -104,6 +104,16 @@
             fit = new window.FitAddon.FitAddon();
             vm.term.loadAddon(fit);
             vm.term.open(opts.termEl);
+            // Ctrl+L limpia la pantalla aquí mismo: el navegador se la queda para la barra de
+            // direcciones y la shell de la imagen no sabe borrar sin definición de terminal.
+            vm.term.attachCustomKeyEventHandler((event) => {
+                if (event.ctrlKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === 'l') {
+                    event.preventDefault();
+                    if (event.type === 'keydown') vm.clear();
+                    return false;
+                }
+                return true;
+            });
             vm.term.onData((data) => {
                 if (emulator && vm.ready && !muted) emulator.serial0_send(data);
             });
@@ -190,7 +200,8 @@
             return job;
         };
 
-        vm.clear = () => vm.send('\x0c');
+        /** Limpia la pantalla y deja la línea que se está escribiendo arriba del todo. */
+        vm.clear = () => { if (vm.term) vm.term.clear(); };
 
         vm.focus = () => {
             if (vm.term) vm.term.focus();
