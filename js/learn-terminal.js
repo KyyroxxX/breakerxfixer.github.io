@@ -34,17 +34,12 @@
         shell: ['instalando Bash…', 'installing Bash…']
     };
 
-    // Archivos de partida de las lecciones (los mismos que traía el entorno anterior).
-    const SEED = [
-        'bxf_seed() { mkdir -p ' + HOME + '/ctf && cd ' + HOME + '/ctf || return',
-        'printf "%s\\n" "Jan 10 12:00:00 archlinux kernel: boot" "Jan 10 12:01:22 archlinux sshd: contact admin@bxf.local for access" "Jan 10 12:02:01 archlinux app: notify user@example.com done" > syslog.log',
-        'printf "%s\\n" "# Main BXF config" "PORT=8080" "# TLS disabled in lab" "MODE=ctf" > app.conf',
-        'echo \'{"key":"secret_value","ok":true}\' > data.json',
-        'echo "alpha beta alpha gamma beta" > input',
-        'printf "%s\\n" "OWNER=root" "ROLE=system" > system.cfg',
-        'dd if=/dev/zero of=.bigsecret bs=1024 count=1100 2>/dev/null',
-        'chown -R entity ' + HOME + ' 2>/dev/null; chown root system.cfg 2>/dev/null; }'
-    ].join('; ').replace('|| return;', '|| return 1;');
+    // El escenario de las lecciones es un script de shell aparte: se descarga,
+    // se copia a la máquina y define la función bxf_seed.
+    const seedScript = fetch('/assets/v86/learn-seed.sh?v=1').then((r) => {
+        if (!r.ok) throw new Error('learn-seed.sh: HTTP ' + r.status);
+        return r.text();
+    });
 
     const vm = window.BXFLinux.create({
         termEl: $('tty-term'),
@@ -62,8 +57,8 @@
                 : text;
         },
         async onReady() {
-            await vm.exec(SEED).catch(() => {});
-            await vm.exec('adduser -D -H entity 2>/dev/null; export HOME=' + HOME + '; bxf_seed; cd ~/ctf').catch(() => {});
+            await vm.writeFile('.bxf_seed', (await seedScript).replace(/\r\n/g, '\n'));
+            await vm.exec('adduser -D -H entity 2>/dev/null; . /mnt/.bxf_seed; rm -f /mnt/.bxf_seed; export HOME=' + HOME + '; bxf_seed; cd ~/ctf').catch(() => {});
             vm.send("\n");
             $('tty-boot').classList.add('is-done');
             vm.focus();
@@ -90,11 +85,22 @@
         const { output } = await vm.exec(
             '( cd ' + HOME + ' 2>/dev/null && find . -type f 2>/dev/null | head -400 | ' +
             'while IFS= read -r f; do printf \'\\001FILE %s\\n\' "${f#./}"; ' +
-            '[ "$(wc -c < "$f")" -lt 65536 ] && grep -Iq . "$f" 2>/dev/null && cat "$f"; printf \'\\n\'; done )',
+            '[ "$(wc -c < "$f")" -lt 65536 ] && grep -Iq . "$f" 2>/dev/null && cat "$f"; printf \'\\n\'; done; ' +
+            'printf \'\\001PERMS\\n\'; find . -type f -exec ls -l {} + 2>/dev/null | head -400 )',
             20000
         );
         const files = {};
-        output.split('\x01FILE ').slice(1).forEach((chunk) => {
+        const [body, perms] = output.split('\x01PERMS\n');
+        // Modo y dueño de cada archivo, para las misiones de permisos.
+        files['@perm'] = {};
+        // Se leen de `ls -l` (la imagen no trae stat): «-rw-r--r-- 1 dueño grupo tamaño mes día hora ./ruta».
+        const octal = (rwx) => [0, 3, 6].map((i) =>
+            (rwx[i] === 'r' ? 4 : 0) + (rwx[i + 1] === 'w' ? 2 : 0) + (/[xst]/.test(rwx[i + 2]) ? 1 : 0)).join('');
+        (perms || '').split('\n').forEach((line) => {
+            const m = line.match(/^.([rwxsStT-]{9})\S*\s+\d+\s+(\S+)\s+\S+\s+\d+\s+\S+\s+\d+\s+\S+\s+\.\/(.+)$/);
+            if (m) files['@perm'][HOME + '/' + m[3]] = { mode: octal(m[1]), owner: m[2] };
+        });
+        body.split('\x01FILE ').slice(1).forEach((chunk) => {
             const nl = chunk.indexOf('\n');
             if (nl === -1) return;
             const lines = chunk.slice(nl + 1).split('\n');
@@ -110,7 +116,7 @@
     };
 
     const missingText = (missing) =>
-        (modId.startsWith('LX-')
+        (/^L[XM]-/.test(modId)
             ? tr('En este ejercicio tienes que usar: ', 'In this exercise you have to use: ')
             : tr('A tu código le falta: ', 'Your code is missing: ')) + missing.join(' · ');
 
@@ -121,7 +127,7 @@
      */
     const sourceFor = async (files, code) => {
         const typed = async () => (await vm.exec('history | tail -400')).output.replace(/^\s*\d+\s+/gm, '');
-        if (modId.startsWith('LX-')) return typed();
+        if (/^L[XM]-/.test(modId)) return typed();
         if (String(code || '').trim()) return code;
         const cfg = lessons.bashMap[modId] || {};
         const saved = cfg.kind === 'file' ? (files[HOME + '/ctf/' + cfg.file] || []).join('\n') : '';
@@ -139,6 +145,8 @@
         let missing = [];
         try {
             const files = await snapshot();
+            // Algunas misiones preguntan algo que solo sabe la máquina (un PID, un tamaño…).
+            if (lesson.probe) files['@probe'] = (await vm.exec(lesson.probe, 15000)).output;
             ok = !!lesson.validator(files, HOME + '/ctf');
             if (ok) missing = lessons.keyRules(modId, await sourceFor(files, code));
         } catch (_) {
@@ -149,7 +157,7 @@
             post({ type: 'CHALLENGE_SUCCESS', modId });
             return;
         }
-        const hint = missing.length ? missingText(missing) : (lesson.hint || '');
+        const hint = missing.length ? missingText(missing) : ((es() ? lesson.hint : (lesson.hintEn || lesson.hint)) || '');
         say(tr('✗ Todavía no. ', '✗ Not yet. ') + hint, '33');
         post({ type: 'BASH_LEARN_RESULT', ok: false, hint });
     };
@@ -158,7 +166,7 @@
     const applyEditor = async (content) => {
         const cfg = lessons.bashMap[modId];
         if (!cfg) return;
-        await vm.exec('cd /; rm -rf ' + HOME + '/ctf; bxf_seed');
+        await vm.exec('bxf_seed');
         const name = cfg.kind === 'file' ? cfg.file : '.learn_submit.sh';
         await vm.writeFile('.bxf_learn', String(content).replace(/\r\n/g, '\n'));
         await vm.exec('cp /mnt/.bxf_learn ' + HOME + '/ctf/' + name + '; chmod +x ' + HOME + '/ctf/' + name);
@@ -181,7 +189,7 @@
         if (data.type === "SET_LESSON") {
             modId = String(data.lesson || "").toUpperCase();
             if (vm.ready) {
-                await vm.exec("cd /; rm -rf " + HOME + "; history -c; bxf_seed").catch(() => {});
+                await vm.exec("history -c; bxf_seed").catch(() => {});
                 if (vm.term) vm.term.reset();
                 vm.send("\n");
                 vm.focus();

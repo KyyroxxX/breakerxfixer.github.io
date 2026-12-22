@@ -2582,3 +2582,23 @@ body.page-learn.ite-term-max .ite-practice-column {
     display: none;
   }
 }
+
+/* Learn · pistas que se destapan al pulsar */
+body.page-learn .exercise-steps li.hint-locked {
+  cursor: pointer;
+}
+
+body.page-learn .exercise-steps li.hint-locked .step-code {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter var(--t);
+}
+
+body.page-learn .exercise-steps li.hint-locked:hover .step-code {
+  filter: blur(4px);
+}
+
+body.page-learn .exercise-steps li .step-code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

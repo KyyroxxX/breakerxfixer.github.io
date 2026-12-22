@@ -14,3 +14,9 @@ Archivos de terceros usados por `/linux.html`. No se editan.
 Perfil que `js/linux-vm.js` carga en la shell al arrancar. Completa con
 funciones de Bash las órdenes que la imagen de BusyBox no trae o trae
 recortadas: `groups`, `ss`, `rev`, `tac`, `file`, `tar` con `-z` y `timeout`.
+
+## learn-seed.sh
+
+Escenario de las lecciones de Learn. `js/learn-terminal.js` lo copia a la
+máquina y llama a `bxf_seed` al abrir cada lección para dejar `~/ctf` siempre
+igual: registro de accesos, lista de usuarios, laberinto de carpetas, etc.

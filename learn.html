@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Learn: Linux y Bash desde la terminal — Breaker x Fixer</title>
-    <meta name="description" content="82 lecciones cortas de Linux y Bash que se resuelven en una terminal dentro del navegador y se comprueban solas. Gratis y sin instalar nada.">
+    <meta name="description" content="90 lecciones cortas de Linux y Bash que se resuelven en una terminal dentro del navegador y se comprueban solas. Gratis y sin instalar nada.">
     <link rel="canonical" href="https://breakerxfixer.online/learn.html">
     <meta property="og:title" content="Learn: Linux y Bash desde la terminal">
-    <meta property="og:description" content="82 lecciones cortas con terminal integrada y comprobación automática.">
+    <meta property="og:description" content="90 lecciones cortas con terminal integrada y comprobación automática.">
     <meta property="og:url" content="https://breakerxfixer.online/learn.html">
     <!-- bxf:head -->
     <meta name="theme-color" content="#0e0d14">
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=4.6.0">
+    <link rel="stylesheet" href="/css/skin.css?v=4.7.0">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/main.js?v=3.4.0" defer></script>
     <script src="/social.js?v=3.3.1" defer></script>
@@ -243,7 +243,7 @@
                     <div id="ite-objective" class="instruction-text prose instruction-objective"></div>
                 </section>
                 <section class="instruction-section">
-                    <h3 class="instruction-heading" data-en="Steps" data-es="Pasos">Steps</h3>
+                    <h3 class="instruction-heading" data-en="Hints" data-es="Pistas">Pistas</h3>
                     <ol id="ite-steps" class="exercise-steps"></ol>
                 </section>
                 <section class="instruction-section instruction-section--scratch">
@@ -297,57 +297,11 @@
     </div>
 
     <!-- Data & Multi-Pane Logic -->
+    <script src="/js/learn-linux.js?v=1.1.0"></script>
     <script>
         const curriculum = {
-            linux: [
-                // LEVEL 1: NOVICE
-                { lv: 1, id: "lin1", name: {en: "The First Contact", es: "El Primer Contacto"}, meta: "Navigation", theory: {en: "Linux uses a hierarchical filesystem. The root '/' is the start of all paths. Knowing where you are ('pwd') is vital.", es: "Linux usa un sistema de archivos jerárquico. La raíz '/' es el inicio de todas las rutas."}, directives: {en: "Orient yourself within the OS hierarchy.", es: "Oriéntate dentro de la jerarquía del SO."}, objective: {en: "Confirm access to home by creating ~/contact_complete.", es: "Confirma el acceso a home creando ~/contact_complete."}, steps: {en: ["`cd ~`", "`touch ~/contact_complete`"], es: ["`cd ~`", "`touch ~/contact_complete`"]} },
-                { lv: 1, id: "lin2", name: {en: "Ghost in the Machine", es: "Fantasma en la Máquina"}, meta: "File Creation", theory: {en: "Directories ('mkdir') and files ('touch') are the fundamental units of data storage.", es: "Los directorios ('mkdir') y archivos ('touch') son las unidades fundamentales de almacenamiento."}, directives: {en: "Establish a persistent footprint.", es: "Establece una huella persistente."}, objective: {en: "Create a hidden workspace and secret key file.", es: "Crea un espacio de trabajo oculto y un archivo secreto."}, steps: {en: ["`mkdir -p ~/.hidden`", "`touch ~/.hidden/key.txt`"], es: ["`mkdir -p ~/.hidden`", "`touch ~/.hidden/key.txt`"]} },
-                { lv: 1, id: "lin3", name: {en: "Information Retrieval", es: "Recuperación de Datos"}, meta: "Text Viewing", theory: {en: "'cat' streams content to the terminal. 'head' and 'tail' allow for surgical inspection of large logs.", es: "'cat' vuelca el contenido a la terminal. 'head' y 'tail' permiten inspeccionar quirúrgicamente logs grandes."}, directives: {en: "Extract intelligence from system logs.", es: "Extrae inteligencia de los logs del sistema."}, objective: {en: "Build a log and mark it reviewed.", es: "Crea un log y márcalo como revisado."}, steps: {en: ["`echo 'START' > log`", "`echo 'END' >> log`", "`touch /home/entity/ctf/log_reviewed`"], es: ["`echo 'INICIO' > log`", "`echo 'FIN' >> log`", "`touch /home/entity/ctf/log_reviewed`"]} },
-                { lv: 1, id: "lin15", name: {en: "Copy Channel", es: "Canal de copia"}, meta: "cp", theory: {en: "'cp' duplicates inodes so you can branch work without losing the original.", es: "'cp' duplica datos para ramificar trabajo sin perder el original."}, directives: {en: "Clone a file inside ~/ctf and mark the lab complete.", es: "Clona un archivo en ~/ctf y marca el laboratorio completo."}, objective: {en: "Create dupe.txt from orig.txt and touch copy_lab.", es: "Crea dupe.txt desde orig.txt y haz touch copy_lab."}, steps: {en: ["`echo 'secret' > /home/entity/ctf/orig.txt`", "`cp /home/entity/ctf/orig.txt /home/entity/ctf/dupe.txt`", "`touch /home/entity/ctf/copy_lab`"], es: ["`echo 'secreto' > /home/entity/ctf/orig.txt`", "`cp /home/entity/ctf/orig.txt /home/entity/ctf/dupe.txt`", "`touch /home/entity/ctf/copy_lab`"]} },
-                { lv: 1, id: "lin16", name: {en: "Rename Runway", es: "Pista de renombre"}, meta: "mv", theory: {en: "'mv' changes path or name in one atomic operation — prefer it over copy+delete.", es: "'mv' cambia ruta o nombre en una operación atómica; mejor que copiar y borrar."}, directives: {en: "Move inbox.txt to outbox.txt and drop rename_done.", es: "Mueve inbox.txt a outbox.txt y crea rename_done."}, objective: {en: "Prove you renamed the payload successfully.", es: "Demuestra que renombraste el payload correctamente."}, steps: {en: ["`echo 'move me' > /home/entity/ctf/inbox.txt`", "`mv /home/entity/ctf/inbox.txt /home/entity/ctf/outbox.txt`", "`touch /home/entity/ctf/rename_done`"], es: ["`echo 'muéveme' > /home/entity/ctf/inbox.txt`", "`mv /home/entity/ctf/inbox.txt /home/entity/ctf/outbox.txt`", "`touch /home/entity/ctf/rename_done`"]} },
-
-                // LEVEL 2: APPRENTICE
-                { lv: 2, id: "lin4", name: {en: "The Hidden Truth", es: "La Verdad Oculta"}, meta: "find / locate", theory: {en: "'find' scans the live disk for criteria like name, size, or permissions. It is powerful but slower than 'locate'.", es: "'find' escanea el disco vivo según criterios como nombre o tamaño."}, directives: {en: "Locate rogue configuration nodes.", es: "Localiza nodos de configuración rebeldes."}, objective: {en: "Search /etc and record the result.", es: "Busca en /etc y registra el resultado."}, steps: {en: ["`find /etc -name 'passwd' 2>/dev/null > /home/entity/ctf/passwd_found`"], es: ["`find /etc -name 'passwd' 2>/dev/null > /home/entity/ctf/passwd_found`"]} },
-                { lv: 2, id: "lin5", name: {en: "Identity Scan", es: "Escaneo de Identidad"}, meta: "Users/Groups", theory: {en: "Linux is multi-user. Your identity ('id') determines what you can read, write, or execute.", es: "Linux es multi-usuario. Tu identidad ('id') determina qué puedes leer, escribir o ejecutar."}, directives: {en: "Verify your clearance level.", es: "Verifica tu nivel de autorización."}, objective: {en: "Capture your identity data to a file.", es: "Captura tus datos de identidad en un archivo."}, steps: {en: ["`id > /home/entity/ctf/identity_scan`", "`whoami`", "`groups`"], es: ["`id > /home/entity/ctf/identity_scan`", "`whoami`", "`groups`"]} },
-                { lv: 2, id: "lin6", name: {en: "Stream Redirection", es: "Redirección de Flujos"}, meta: "Pipes & Redirects", theory: {en: "Pipes '|' connect the 'STDOUT' of one command to the 'STDIN' of another. '>' redirects output to a file.", es: "Los pipes '|' conectan la salida de un comando con la entrada de otro."}, directives: {en: "Chain commands for complex processing.", es: "Encadena comandos para procesamiento complejo."}, objective: {en: "Filter output into a saved file.", es: "Filtra la salida a un archivo guardado."}, steps: {en: ["`ls /bin | grep bash > /home/entity/ctf/stream_result.txt`"], es: ["`ls /bin | grep bash > /home/entity/ctf/stream_result.txt`"]} },
-                { lv: 2, id: "lin17", name: {en: "Find Journal", es: "Diario de búsqueda"}, meta: "find", theory: {en: "Recording find output preserves what matched for later diffing.", es: "Guardar la salida de find preserva qué coincidió para comparar luego."}, directives: {en: "Search under /home/entity/ctf and save paths to find_glob_log.", es: "Busca bajo /home/entity/ctf y guarda rutas en find_glob_log."}, objective: {en: "Capture find output into find_glob_log.", es: "Captura la salida de find en find_glob_log."}, steps: {en: ["`find /home/entity/ctf -name '*.txt' 2>/dev/null > /home/entity/ctf/find_glob_log`"], es: ["`find /home/entity/ctf -name '*.txt' 2>/dev/null > /home/entity/ctf/find_glob_log`"]} },
-                { lv: 2, id: "lin18", name: {en: "Uniq Stack", es: "Pila uniq"}, meta: "sort | uniq", theory: {en: "Sorting before uniq collapses duplicates deterministically.", es: "Ordenar antes de uniq elimina duplicados de forma determinista."}, directives: {en: "Pipe multi-line text through sort and uniq into sortuniq_out.", es: "Pasa texto multilínea por sort y uniq hacia sortuniq_out."}, objective: {en: "Ensure sortuniq_out contains both a and b after uniq.", es: "Asegura que sortuniq_out contenga a y b tras uniq."}, steps: {en: ["`printf 'b\\na\\na\\n' | sort | uniq > /home/entity/ctf/sortuniq_out`"], es: ["`printf 'b\\na\\na\\n' | sort | uniq > /home/entity/ctf/sortuniq_out`"]} },
-
-                // LEVEL 3: OPERATOR
-                { lv: 3, id: "lin7", name: {en: "Process Control", es: "Control de Procesos"}, meta: "ps / top / kill", theory: {en: "Every running program is a process. 'kill' sends signals like SIGTERM (15) or SIGKILL (9) to stop them.", es: "Cada programa en ejecución es un proceso. 'kill' envía señales para detenerlos."}, directives: {en: "Manage system vitality.", es: "Gestiona la vitalidad del sistema."}, objective: {en: "Inspect processes and create a control marker.", es: "Inspecciona procesos y crea un marcador de control."}, steps: {en: ["`ps aux | grep -v grep`", "`touch /home/entity/ctf/process_control`"], es: ["`ps aux | grep -v grep`", "`touch /home/entity/ctf/process_control`"]} },
-                { lv: 3, id: "lin8", name: {en: "Security Protocols", es: "Protocolos de Seguridad"}, meta: "chmod / chown", theory: {en: "Permissions are octal (755) or symbolic (rwx). Read(4), Write(2), Execute(1).", es: "Los permisos son octales (755) o simbólicos (rwx). Leer(4), Escribir(2), Ejecutar(1)."}, directives: {en: "Secure critical data blocks.", es: "Asegura bloques de datos críticos."}, objective: {en: "Create a restricted secret file with limited access.", es: "Crea un archivo secreto restringido con acceso limitado."}, steps: {en: ["`touch /home/entity/ctf/secret`", "`chmod 600 /home/entity/ctf/secret`", "`ls -l /home/entity/ctf/secret`"], es: ["`touch /home/entity/ctf/secret`", "`chmod 600 /home/entity/ctf/secret`", "`ls -l /home/entity/ctf/secret`"]} },
-                { lv: 3, id: "lin9", name: {en: "Network Link", es: "Enlace de Red"}, meta: "ip / ss", theory: {en: "Inter-system communication relies on interfaces. 'ip addr' shows local IPs; 'ss' shows open ports.", es: "La comunicación entre sistemas depende de interfaces."}, directives: {en: "Visualize your connectivity matrix.", es: "Visualiza tu matriz de conectividad."}, objective: {en: "Save interface and socket output to a scan file.", es: "Guarda la salida de interfaces y sockets en un archivo."}, steps: {en: ["`ip a > /home/entity/ctf/net_scan`", "`ss -antp | head -10`"], es: ["`ip a > /home/entity/ctf/net_scan`", "`ss -antp | head -10`"]} },
-                { lv: 3, id: "lin19", name: {en: "Process Ack", es: "Acuse de procesos"}, meta: "ps", theory: {en: "Snapshotting ps output documents what you saw during an incident.", es: "Guardar la salida de ps documenta qué viste durante un incidente."}, directives: {en: "Run ps, save to ps_snapshot, then touch proc_ready.", es: "Ejecuta ps, guarda en ps_snapshot y haz touch proc_ready."}, objective: {en: "Keep a ps snapshot file and the proc_ready marker.", es: "Conserva el archivo de snapshot de ps y el marcador proc_ready."}, steps: {en: ["`ps aux > /home/entity/ctf/ps_snapshot`", "`touch /home/entity/ctf/proc_ready`"], es: ["`ps aux > /home/entity/ctf/ps_snapshot`", "`touch /home/entity/ctf/proc_ready`"]} },
-                { lv: 3, id: "lin20", name: {en: "Socket Clip", es: "Clip de sockets"}, meta: "ss", theory: {en: "Saving the first rows of ss output is enough for triage notebooks.", es: "Guardar las primeras filas de ss basta para cuadernos de triage."}, directives: {en: "Capture ss -antp via head into ss_sample.", es: "Captura ss -antp vía head en ss_sample."}, objective: {en: "Create /home/entity/ctf/ss_sample with socket data.", es: "Crea /home/entity/ctf/ss_sample con datos de sockets."}, steps: {en: ["`ss -antp | head -5 > /home/entity/ctf/ss_sample`"], es: ["`ss -antp | head -5 > /home/entity/ctf/ss_sample`"]} },
-
-                // LEVEL 4: SPECIALIST
-                { lv: 4, id: "lin10", name: {en: "Text Surgery", es: "Cirugía de Texto"}, meta: "sed", theory: {en: "'sed' is a stream editor. It can find and replace text globally without opening the file.", es: "'sed' es un editor de flujo. Puede buscar y reemplazar texto globalmente."}, directives: {en: "Patch configuration patterns.", es: "Parchea patrones de configuración."}, objective: {en: "Replace OLD with NEW in a file and mark completion.", es: "Reemplaza VIEJO con NUEVO en un archivo y marca la tarea completa."}, steps: {en: ["`echo 'OLD DATA' > /home/entity/ctf/f`", "`sed -i 's/OLD/NEW/g' /home/entity/ctf/f`", "`touch /home/entity/ctf/text_surgery`"], es: ["`echo 'DATO VIEJO' > /home/entity/ctf/f`", "`sed -i 's/VIEJO/NUEVO/g' /home/entity/ctf/f`", "`touch /home/entity/ctf/text_surgery`"]} },
-                { lv: 4, id: "lin11", name: {en: "Data Extraction", es: "Extracción de Datos"}, meta: "awk", theory: {en: "'awk' processes text column by column. '$1' is the first field, '$NF' is the last.", es: "'awk' procesa texto columna por columna. '$1' es el primer campo."}, directives: {en: "Extract specific data fields from logs.", es: "Extrae campos de datos específicos de logs."}, objective: {en: "Save the first two fields of /etc/passwd.", es: "Guarda los dos primeros campos de /etc/passwd."}, steps: {en: ["`awk -F: '{print $1, $2}' /etc/passwd > /home/entity/ctf/user_columns`"], es: ["`awk -F: '{print $1, $2}' /etc/passwd > /home/entity/ctf/user_columns`"]} },
-                { lv: 4, id: "lin21", name: {en: "Grep Pack", es: "Paquete grep"}, meta: "grep", theory: {en: "grep filters lines — pair it with redirection to build evidence files.", es: "grep filtra líneas; junto a redirección construyes archivos de evidencia."}, directives: {en: "Create grep_src.txt with BXF, grep it into grep_pack.", es: "Crea grep_src.txt con BXF y pásalo por grep a grep_pack."}, objective: {en: "grep_pack must contain the BXF line.", es: "grep_pack debe contener la línea BXF."}, steps: {en: ["`echo 'line BXF proof' > /home/entity/ctf/grep_src.txt`", "`grep BXF /home/entity/ctf/grep_src.txt > /home/entity/ctf/grep_pack`"], es: ["`echo 'linea BXF prueba' > /home/entity/ctf/grep_src.txt`", "`grep BXF /home/entity/ctf/grep_src.txt > /home/entity/ctf/grep_pack`"]} },
-                { lv: 4, id: "lin22", name: {en: "Word Metrics", es: "Métricas de palabras"}, meta: "wc", theory: {en: "wc counts lines, words, bytes — quick sanity checks on logs.", es: "wc cuenta líneas, palabras y bytes; comprobaciones rápidas en logs."}, directives: {en: "Count lines in wc_src.txt into wc_report.", es: "Cuenta líneas de wc_src.txt en wc_report."}, objective: {en: "wc_report must list the line count.", es: "wc_report debe listar el conteo de líneas."}, steps: {en: ["`printf 'one\\ntwo\\nthree\\n' > /home/entity/ctf/wc_src.txt`", "`wc -l /home/entity/ctf/wc_src.txt > /home/entity/ctf/wc_report`"], es: ["`printf 'uno\\ndos\\ntres\\n' > /home/entity/ctf/wc_src.txt`", "`wc -l /home/entity/ctf/wc_src.txt > /home/entity/ctf/wc_report`"]} },
-
-                // LEVEL 5: MASTER
-                { lv: 5, id: "lin12", name: {en: "System Hardening", es: "Endurecimiento de Sistema"}, meta: "Advanced Perms", theory: {en: "Special bits (SUID, SGID, Sticky) provide elevated logic. SUID (4xxx) allows execution as the owner.", es: "Bits especiales (SUID, SGID, Sticky). SUID (4xxx) permite ejecución como el dueño."}, directives: {en: "Detect privilege escalation vectors.", es: "Detecta vectores de escalada de privilegios."}, objective: {en: "List SUID binaries and save them.", es: "Lista binarios SUID y guárdalos."}, steps: {en: ["`find /usr/bin -perm -4000 2>/dev/null > /home/entity/ctf/suid_list`"], es: ["`find /usr/bin -perm -4000 2>/dev/null > /home/entity/ctf/suid_list`"]} },
-                { lv: 5, id: "lin23", name: {en: "Checksum Lineage", es: "Linaje de Checksums"}, meta: "md5sum", theory: {en: "Checksums fingerprint files. Comparing hashes detects tampering or duplication.", es: "Los checksums identifican archivos. Comparar hashes detecta manipulación o duplicados."}, directives: {en: "Fingerprint a payload file and archive the hash line.", es: "Haz huella digital de un archivo y guarda la línea del hash."}, objective: {en: "Create md_a.txt and save md5sum output to md5_manifest.", es: "Crea md_a.txt y guarda la salida de md5sum en md5_manifest."}, steps: {en: ["`echo 'payload' > /home/entity/ctf/md_a.txt`", "`md5sum /home/entity/ctf/md_a.txt > /home/entity/ctf/md5_manifest`"], es: ["`echo 'payload' > /home/entity/ctf/md_a.txt`", "`md5sum /home/entity/ctf/md_a.txt > /home/entity/ctf/md5_manifest`"]} },
-                { lv: 5, id: "lin24", name: {en: "Diff Briefing", es: "Informe diff"}, meta: "diff", theory: {en: "'diff' highlights changes between two files — essential for config reviews.", es: "'diff' muestra cambios entre dos archivos, clave en revisiones de configuración."}, directives: {en: "Create two divergent files and capture the diff output.", es: "Crea dos archivos distintos y captura la salida de diff."}, objective: {en: "Save diff of d1.txt vs d2.txt into diff_brief.", es: "Guarda el diff entre d1.txt y d2.txt en diff_brief."}, steps: {en: ["`echo 1 > /home/entity/ctf/d1.txt`", "`echo 2 > /home/entity/ctf/d2.txt`", "`diff /home/entity/ctf/d1.txt /home/entity/ctf/d2.txt > /home/entity/ctf/diff_brief`"], es: ["`echo 1 > /home/entity/ctf/d1.txt`", "`echo 2 > /home/entity/ctf/d2.txt`", "`diff /home/entity/ctf/d1.txt /home/entity/ctf/d2.txt > /home/entity/ctf/diff_brief`"]} },
-
-                // LEVEL 6: LOGS & STORAGE
-                { lv: 6, id: "lin13", name: {en: "Journal Merge", es: "Fusión de Diarios"}, meta: "cat / redirect", theory: {en: "Combining files with cat and redirection builds a single audit trail.", es: "Combinar archivos con cat y redirección crea una pista de auditoría única."}, directives: {en: "Merge intelligence fragments.", es: "Fusiona fragmentos de inteligencia."}, objective: {en: "Merge README and notes into merged.log.", es: "Fusiona README y notes en merged.log."}, steps: {en: ["`cat /home/entity/ctf/README.txt /home/entity/ctf/notes.txt > /home/entity/ctf/merged.log`"], es: ["`cat /home/entity/ctf/README.txt /home/entity/ctf/notes.txt > /home/entity/ctf/merged.log`"]} },
-                { lv: 6, id: "lin14", name: {en: "Disk Snapshot", es: "Instantánea de Disco"}, meta: "df", theory: {en: "df reports filesystem usage — useful before large downloads or archives.", es: "df informa del uso del sistema de archivos antes de descargas o archivos grandes."}, directives: {en: "Capture storage topology.", es: "Captura la topología de almacenamiento."}, objective: {en: "Save df output to df_snapshot.txt.", es: "Guarda la salida de df en df_snapshot.txt."}, steps: {en: ["`df > /home/entity/ctf/df_snapshot.txt`"], es: ["`df > /home/entity/ctf/df_snapshot.txt`"]} },
-                { lv: 6, id: "lin25", name: {en: "Archive Pulse", es: "Pulso de archivo"}, meta: "tar", theory: {en: "'tar -czf' bundles paths into a compressed archive for transport or backup.", es: "'tar -czf' empaqueta rutas en un archivo comprimido para transporte o copia."}, directives: {en: "Compress your md_a.txt artifact into minimal.tar.gz.", es: "Comprime el artefacto md_a.txt en minimal.tar.gz."}, objective: {en: "Create minimal.tar.gz containing the lab file.", es: "Crea minimal.tar.gz con el archivo del laboratorio."}, steps: {en: ["`tar -czf /home/entity/ctf/minimal.tar.gz /home/entity/ctf/md_a.txt`"], es: ["`tar -czf /home/entity/ctf/minimal.tar.gz /home/entity/ctf/md_a.txt`"]} },
-                { lv: 6, id: "lin26", name: {en: "Magic Bytes", es: "Bytes mágicos"}, meta: "file", theory: {en: "'file' inspects content to guess type — first step in triage.", es: "'file' inspecciona el contenido para inferir el tipo, primer paso en triage."}, directives: {en: "Probe a text sample and save the file(1) summary.", es: "Prueba una muestra de texto y guarda el resumen de file."}, objective: {en: "Save `file` output on sample.txt to file_types.txt.", es: "Guarda la salida de `file` sobre sample.txt en file_types.txt."}, steps: {en: ["`echo 'probe' > /home/entity/ctf/sample.txt`", "`file /home/entity/ctf/sample.txt > /home/entity/ctf/file_types.txt`"], es: ["`echo 'probe' > /home/entity/ctf/sample.txt`", "`file /home/entity/ctf/sample.txt > /home/entity/ctf/file_types.txt`"]} },
-
-                // LEVEL 7: ENVIRONMENT & PIPES
-                { lv: 7, id: "lin27", name: {en: "Env Snapshot", es: "Instantánea de entorno"}, meta: "env", theory: {en: "Environment variables configure runtime behavior — capture them during incidents.", es: "Las variables de entorno configuran el runtime; captúralas en incidentes."}, directives: {en: "Pipe env through head into env_dump.txt.", es: "Pasa env por head hacia env_dump.txt."}, objective: {en: "env_dump.txt must exist with variable lines.", es: "env_dump.txt debe existir con líneas de variables."}, steps: {en: ["`env | head -20 > /home/entity/ctf/env_dump.txt`"], es: ["`env | head -20 > /home/entity/ctf/env_dump.txt`"]} },
-                { lv: 7, id: "lin28", name: {en: "Tee Fork", es: "Bifurcación tee"}, meta: "tee", theory: {en: "'tee' fans out one stream to a file and stdout — ideal for live + logged ops.", es: "'tee' reparte un flujo a archivo y salida; ideal para operar y registrar."}, directives: {en: "Duplicate OK into tee_a.txt and tee_b.txt.", es: "Duplica OK en tee_a.txt y tee_b.txt."}, objective: {en: "Both tee files must contain the marker text.", es: "Ambos archivos tee deben contener el texto marcador."}, steps: {en: ["`echo OK | tee /home/entity/ctf/tee_a.txt > /home/entity/ctf/tee_b.txt`"], es: ["`echo OK | tee /home/entity/ctf/tee_a.txt > /home/entity/ctf/tee_b.txt`"]} },
-                { lv: 7, id: "lin29", name: {en: "Head & Tail Story", es: "Historia head/tail"}, meta: "head / tail", theory: {en: "Head shows beginnings, tail shows endings — perfect for log bookends.", es: "Head muestra inicios, tail finales; perfecto para extremos de logs."}, directives: {en: "Split story.txt into head and tail extracts.", es: "Divide story.txt en extractos de head y tail."}, objective: {en: "Create head_story.txt and tail_story.txt from story.txt.", es: "Crea head_story.txt y tail_story.txt desde story.txt."}, steps: {en: ["`printf 'A\\nB\\nC\\nD\\nE\\n' > /home/entity/ctf/story.txt`", "`head -2 /home/entity/ctf/story.txt > /home/entity/ctf/head_story.txt`", "`tail -2 /home/entity/ctf/story.txt > /home/entity/ctf/tail_story.txt`"], es: ["`printf 'A\\nB\\nC\\nD\\nE\\n' > /home/entity/ctf/story.txt`", "`head -2 /home/entity/ctf/story.txt > /home/entity/ctf/head_story.txt`", "`tail -2 /home/entity/ctf/story.txt > /home/entity/ctf/tail_story.txt`"]} },
-
-                // LEVEL 8: HEX & FORENSICS
-                { lv: 8, id: "lin30", name: {en: "Hex Note", es: "Nota hexadecimal"}, meta: "xxd", theory: {en: "Hex dumps reveal non-printable bytes malware tries to hide.", es: "Los volcados hex revelan bytes no imprimibles que el malware oculta."}, directives: {en: "Hexdump a short string into hex_sample.txt.", es: "Vuelca en hex una cadena corta en hex_sample.txt."}, objective: {en: "hex_sample.txt must contain xxd output.", es: "hex_sample.txt debe contener salida tipo xxd."}, steps: {en: ["`echo BXF | xxd > /home/entity/ctf/hex_sample.txt`"], es: ["`echo BXF | xxd > /home/entity/ctf/hex_sample.txt`"]} },
-                { lv: 8, id: "lin31", name: {en: "BXF Hunt", es: "Caza BXF"}, meta: "grep", theory: {en: "Even simple markers like BXF become IOCs when extracted from noise.", es: "Marcadores como BXF son IOCs cuando los extraes del ruido."}, directives: {en: "Store a noisy line, grep BXF into strings_hit.txt.", es: "Guarda una línea ruidosa, extrae BXF con grep a strings_hit.txt."}, objective: {en: "strings_hit.txt contains BXF.", es: "strings_hit.txt contiene BXF."}, steps: {en: ["`echo 'noise BXF trail' > /home/entity/ctf/blob.txt`", "`grep BXF /home/entity/ctf/blob.txt > /home/entity/ctf/strings_hit.txt`"], es: ["`echo 'ruido BXF pista' > /home/entity/ctf/blob.txt`", "`grep BXF /home/entity/ctf/blob.txt > /home/entity/ctf/strings_hit.txt`"]} },
-                { lv: 8, id: "lin32", name: {en: "Pipeline Capstone", es: "Capstone de tuberías"}, meta: "md5sum", theory: {en: "Checksums close the loop: store evidence, fingerprint it, then mark the stage complete.", es: "Los checksums cierran el ciclo: guarda evidencia, haz huella y marca la etapa."}, directives: {en: "Write capstone to a file, md5sum it into cap_md5.txt, then touch pipeline_capstone.", es: "Escribe capstone en un archivo, pásalo por md5sum a cap_md5.txt y toca pipeline_capstone."}, objective: {en: "cap_md5.txt exists and pipeline_capstone is present.", es: "Existen cap_md5.txt y pipeline_capstone."}, steps: {en: ["`echo capstone > /home/entity/ctf/cap_plain.txt`", "`md5sum /home/entity/ctf/cap_plain.txt > /home/entity/ctf/cap_md5.txt`", "`touch /home/entity/ctf/pipeline_capstone`"], es: ["`echo capstone > /home/entity/ctf/cap_plain.txt`", "`md5sum /home/entity/ctf/cap_plain.txt > /home/entity/ctf/cap_md5.txt`", "`touch /home/entity/ctf/pipeline_capstone`"]} }
-            ],
+            // Las misiones de Linux se definen en js/learn-linux.js.
+            linux: window.BXF_LINUX_TRACK.lessons,
             bash: [
                 // LEVEL 1: INITIALIZATION
                 { lv: 1, id: "bash1", name: {en: "Digital Genesis", es: "Génesis Digital"}, meta: "Shebang & Output", theory: {en: "Every script starts with a '#!'. It tells the OS which interpreter to use for the payload.", es: "Cada script empieza con '#!'. Indica al SO qué intérprete usar."}, directives: {en: "Manifest your first execution script.", es: "Manifiesta tu primer script de ejecución."}, objective: {en: "Create a functional hello-world script in script.sh.", es: "Crea un script hello-world funcional en script.sh."}, steps: {en: ["Open the Script editor (center). On submit, your buffer is saved as script.sh under ~/ctf and validated.", "Line 1: #!/bin/bash", "Add at least one echo line that prints a greeting (Hello, Hi, Hola, Hey, etc.).", "Click Submit & validate. Use the terminal only if you want to chmod +x script.sh or inspect output."], es: ["Abre el editor de scripts (centro). Al enviar, tu buffer se guarda como script.sh en ~/ctf y se valida.", "Línea 1: #!/bin/bash", "Añade al menos un echo con un saludo (Hello, Hi, Hola, Hey, etc.).", "Pulsa Enviar y validar. Usa la terminal solo si quieres chmod +x script.sh o ver la salida."]} },
@@ -421,39 +375,8 @@
             ]
         };
 
+        // Qué comprobación usa cada lección. Las de Linux se añaden desde su propio archivo.
         const learnLessonMap = {
-            lin1: 'LX-1.1',
-            lin2: 'LX-1.2',
-            lin3: 'LX-1.3',
-            lin15: 'LX-1.4',
-            lin16: 'LX-1.5',
-            lin4: 'LX-2.1',
-            lin5: 'LX-2.2',
-            lin6: 'LX-2.3',
-            lin17: 'LX-2.4',
-            lin18: 'LX-2.5',
-            lin7: 'LX-3.1',
-            lin8: 'LX-3.2',
-            lin9: 'LX-3.3',
-            lin19: 'LX-3.4',
-            lin20: 'LX-3.5',
-            lin10: 'LX-4.1',
-            lin11: 'LX-4.2',
-            lin21: 'LX-4.3',
-            lin22: 'LX-4.4',
-            lin12: 'LX-5.1',
-            lin23: 'LX-5.2',
-            lin24: 'LX-5.3',
-            lin13: 'LX-6.1',
-            lin14: 'LX-6.2',
-            lin25: 'LX-6.3',
-            lin26: 'LX-6.4',
-            lin27: 'LX-7.1',
-            lin28: 'LX-7.2',
-            lin29: 'LX-7.3',
-            lin30: 'LX-8.1',
-            lin31: 'LX-8.2',
-            lin32: 'LX-8.3',
             bash1: 'BA-1.1',
             bash2: 'BA-1.2',
             bash3: 'BA-2.1',
@@ -505,6 +428,7 @@
             bash49: 'BA-19.2',
             bash50: 'BA-19.3'
         };
+        Object.assign(learnLessonMap, window.BXF_LINUX_TRACK.map);
 
         function escapeHtml(s) {
             const d = document.createElement('div');
@@ -642,10 +566,7 @@
         let linuxPage = 1;
         let bashPage = 1;
 
-        const LINUX_LEVEL_BLURB = {
-            en: { '1': 'Getting started', '2': 'Finding & identity', '3': 'Processes & network', '4': 'Text tools', '5': 'Hardening & diffs', '6': 'Logs & storage', '7': 'Environment & pipes', '8': 'Hex & IOCs' },
-            es: { '1': 'Primeros pasos', '2': 'Búsqueda e identidad', '3': 'Procesos y red', '4': 'Herramientas de texto', '5': 'Endurecimiento y diff', '6': 'Logs y almacenamiento', '7': 'Entorno y tuberías', '8': 'Hex e IOCs' }
-        };
+        const LINUX_LEVEL_BLURB = window.BXF_LINUX_TRACK.levels;
 
         function learnItemMatchesFilters(el) {
             const inp = document.getElementById('learn-filter');
@@ -903,7 +824,10 @@
             document.getElementById('ite-module-name').textContent = title;
             const tl = document.getElementById('ite-track-label');
             if (tl) tl.textContent = path === 'linux' ? (lang === 'es' ? 'Linux' : 'Linux') : 'Bash';
-            document.getElementById('ite-directives').textContent = m.directives[lang];
+            // «Qué hacer» solo aparece si la lección lo trae (las misiones de Linux van directas al objetivo).
+            const directivesEl = document.getElementById('ite-directives');
+            directivesEl.textContent = m.directives[lang] || '';
+            directivesEl.closest('.instruction-section').hidden = !directivesEl.textContent;
             document.getElementById('ite-theory').textContent = m.theory[lang];
             document.getElementById('ite-objective').textContent = m.objective[lang];
             const steps = document.getElementById('ite-steps');
@@ -912,13 +836,26 @@
                const li = document.createElement('li');
                const raw = s.replace(/^`|`$/g, '').trim();
                li.innerHTML = `<span class="step-index">${i + 1}</span><code class="step-code">${escapeHtml(raw)}</code>`;
+               // En las misiones de Linux los pasos son pistas: se destapan de una en una.
+               if (path === 'linux') {
+                   li.classList.add('hint-locked');
+                   li.title = lang === 'es' ? 'Pulsa para ver la pista' : 'Click to reveal the hint';
+                   li.addEventListener('click', () => { li.classList.remove('hint-locked'); li.title = ''; }, { once: true });
+               }
                steps.appendChild(li);
             });
+            const stepsHeading = steps.closest('.instruction-section').querySelector('.instruction-heading');
+            if (stepsHeading) {
+                const label = path === 'linux' ? ['Hints (click to reveal)', 'Pistas (pulsa para verlas)'] : ['Steps', 'Pasos'];
+                stepsHeading.dataset.en = label[0];
+                stepsHeading.dataset.es = label[1];
+                stepsHeading.textContent = lang === 'es' ? label[1] : label[0];
+            }
 
             // Load terminal
             const iframe = document.getElementById('terminal-iframe');
             const lessonId = learnLessonMap[id] || id;
-            let terminalUrl = `/learn-terminal.html?lesson=${lessonId}&v=3.4.0`;
+            let terminalUrl = `/learn-terminal.html?lesson=${lessonId}&v=3.5.2`;
             const overlay = document.getElementById('ite-overlay');
             overlay.setAttribute('data-mod-id', lessonId);
             overlay.setAttribute('data-current-path', path);
@@ -1025,6 +962,7 @@
             const row = document.querySelector(`.module-item[data-challenge-id="${modId}"]`);
             if (row) {
                 row.dataset.status = 'done';
+                updateLevelHeads();
                 if (row.dataset.id) {
                     localStorage.setItem(`learn_completed_${row.dataset.id}`, '1');
                     learnRemoteSlots.add(row.dataset.id);

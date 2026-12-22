@@ -4,8 +4,10 @@
  * `db` trae, por lección, la pista y un validador que recibe una foto de los
  * archivos de la máquina ({ ruta: [líneas] }) y devuelve si el objetivo está
  * cumplido. `bashMap` dice cómo aplicar lo escrito en el editor de las
- * lecciones de Bash. `key` es lo que tiene que aparecer sí o sí: comandos
- * tecleados (Linux) o construcciones en el código (Bash).
+ * lecciones de Bash. `key` es lo que tiene que aparecer sí o sí en el código.
+ *
+ * Aquí están las lecciones de Bash. Las misiones de Linux se definen en
+ * js/learn-linux.js, que se registra en este mismo objeto.
  */
 (function () {
     const readVFileText = (v, path) => ((v[path] || []).join('\n'));
@@ -13,38 +15,6 @@
     const hasAnyPattern = (text, patterns) => patterns.some((rx) => rx.test(text));
 
     const db = {
-        'LX-1.1': { title:'Navigation 101', cat:'Linux', diff:'Easy', hint:'Touch ~/contact_complete after exploring the home directory.', validator: v => !!v['/home/entity/contact_complete'] },
-        'LX-1.2': { title:'Ghost in the Machine', cat:'Linux', diff:'Easy', hint:'Create ~/.hidden/key.txt to prove the hidden workspace exists.', validator: v => !!v['/home/entity/.hidden/key.txt'] },
-        'LX-1.3': { title:'Information Retrieval', cat:'Linux', diff:'Easy', hint:'Create a log file and mark it reviewed with /home/entity/ctf/log_reviewed.', validator: v => !!v['/home/entity/ctf/log_reviewed'] },
-        'LX-2.1': { title:'The Hidden Truth', cat:'Linux', diff:'Easy', hint:'Use find and record your result in /home/entity/ctf/passwd_found.', validator: v => !!v['/home/entity/ctf/passwd_found'] },
-        'LX-2.2': { title:'Identity Scan', cat:'Linux', diff:'Easy', hint:'Run id, whoami, groups and then touch /home/entity/ctf/identity_scan.', validator: v => !!v['/home/entity/ctf/identity_scan'] },
-        'LX-2.3': { title:'Stream Redirection', cat:'Linux', diff:'Easy', hint:'Pipe output into a file such as /home/entity/ctf/stream_result.txt.', validator: v => !!v['/home/entity/ctf/stream_result.txt'] },
-        'LX-3.1': { title:'Process Control', cat:'Linux', diff:'Easy', hint:'Inspect processes and create /home/entity/ctf/process_control when ready.', validator: v => !!v['/home/entity/ctf/process_control'] },
-        'LX-3.2': { title:'Security Protocols', cat:'Linux', diff:'Easy', hint:'Secure a secret file and leave /home/entity/ctf/secret in place.', validator: v => !!v['/home/entity/ctf/secret'] },
-        'LX-3.3': { title:'Network Link', cat:'Linux', diff:'Easy', hint:'Record network info to /home/entity/ctf/net_scan.', validator: v => !!v['/home/entity/ctf/net_scan'] },
-        'LX-4.1': { title:'Text Surgery', cat:'Linux', diff:'Easy', hint:'Use sed to replace OLD with NEW and save a marker file.', validator: v => !!v['/home/entity/ctf/text_surgery'] },
-        'LX-4.2': { title:'Data Extraction', cat:'Linux', diff:'Easy', hint:'Use awk and then create /home/entity/ctf/user_columns.', validator: v => !!v['/home/entity/ctf/user_columns'] },
-        'LX-5.1': { title:'System Hardening', cat:'Linux', diff:'Easy', hint:'Find SUID files and save results to /home/entity/ctf/suid_list.', validator: v => !!v['/home/entity/ctf/suid_list'] },
-        'LX-6.1': { title:'Journal Merge', cat:'Linux', diff:'Easy', hint:'Concatenate two logs into merged.log.', validator: v => (v['/home/entity/ctf/merged.log']||[]).length >= 2 },
-        'LX-6.2': { title:'Disk Snapshot', cat:'Linux', diff:'Easy', hint:'Save df output to a file.', validator: v => (v['/home/entity/ctf/df_snapshot.txt']||[]).join('\n').includes('Filesystem') },
-        'LX-1.4': { title:'Copy Channel', cat:'Linux', diff:'Easy', hint:'cp orig to dupe, then touch /home/entity/ctf/copy_lab.', validator: v => !!v['/home/entity/ctf/copy_lab'] && !!v['/home/entity/ctf/dupe.txt'] },
-        'LX-1.5': { title:'Rename Runway', cat:'Linux', diff:'Easy', hint:'mv inbox to outbox and touch rename_done.', validator: v => !!v['/home/entity/ctf/rename_done'] && !!v['/home/entity/ctf/outbox.txt'] },
-        'LX-2.4': { title:'Find Journal', cat:'Linux', diff:'Easy', hint:'Redirect find output to /home/entity/ctf/find_glob_log.', validator: v => !!v['/home/entity/ctf/find_glob_log'] },
-        'LX-2.5': { title:'Uniq Stack', cat:'Linux', diff:'Easy', hint:'printf lines | sort | uniq > sortuniq_out', validator: v => { const t = (v['/home/entity/ctf/sortuniq_out']||[]).join('\n'); return t.includes('a') && t.includes('b'); } },
-        'LX-3.4': { title:'Process Ack', cat:'Linux', diff:'Easy', hint:'ps aux > ps_snapshot and touch proc_ready.', validator: v => !!v['/home/entity/ctf/proc_ready'] && !!v['/home/entity/ctf/ps_snapshot'] },
-        'LX-3.5': { title:'Socket Clip', cat:'Linux', diff:'Easy', hint:'ss -antp | head -5 > ss_sample', validator: v => !!v['/home/entity/ctf/ss_sample'] },
-        'LX-4.3': { title:'Grep Pack', cat:'Linux', diff:'Easy', hint:'grep BXF grep_src.txt > grep_pack', validator: v => !!v['/home/entity/ctf/grep_pack'] && (v['/home/entity/ctf/grep_pack']||[]).join('\n').includes('BXF') },
-        'LX-4.4': { title:'Word Metrics', cat:'Linux', diff:'Easy', hint:'wc -l wc_src.txt > wc_report', validator: v => /\d/.test((v['/home/entity/ctf/wc_report']||[]).join(' ')) },
-        'LX-5.2': { title:'Checksum Lineage', cat:'Linux', diff:'Easy', hint:'md5sum md_a.txt > md5_manifest', validator: v => !!v['/home/entity/ctf/md5_manifest'] },
-        'LX-5.3': { title:'Diff Briefing', cat:'Linux', diff:'Easy', hint:'diff d1.txt d2.txt > diff_brief', validator: v => !!v['/home/entity/ctf/diff_brief'] && ((v['/home/entity/ctf/diff_brief']||[]).join('\n').trim().length > 0) },
-        'LX-6.3': { title:'Archive Pulse', cat:'Linux', diff:'Easy', hint:'tar -czf minimal.tar.gz md_a.txt', validator: v => !!v['/home/entity/ctf/minimal.tar.gz'] },
-        'LX-6.4': { title:'Magic Bytes', cat:'Linux', diff:'Easy', hint:'file sample.txt > file_types.txt', validator: v => !!v['/home/entity/ctf/file_types.txt'] && (v['/home/entity/ctf/file_types.txt']||[]).join('\n').toLowerCase().includes('ascii') },
-        'LX-7.1': { title:'Env Snapshot', cat:'Linux', diff:'Easy', hint:'env | head -20 > env_dump.txt', validator: v => !!v['/home/entity/ctf/env_dump.txt'] && (v['/home/entity/ctf/env_dump.txt']||[]).length >= 1 },
-        'LX-7.2': { title:'Tee Fork', cat:'Linux', diff:'Easy', hint:'echo OK | tee tee_a.txt > tee_b.txt', validator: v => !!v['/home/entity/ctf/tee_a.txt'] && !!v['/home/entity/ctf/tee_b.txt'] },
-        'LX-7.3': { title:'Head & Tail Story', cat:'Linux', diff:'Easy', hint:'head/tail story.txt into head_story and tail_story', validator: v => !!v['/home/entity/ctf/head_story.txt'] && !!v['/home/entity/ctf/tail_story.txt'] },
-        'LX-8.1': { title:'Hex Note', cat:'Linux', diff:'Easy', hint:'echo BXF | xxd > hex_sample.txt', validator: v => !!v['/home/entity/ctf/hex_sample.txt'] },
-        'LX-8.2': { title:'BXF Hunt', cat:'Linux', diff:'Easy', hint:'grep BXF blob.txt > strings_hit.txt', validator: v => !!v['/home/entity/ctf/strings_hit.txt'] && (v['/home/entity/ctf/strings_hit.txt']||[]).join('\n').includes('BXF') },
-        'LX-8.3': { title:'Pipeline Capstone', cat:'Linux', diff:'Easy', hint:'echo capstone > cap_plain.txt; md5sum cap_plain.txt > cap_md5.txt; touch pipeline_capstone', validator: v => !!v['/home/entity/ctf/pipeline_capstone'] && !!v['/home/entity/ctf/cap_md5.txt'] },
         'BA-1.1': { title:'Hello Bash', cat:'Scripting', diff:'Easy', hint:'Create script.sh that prints a greeting (Hello World, HI, or HOLA)', validator: (v) => {
             const t = readVFileText(v, '/home/entity/ctf/script.sh');
             return hasAllPatterns(t, [/echo\b/i]) && hasAnyPattern(t, [/\bhello\b/i, /\bhola\b/i, /\bhi\b/i, /\bhey\b/i, /\bgreetings?\b/i]);
@@ -214,37 +184,6 @@
     const TEXT_TOOL = ['grep, sed o awk', /\b(grep|sed|awk)\b/];
 
     const key = {
-        'LX-1.1': [cmd('touch')],
-        'LX-1.2': [cmd('mkdir')],
-        'LX-2.1': [cmd('find')],
-        'LX-2.2': [cmd('id'), cmd('whoami'), cmd('groups')],
-        'LX-2.3': [['una tubería o redirección ( | o > )', /[|>]/]],
-        'LX-3.1': [cmd('ps')],
-        'LX-3.2': [cmd('chmod')],
-        'LX-3.3': [['ip, ifconfig, netstat o ss', /\b(ip|ifconfig|netstat|ss)\b/]],
-        'LX-4.1': [cmd('sed')],
-        'LX-4.2': [cmd('awk')],
-        'LX-5.1': [cmd('find'), ['-perm', /-perm\b/]],
-        'LX-6.1': [cmd('cat')],
-        'LX-6.2': [cmd('df')],
-        'LX-1.4': [cmd('cp')],
-        'LX-1.5': [cmd('mv')],
-        'LX-2.4': [cmd('find')],
-        'LX-2.5': [cmd('sort'), cmd('uniq')],
-        'LX-3.4': [cmd('ps')],
-        'LX-3.5': [['ss o netstat', /\b(ss|netstat)\b/]],
-        'LX-4.3': [cmd('grep')],
-        'LX-4.4': [cmd('wc')],
-        'LX-5.2': [cmd('md5sum')],
-        'LX-5.3': [cmd('diff')],
-        'LX-6.3': [cmd('tar')],
-        'LX-6.4': [cmd('file')],
-        'LX-7.1': [cmd('env')],
-        'LX-7.2': [cmd('tee')],
-        'LX-7.3': [cmd('head'), cmd('tail')],
-        'LX-8.1': [cmd('xxd')],
-        'LX-8.2': [cmd('grep')],
-        'LX-8.3': [cmd('md5sum')],
 
         'BA-1.1': [cmd('echo')],
         'BA-1.2': [['una variable (NOMBRE=valor y $NOMBRE)', /\b\w+=[\s\S]*\$\{?\w+/]],
@@ -270,11 +209,10 @@
         'BA-11.1': [cmd('trap')],
         'BA-11.2': [['set -euo pipefail', /set\s+-\w*e\w*/]],
         'BA-11.3': [LOOP, cmd('sleep')],
-        'BA-12.1': [ARRAY],
+        'BA-12.1': [['sort | uniq -c, o un array', /\buniq\b|\w+=\(|declare\s+-[aA]/]],
         'BA-12.2': [ARRAY, LOOP],
         'BA-13.1': [cmd('read'), LOOP],
         'BA-13.2': [['select', /\bselect\b/]],
-        'BA-13.3': [cmd('read')],
         'BA-14.1': [cmd('tar')],
         'BA-14.2': [cmd('df'), IF],
         'BA-14.3': [cmd('find'), cmd('chmod')],
@@ -305,6 +243,7 @@
      * tecleados en una lección de Linux, o el código en una de Bash.
      */
     function keyRules(modId, source) {
+        // En las misiones de Linux se mira lo tecleado; en las de Bash, el código.
         const text = String(source || '');
         const missing = (key[modId] || []).filter((rule) => !rule[1].test(text)).map((rule) => rule[0]);
         const extra = (banned[modId] || []).filter((rule) => rule[1].test(text)).map((rule) => 'sin ' + rule[0]);
