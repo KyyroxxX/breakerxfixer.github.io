@@ -621,7 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title.textContent = lang === 'en' ? en : es;
         };
         syncSectionTitle(mainSection, 'ACCOUNT', 'CUENTA');
-        syncSectionTitle(dangerSection, 'CRITICAL ACTION', 'ACCIÓN CRÍTICA');
+        syncSectionTitle(dangerSection, 'DANGER ZONE', 'ZONA PELIGROSA');
 
         const ensureNavLabel = (insertBefore, id, en, es) => {
             if (!insertBefore || !insertBefore.parentElement) return;
@@ -647,8 +647,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const fpWrap0 = mainSection.querySelector('.account-full-profile-wrap');
         if (fpWrap0) ensureNavLabel(fpWrap0, 'lb-nav-label-profile', 'PROFILE', 'PERFIL');
         const supportRowEl = document.getElementById('bxf-account-support-row');
-        if (supportRowEl) ensureNavLabel(supportRowEl, 'lb-nav-label-support', 'UPLINK SUPPORT', 'SOPORTE DE ENLACE');
-        if (signoutBtn) ensureNavLabel(signoutBtn, 'lb-nav-label-session', 'ACCESS TERMINAL', 'TERMINAL DE ACCESO');
+        if (supportRowEl) ensureNavLabel(supportRowEl, 'lb-nav-label-support', 'SUPPORT', 'SOPORTE');
+        if (signoutBtn) ensureNavLabel(signoutBtn, 'lb-nav-label-session', 'SESSION', 'SESIÓN');
 
         const uiMark = '2';
         if (signoutBtn && signoutBtn.dataset.bxfPanelUi !== uiMark) {
@@ -1796,7 +1796,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         : (panelLang === 'es' ? 'RANGO MÁX.' : 'MAX TIER');
                     panelStats.innerHTML = `
                         <div class="bxf-account-rank" style="--rank-color: ${rankInfo.color}">
-                            <div class="bxf-account-rank__tier">[ ${rankInfo.name} ]</div>
+                            <div class="bxf-account-rank__tier">${rankInfo.name}</div>
                             <div class="bxf-account-rank__track">
                                 <div class="bxf-account-rank__fill rank-progress-bar" style="width: ${rankInfo.progress}%"></div>
                             </div>
@@ -2957,13 +2957,13 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById('bxf-pp-handle').textContent = `@${String(p.username || 'entity').toLowerCase()}`;
 
         const tierEl = document.getElementById('bxf-pp-tier');
-        tierEl.textContent = `[ ${rankInfo.name} ]`;
+        tierEl.textContent = rankInfo.name;
         tierEl.style.color = rankInfo.color;
         tierEl.style.borderColor = `${rankInfo.color}44`;
 
         const cTierEl = document.getElementById('bxf-pp-contest-tier');
         if (cTierEl) {
-            cTierEl.textContent = `[ ${cRank.name} ]`;
+            cTierEl.textContent = cRank.name;
             cTierEl.style.color = cRank.color;
             cTierEl.style.borderColor = `${cRank.color}55`;
         }

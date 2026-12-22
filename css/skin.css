@@ -1344,3 +1344,301 @@ body.page-learn .pane-instructions {
     white-space: nowrap;
   }
 }
+
+/* ============================================================
+   Perfil público (se abre desde el ranking y las listas)
+   ============================================================ */
+#bxf-public-profile .bxf-pp-card {
+  width: min(760px, calc(100vw - 24px));
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden auto;
+}
+
+#bxf-public-profile .bxf-pp-head {
+  position: relative;
+  padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(520px 220px at 0% 0%, var(--mauve-dim), transparent 70%),
+    var(--surface-2);
+}
+
+#bxf-public-profile .bxf-pp-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-close:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+#bxf-public-profile .bxf-pp-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+}
+
+#bxf-public-profile .bxf-pp-avatar {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border: 2px solid var(--mauve);
+  border-radius: 50%;
+  background: var(--surface-3);
+  box-shadow: 0 0 0 4px var(--surface-2);
+  overflow: hidden;
+}
+
+#bxf-public-profile .bxf-pp-name {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-handle {
+  margin: 0.15rem 0 var(--sp-3);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+#bxf-public-profile .bxf-pp-tier-row,
+#bxf-public-profile .bxf-pp-roles-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--sp-2);
+}
+
+#bxf-public-profile .bxf-pp-tier {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(203, 166, 247, 0.38);
+  border-radius: var(--radius-full);
+  background: var(--mauve-dim);
+  box-shadow: none;
+  color: var(--mauve);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-tier--contest {
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--text-3);
+}
+
+#bxf-public-profile .bxf-pp-pill {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: none;
+  box-shadow: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#bxf-public-profile .bxf-pp-dominant {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+#bxf-public-profile .bxf-pp-points {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: var(--sp-3) 0 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-points span {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+#bxf-public-profile .bxf-pp-rankline {
+  margin: 0;
+  padding: 0.6rem var(--sp-5);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg-sunken);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* Datos en una rejilla continua, separados por líneas y no por cajas */
+#bxf-public-profile .bxf-pp-quickstats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--line);
+}
+
+#bxf-public-profile .bxf-pp-qs-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem var(--sp-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-qs-k {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+#bxf-public-profile .bxf-pp-qs-v {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  background: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#bxf-public-profile .bxf-pp-tab {
+  flex: none;
+  padding: 0.8rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#bxf-public-profile .bxf-pp-tab:hover {
+  color: var(--text);
+}
+
+#bxf-public-profile .bxf-pp-tab.is-active {
+  border-bottom-color: var(--mauve);
+  background: none;
+  color: var(--text);
+}
+
+#bxf-public-profile .bxf-pp-body {
+  padding: var(--sp-5);
+}
+
+#bxf-public-profile .bxf-pp-section {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#bxf-public-profile .bxf-pp-section + .bxf-pp-section {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+#bxf-public-profile .bxf-pp-section-title {
+  margin-bottom: var(--sp-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#bxf-public-profile .bxf-pp-progress-track {
+  height: 6px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#bxf-public-profile .bxf-pp-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mauve);
+  box-shadow: none;
+}
+
+#bxf-public-profile #bxf-pp-learn-fill {
+  background: var(--fixer);
+}
+
+#bxf-public-profile #bxf-pp-contest-fill {
+  background: var(--peach);
+}
+
+#bxf-public-profile .bxf-pp-progress-meta {
+  margin-top: 0.4rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 560px) {
+  #bxf-public-profile .bxf-pp-hero {
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  #bxf-public-profile .bxf-pp-avatar {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+#bxf-public-profile .bxf-pp-progress-fill {
+  background-image: none !important;
+}
+
+#bxf-public-profile .bxf-pp-qs-v {
+  color: var(--text) !important;
+}
