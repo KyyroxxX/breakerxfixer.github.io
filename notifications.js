@@ -833,6 +833,14 @@
                     <button type="button" class="danger" data-action="team-decline" data-invite="${iid}">${lang() === 'es' ? 'Rechazar' : 'Decline'}</button>
                 </div>`;
         }
+        // Solicitud de amistad: se acepta o se rechaza desde la propia notificación.
+        if (n.type === 'friend_request' && n.payload && n.payload.friendship_id && !isSynth && !inAr) {
+            extra = `
+                <div class="bxf-notify-team-actions" onclick="event.stopPropagation()">
+                    <button type="button" class="primary" data-action="friend-accept" data-friendship="${Number(n.payload.friendship_id)}">${lang() === 'es' ? 'Aceptar' : 'Accept'}</button>
+                    <button type="button" class="danger" data-action="friend-decline" data-friendship="${Number(n.payload.friendship_id)}">${lang() === 'es' ? 'Rechazar' : 'Decline'}</button>
+                </div>`;
+        }
 
         front.innerHTML = `
             <div class="bxf-notify-type">${esc(tl)}</div>
@@ -868,6 +876,21 @@
             front.querySelectorAll('[data-action]').forEach((b) => {
                 b.addEventListener('click', async (ev) => {
                     ev.stopPropagation();
+                    const action = b.getAttribute('data-action');
+                    if (action === 'friend-accept' || action === 'friend-decline') {
+                        b.disabled = true;
+                        const { data: fr, error: frErr } = await sb.rpc('respond_friend_request', {
+                            p_friendship_id: parseInt(b.getAttribute('data-friendship'), 10),
+                            p_action: action === 'friend-accept' ? 'accept' : 'decline'
+                        });
+                        // Si ya se respondió desde otro sitio, la notificación sobra igualmente.
+                        if (n.id && (frErr || !fr || fr.ok !== false)) await markIdsRead([n.id]);
+                        if (n.id && !frErr) await Promise.resolve(archiveRpcIds([n.id])).catch(() => {});
+                        await refresh();
+                        if (window._socialFocusRequests && action === 'friend-accept') window._socialFocusRequests();
+                        window.dispatchEvent(new CustomEvent('bxf-notifications-updated'));
+                        return;
+                    }
                     const invite = parseInt(b.getAttribute('data-invite'), 10);
                     const accept = b.getAttribute('data-action') === 'team-accept';
                     const { data } = await sb.rpc('respond_team_invite', {

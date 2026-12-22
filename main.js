@@ -2621,11 +2621,11 @@ document.addEventListener("DOMContentLoaded", () => {
         _bxfNotifAssets = true;
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = '/css/notifications.css?v=3.0.0';
+        link.href = '/css/notifications.css?v=3.2.0';
         document.head.appendChild(link);
         return new Promise((resolve) => {
             const s = document.createElement('script');
-            s.src = '/notifications.js?v=3.0.0';
+            s.src = '/notifications.js?v=3.2.0';
             s.async = true;
             s.onload = () => resolve();
             s.onerror = () => resolve();

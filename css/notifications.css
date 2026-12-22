@@ -414,3 +414,23 @@
 
 }
 
+
+/* Aceptar / rechazar dentro de la notificación (equipo y amistad) */
+.bxf-notify-team-actions button {
+  min-height: 2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.bxf-notify-team-actions button.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: #10160f;
+}
+
+.bxf-notify-team-actions button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
