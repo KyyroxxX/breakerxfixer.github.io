@@ -82,22 +82,23 @@
         },
         terminal: {
             es: [
-                { title: 'Terminal', desc: 'Una shell en el navegador para practicar: archivos, curl, hashes, codificadores y Python ligero. No sustituye a un Linux de verdad.' },
-                { title: 'Barra superior', desc: 'BG cambia el fondo, CLEAR limpia la pantalla, HELP lista los comandos e INICIO vuelve a la web.', target: '.terminal-topbar' },
-                { title: 'Aquí se escribe', desc: 'Escribe comandos como en cualquier terminal. Prueba con «help» o con «tutorial».', target: '#terminal-wrapper' },
-                { title: 'Atajos', desc: 'Tabulador para autocompletar, flechas para el historial y Ctrl+C para cancelar.', target: '.status-bar' }
+                { title: 'Terminal', desc: 'Esto es un Linux de verdad funcionando dentro de tu navegador: núcleo real, shell real. Nada sale de tu ordenador.' },
+                { title: 'La ventana', desc: 'Desde la barra cambias el tamaño de letra, limpias la pantalla, reinicias la máquina o la pones a pantalla completa.', target: '.terminal-topbar' },
+                { title: 'Aquí se escribe', desc: 'Escribe como en cualquier Linux. Tabulador autocompleta y las flechas recorren el historial.', target: '#terminal-wrapper' },
+                { title: 'Ideas para empezar', desc: 'Pulsa cualquiera de estos comandos para ejecutarlo.', target: '#tty-try' }
             ],
             en: [
-                { title: 'Terminal', desc: 'A shell in the browser to practise: files, curl, hashes, encoders and a light Python. It does not replace a real Linux.' },
-                { title: 'Top bar', desc: 'BG changes the backdrop, CLEAR wipes the screen, HELP lists the commands and INICIO goes back to the site.', target: '.terminal-topbar' },
-                { title: 'Type here', desc: 'Type commands as in any terminal. Try “help” or “tutorial”.', target: '#terminal-wrapper' },
-                { title: 'Shortcuts', desc: 'Tab to autocomplete, arrows for history and Ctrl+C to cancel.', target: '.status-bar' }
+                { title: 'Terminal', desc: 'This is a real Linux running inside your browser: real kernel, real shell. Nothing leaves your computer.' },
+                { title: 'The window', desc: 'From the bar you change the font size, clear the screen, restart the machine or go full screen.', target: '.terminal-topbar' },
+                { title: 'Type here', desc: 'Type as on any Linux. Tab autocompletes and the arrows walk the history.', target: '#terminal-wrapper' },
+                { title: 'Ideas to start', desc: 'Click any of these commands to run it.', target: '#tty-try' }
             ]
         }
     };
 
     const tourForPath = (pathname) => {
         const p = (pathname || '/').toLowerCase();
+        if (p.includes('sandbox.html')) return null; // entorno incrustado de Learn y concursos
         if (p.includes('terminal.html')) return 'terminal';
         if (p.includes('contest')) return null; // concursos tiene su propia guía (js/contests.js)
         if (p.includes('leaderboard.html')) return 'leaderboard';

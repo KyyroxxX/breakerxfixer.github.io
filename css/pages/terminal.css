@@ -1,0 +1,304 @@
+/*
+ * Terminal: un Linux real (emulador v86) a pantalla completa bajo la cabecera.
+ * Lógica en js/terminal-vm.js.
+ */
+
+.page-terminal {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.tty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  flex: 1 1 0;
+  min-height: 0;
+  padding: var(--sp-4) var(--page-pad) var(--sp-3);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(203, 166, 247, 0.08) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--bg);
+}
+
+.tty__window {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: #0a0a0f;
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+.tty__window:fullscreen {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Barra de la ventana */
+.tty__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.tty__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.tty__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.tty__dots i:first-child {
+  background: var(--breaker);
+}
+
+.tty__dots i:nth-child(2) {
+  background: var(--yellow);
+}
+
+.tty__dots i:nth-child(3) {
+  background: var(--green);
+}
+
+.tty__title b {
+  color: var(--mauve);
+  font-weight: 600;
+}
+
+.tty__path {
+  color: var(--text-2);
+}
+
+.tty__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-right: auto;
+  color: var(--text-3);
+}
+
+.tty__state::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tty__state[data-state='booting'] {
+  color: var(--yellow);
+}
+
+.tty__state[data-state='booting']::before {
+  animation: tty-pulse 1s ease-in-out infinite;
+}
+
+.tty__state[data-state='ready'] {
+  color: var(--green);
+}
+
+.tty__state[data-state='error'] {
+  color: var(--breaker);
+}
+
+@keyframes tty-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.tty__actions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.tty__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.tty__btn:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.tty__btn--icon {
+  padding: 0;
+}
+
+/* Pantalla */
+.tty__screen {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tty__term {
+  position: absolute;
+  inset: 0;
+  padding: 0.75rem 0.4rem 0.4rem 0.9rem;
+}
+
+.tty__term .xterm-viewport {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.tty__boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: #0a0a0f;
+  text-align: center;
+  transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+
+.tty__boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tty__boot-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.tty__boot-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+.tty__boot-track {
+  width: min(18rem, 70vw);
+  height: 4px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.tty__boot-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mauve);
+  transition: width 0.25s linear;
+}
+
+.tty__boot-step {
+  min-height: 1.4em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.tty__boot.is-error .tty__boot-step {
+  color: var(--breaker);
+}
+
+/* Barra de estado */
+.tty__status {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--sp-5);
+  padding: 0.3rem 0.9rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+}
+
+.tty__status-right {
+  margin-left: auto;
+}
+
+/* Sugerencias */
+.tty__try {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tty__try::-webkit-scrollbar {
+  display: none;
+}
+
+.tty__try button {
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+}
+
+.tty__try button:hover {
+  border-color: var(--mauve);
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .tty {
+    padding: var(--sp-2) var(--sp-2) var(--sp-2);
+    gap: var(--sp-2);
+  }
+
+  .tty__window {
+    border-radius: var(--radius);
+  }
+
+  .tty__title,
+  #tty-font-down,
+  #tty-font-up,
+  .tty__status-right {
+    display: none;
+  }
+}

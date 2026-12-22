@@ -98,8 +98,8 @@ y abre `http://localhost:8090`. El servidor reenvía `/__supabase/` al proyecto 
 | `css/pages/` | Una hoja por página |
 | `main.js` | Idioma, sesión, panel de cuenta, ranking y perfiles |
 | `js/` | CTF, concursos, writeups de la comunidad, administración, terminal animada de la portada y editor del modo concurso |
-| `terminal.html` | Terminal de práctica en el navegador (xterm.js), la que valida Learn y concursos |
-| `linux.html`, `assets/v86/` | Linux real en el navegador con el emulador v86 |
+| `terminal.html`, `assets/v86/` | La terminal: un Linux real en el navegador con el emulador v86 (`js/terminal-vm.js`) |
+| `sandbox.html` | Entorno simulado que usan Learn y los concursos para comprobar las soluciones. No es la terminal pública |
 | `_writeups/`, `_layouts/` | Writeups en Markdown y su plantilla (Jekyll) |
 | `supabase/` | Migración y Edge Function de la revisión de integridad de concursos. No se publica |
 

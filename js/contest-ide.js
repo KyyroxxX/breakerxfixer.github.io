@@ -1,8 +1,8 @@
 /*
- * Editor del modo concurso de la terminal (terminal.html?contest=1):
+ * Editor del modo concurso de la terminal (sandbox.html?contest=1):
  * numeración de líneas, posición del cursor, tabulación, estado de guardado,
  * «Probar» (ejecuta el script en la terminal sin enviarlo) y «Enviar».
- * Usa las funciones globales del script principal de terminal.html.
+ * Usa las funciones globales del script principal de sandbox.html.
  */
 (function () {
     const editor = document.getElementById('contest-script-editor');

@@ -886,7 +886,7 @@
             // Load terminal
             const iframe = document.getElementById('terminal-iframe');
             const lessonId = learnLessonMap[id] || id;
-            let terminalUrl = `/terminal.html?mode=embed&lesson=${lessonId}&v=2.6.58`;
+            let terminalUrl = `/sandbox.html?mode=embed&lesson=${lessonId}&v=2.6.58`;
             const overlay = document.getElementById('ite-overlay');
             overlay.setAttribute('data-mod-id', lessonId);
             overlay.setAttribute('data-current-path', path);
@@ -1243,7 +1243,6 @@
                     <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
                     <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
                     <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
-                    <li><a href="/linux.html" data-en="Real Linux (beta)" data-es="Linux real (beta)">Linux real (beta)</a></li>
                     <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
                 </ul>
             </nav>
