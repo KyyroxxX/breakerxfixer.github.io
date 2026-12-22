@@ -7,6 +7,7 @@
  *   BASH_LEARN_SUBMIT {content}   aplicar el código del editor y comprobar
  *   REQUEST_CHALLENGE_HINT    pedir la pista
  *   SET_LESSON {lesson}       pasar a otra lección sin reiniciar la máquina
+ *   SET_FONT {size}           cambiar el tamaño de letra
  * y recibe CHALLENGE_SUCCESS, BASH_LEARN_RESULT {ok, hint} o CHALLENGE_HINT.
  *
  * La comprobación hace una foto de los archivos de ~ en la máquina, se la pasa
@@ -47,7 +48,7 @@
 
     const vm = window.BXFLinux.create({
         termEl: $('tty-term'),
-        fontSize: 13,
+        fontSize: Math.min(26, Math.max(11, Number(localStorage.getItem('bxf_learn_font')) || 16)),
         welcome: tr(
             'Linux real con Bash. Trabaja en ~/ctf y pulsa «Comprobar objetivo» cuando termines.',
             'A real Linux with Bash. Work in ~/ctf and press "Check objective" when you are done.'
@@ -172,6 +173,11 @@
     window.addEventListener('message', async (event) => {
         if (event.origin !== ORIGIN || event.source !== window.parent) return;
         const data = event.data || {};
+        if (data.type === 'SET_FONT') {
+            const size = Math.min(26, Math.max(11, Number(data.size) || 16));
+            if (vm.term) vm.setFontSize(size);
+            return;
+        }
         if (data.type === "SET_LESSON") {
             modId = String(data.lesson || "").toUpperCase();
             if (vm.ready) {

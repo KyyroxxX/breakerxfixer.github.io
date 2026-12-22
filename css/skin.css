@@ -2466,3 +2466,119 @@ body.page-contests .contest-detail__header {
 html.contest-form-open {
   overflow: hidden;
 }
+
+/* ============================================================
+   Learn · tamaño de la terminal de la lección
+   ============================================================ */
+body.page-learn .ite-practice-column--bash {
+  grid-template-rows: minmax(240px, 1fr) 7px minmax(140px, var(--term-h, 46%));
+}
+
+body.page-learn .ite-practice-column--linux .ite-splitter {
+  display: none;
+}
+
+body.page-learn .ite-splitter {
+  position: relative;
+  background: var(--line);
+  cursor: row-resize;
+  touch-action: none;
+  transition: background var(--t-fast);
+}
+
+body.page-learn .ite-splitter::after {
+  content: '';
+  position: absolute;
+  inset: 2px calc(50% - 18px);
+  border-radius: 2px;
+  background: var(--text-3);
+  opacity: 0.6;
+}
+
+body.page-learn .ite-splitter:hover,
+body.ite-resizing .ite-splitter {
+  background: var(--tone);
+}
+
+/* Mientras se arrastra, el iframe no debe quedarse con el ratón */
+body.ite-resizing #terminal-iframe {
+  pointer-events: none;
+}
+
+body.ite-resizing {
+  user-select: none;
+  cursor: row-resize;
+}
+
+body.page-learn .pane-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0.35rem var(--sp-4);
+}
+
+body.page-learn .pane-terminal__hint {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.page-learn .pane-terminal__tools {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+}
+
+body.page-learn .pane-terminal__hint + .pane-terminal__tools,
+body.page-learn .pane-terminal__hint:not([hidden]) ~ .pane-terminal__tools {
+  margin-left: 0;
+}
+
+body.page-learn .pane-terminal__btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+body.page-learn .pane-terminal__btn:hover {
+  border-color: var(--tone-line);
+  background: var(--tone-dim);
+  color: var(--text);
+}
+
+/* «Ampliar»: la terminal ocupa toda la lección */
+body.ite-term-max .pane-instructions,
+body.ite-term-max .bash-learn-panel,
+body.ite-term-max .ite-splitter {
+  display: none !important;
+}
+
+body.page-learn.ite-term-max .ite-body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+body.page-learn.ite-term-max .ite-practice-column {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  body.page-learn .pane-terminal__hint {
+    display: none;
+  }
+}
+
+/* Con poco alto, el editor prescinde del texto de ayuda antes que de sus botones */
+@media (max-height: 820px) {
+  body.page-learn .bash-learn-panel__lead {
+    display: none;
+  }
+}
