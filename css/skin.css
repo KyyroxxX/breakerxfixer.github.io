@@ -2554,15 +2554,16 @@ body.page-learn .pane-terminal__btn:hover {
   color: var(--text);
 }
 
-/* «Ampliar»: la terminal ocupa toda la lección */
-body.ite-term-max .pane-instructions,
-body.ite-term-max .bash-learn-panel,
-body.ite-term-max .ite-splitter {
+/* «Ampliar»: la terminal ocupa toda la lección. Se oculta la columna
+   izquierda ENTERA (si solo se ocultan sus hijos, el hueco se queda y la
+   terminal cae a una fila implícita fina abajo). */
+body.page-learn.ite-term-max .ite-left,
+body.page-learn.ite-term-max .ite-resizer {
   display: none !important;
 }
 
 body.page-learn.ite-term-max .ite-body {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) !important;
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -2970,14 +2971,56 @@ body.page-learn .ite-title {
   font-size: var(--fs-lg);
 }
 
-/* Dos columnas: izquierda (enunciado + editor), derecha (terminal) */
+/* Dos columnas: izquierda (enunciado + editor), derecha (terminal).
+   El ancho se reparte con --ite-split y se puede arrastrar (.ite-resizer). */
 body.page-learn .ite-body {
   display: grid;
-  grid-template-columns: minmax(340px, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(300px, var(--ite-split, 47%)) 7px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   height: calc(100dvh - 56px);
   gap: 0;
 }
+
+/* Tirador vertical entre la columna izquierda y la terminal */
+body.page-learn .ite-resizer {
+  align-self: stretch;
+  position: relative;
+  cursor: col-resize;
+  background: var(--line);
+  transition: background var(--t-fast);
+}
+
+body.page-learn .ite-resizer::after {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+
+body.page-learn .ite-resizer:hover,
+body.ite-resizing .ite-resizer {
+  background: var(--brand, var(--fixer));
+}
+
+/* Durante el arrastre, que el iframe no se trague el ratón */
+body.ite-resizing { cursor: col-resize; user-select: none; }
+body.ite-resizing iframe { pointer-events: none; }
+
+/* Tirador horizontal entre enunciado y editor (dentro de la izquierda) */
+body.page-learn .ite-left .ite-resizer-h {
+  flex: 0 0 auto;
+  height: 7px;
+  cursor: row-resize;
+  background: var(--line);
+  transition: background var(--t-fast);
+}
+
+body.page-learn .ite-left .ite-resizer-h:hover,
+body.ite-resizing-v .ite-left .ite-resizer-h {
+  background: var(--brand, var(--fixer));
+}
+
+body.ite-resizing-v { cursor: row-resize; user-select: none; }
+body.ite-resizing-v iframe { pointer-events: none; }
 
 body.page-learn .ite-left {
   display: flex;
@@ -2997,8 +3040,8 @@ body.page-learn .ite-left .pane-instructions {
 /* El editor de scripts, fijo abajo a la izquierda, como en la sala de reto */
 body.page-learn .ite-left .bash-learn-panel {
   flex: 0 0 auto;
-  height: 46%;
-  min-height: 220px;
+  height: var(--ite-editor-h, 46%);
+  min-height: 160px;
   border-top: 1px solid var(--line);
   border-bottom: 0;
 }
@@ -3021,6 +3064,9 @@ body.page-learn .ite-splitter {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(120px, 42%) minmax(0, 1fr);
   }
+
+  /* En móvil se apila: el tirador vertical no aplica */
+  body.page-learn .ite-resizer { display: none; }
 
   body.page-learn .ite-left {
     border-right: 0;

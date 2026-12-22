@@ -47,5 +47,99 @@
     // La terminal se carga en un iframe: al terminar de cargar se le pasa el tamaño guardado.
     iframe.addEventListener('load', sendFont);
 
-    // El tirador se retiró: la terminal ocupa toda su columna.
+    // ---------- Tiradores para redimensionar ----------
+    const COL_KEY = 'bxf_learn_split';   // ancho de la columna izquierda (%)
+    const EDIT_KEY = 'bxf_learn_edit_h'; // altura del editor (%)
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    // Restaura lo guardado
+    const savedCol = Number(localStorage.getItem(COL_KEY));
+    if (savedCol >= 25 && savedCol <= 75) document.body.style.setProperty('--ite-split', savedCol + '%');
+    const savedEdit = Number(localStorage.getItem(EDIT_KEY));
+    if (savedEdit >= 20 && savedEdit <= 80) document.body.style.setProperty('--ite-editor-h', savedEdit + '%');
+
+    // Arrastre vertical: ancho de la columna izquierda
+    function startCol(e) {
+        const grid = document.querySelector('.ite-body');
+        if (!grid) return;
+        e.preventDefault();
+        document.body.classList.add('ite-resizing');
+        const move = (ev) => {
+            const r = grid.getBoundingClientRect();
+            const pct = clamp(((ev.clientX - r.left) / r.width) * 100, 28, 72);
+            document.body.style.setProperty('--ite-split', pct.toFixed(1) + '%');
+        };
+        const up = () => {
+            document.body.classList.remove('ite-resizing');
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', up);
+            const cur = document.body.style.getPropertyValue('--ite-split');
+            try { localStorage.setItem(COL_KEY, String(parseFloat(cur))); } catch (_) { /* vacío */ }
+        };
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+    }
+
+    // Arrastre horizontal: altura del editor dentro de la izquierda
+    function startEdit(e) {
+        const left = document.querySelector('.ite-left');
+        const panel = left && left.querySelector('.bash-learn-panel');
+        if (!left || !panel) return;
+        e.preventDefault();
+        document.body.classList.add('ite-resizing-v');
+        const move = (ev) => {
+            const r = left.getBoundingClientRect();
+            // El editor está abajo: su altura es la distancia del ratón al fondo.
+            const pct = clamp(((r.bottom - ev.clientY) / r.height) * 100, 22, 78);
+            document.body.style.setProperty('--ite-editor-h', pct.toFixed(1) + '%');
+        };
+        const up = () => {
+            document.body.classList.remove('ite-resizing-v');
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', up);
+            const cur = document.body.style.getPropertyValue('--ite-editor-h');
+            try { localStorage.setItem(EDIT_KEY, String(parseFloat(cur))); } catch (_) { /* vacío */ }
+        };
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+    }
+
+    // Monta (una vez) los tiradores cuando existen las columnas de la lección.
+    function mountResizers() {
+        const grid = document.querySelector('.ite-body');
+        if (grid && !grid.querySelector('.ite-resizer') && grid.querySelector('.ite-left')) {
+            const rz = document.createElement('div');
+            rz.className = 'ite-resizer';
+            rz.setAttribute('role', 'separator');
+            rz.setAttribute('aria-orientation', 'vertical');
+            rz.title = tr('Arrastra para redimensionar', 'Drag to resize');
+            grid.insertBefore(rz, column);
+            rz.addEventListener('pointerdown', startCol);
+            rz.addEventListener('dblclick', () => {
+                document.body.style.removeProperty('--ite-split');
+                try { localStorage.removeItem(COL_KEY); } catch (_) { /* vacío */ }
+            });
+        }
+        const left = document.querySelector('.ite-left');
+        const panel = left && left.querySelector('.bash-learn-panel');
+        if (left && panel && !left.querySelector('.ite-resizer-h')) {
+            const rh = document.createElement('div');
+            rh.className = 'ite-resizer-h';
+            rh.setAttribute('role', 'separator');
+            rh.setAttribute('aria-orientation', 'horizontal');
+            rh.title = tr('Arrastra para redimensionar', 'Drag to resize');
+            left.insertBefore(rh, panel);
+            rh.addEventListener('pointerdown', startEdit);
+            rh.addEventListener('dblclick', () => {
+                document.body.style.removeProperty('--ite-editor-h');
+                try { localStorage.removeItem(EDIT_KEY); } catch (_) { /* vacío */ }
+            });
+        }
+    }
+
+    // La columna izquierda se crea al abrir cada lección: observamos el grid.
+    const overlay = document.getElementById('ite-overlay') || document.body;
+    const obs = new MutationObserver(() => mountResizers());
+    obs.observe(overlay, { childList: true, subtree: true });
+    mountResizers();
 })();
