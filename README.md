@@ -124,3 +124,12 @@ los traen en `ctf-files/<ID>/` y los web se resuelven contra la API de práctica
 se validan en Supabase, que guarda solo su hash
 (`supabase/migrations/20261228_*.sql` y `20261229_*.sql`). Los scripts que generan
 los archivos no están en el repo, porque contienen las flags en claro.
+
+## Fondo de la terminal
+
+`js/terminal-bg.js` pone un fondo detrás del texto de todas las terminales
+(portada, terminal, Learn y sala de reto): un degradado de la galería o la
+imagen que suba cada usuario. La elección se guarda en el navegador
+(localStorage, clave `bxf_term_bg`) y un velo oscuro (`--term-bg-dim`) mantiene
+el texto legible. La terminal de Learn va en un iframe, que lleva su propia
+copia de la regla de fondo en `learn-terminal.html`.

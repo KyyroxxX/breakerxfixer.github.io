@@ -2711,3 +2711,189 @@ body.page-ctf .ctf-hint p {
   font-size: var(--fs-sm);
   line-height: 1.55;
 }
+
+/* ============================================================
+   Fondo de la terminal (js/terminal-bg.js)
+   Detrás del texto de todas las terminales: un degradado de la galería o la
+   imagen que suba cada usuario, con un velo oscuro por encima para que el
+   texto siga legible.
+   ============================================================ */
+:root {
+  --term-bg-image: radial-gradient(120% 120% at 15% 0%, rgba(203, 166, 247, 0.30), transparent 55%),
+                   radial-gradient(120% 120% at 100% 100%, rgba(137, 180, 250, 0.28), transparent 55%),
+                   linear-gradient(135deg, #12101c, #0a0a0f);
+  --term-bg-dim: 0.82;
+}
+
+.tty__screen::before,
+.lesson-tty::before,
+.home-hero__term::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(10, 10, 15, var(--term-bg-dim)), rgba(10, 10, 15, var(--term-bg-dim))),
+    var(--term-bg-image);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* El texto y el arranque van por encima del fondo */
+.tty__screen > *,
+.lesson-tty > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tty__term,
+.lesson-tty .xterm,
+.tty__term .xterm-viewport,
+.tty__term .xterm-screen {
+  background: transparent !important;
+}
+
+.home-hero__term {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-hero__term > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Botón «Fondo» en la barra de la terminal */
+.termbg-btn {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+
+.termbg-btn:hover {
+  border-color: var(--mauve);
+  background: var(--mauve-dim);
+  color: var(--text);
+}
+
+/* Selector de fondo */
+.termbg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(8, 7, 12, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.termbg-overlay[hidden] { display: none; }
+
+.termbg {
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.termbg__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.termbg__head h2 {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.01em;
+}
+
+.termbg__close {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-2);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.termbg__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-3);
+}
+
+.termbg__opt {
+  position: relative;
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-size: cover;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--t), transform var(--t);
+}
+
+.termbg__opt:hover { transform: translateY(-2px); }
+
+.termbg__opt.is-active {
+  border-color: var(--mauve);
+  box-shadow: 0 0 0 2px var(--mauve-dim);
+}
+
+.termbg__opt span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.3rem 0.5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.termbg__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.termbg__upload {
+  cursor: pointer;
+}
+
+.termbg__dim {
+  display: grid;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.termbg__dim input {
+  width: 100%;
+  accent-color: var(--mauve);
+}
+
+.termbg__note {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}

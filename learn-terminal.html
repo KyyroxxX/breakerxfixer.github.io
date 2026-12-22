@@ -18,6 +18,23 @@
         /* Página incrustada en learn.html: solo la pantalla de la terminal. */
         html, body { height: 100%; overflow: hidden; background: #0a0a0f; }
         .lesson-tty { position: relative; height: 100%; }
+        /* Fondo de la terminal: js/terminal-bg.js pone estas variables; el iframe
+           no carga skin.css, así que la regla va aquí. */
+        :root { --term-bg-dim: 0.82; }
+        .lesson-tty::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(rgba(10,10,15,var(--term-bg-dim)), rgba(10,10,15,var(--term-bg-dim))),
+                var(--term-bg-image, linear-gradient(135deg, #12101c, #0a0a0f));
+            background-size: cover;
+            background-position: center;
+            pointer-events: none;
+        }
+        .lesson-tty > * { position: relative; z-index: 1; }
+        .lesson-tty .xterm, .lesson-tty .xterm-viewport, .lesson-tty .xterm-screen { background: transparent !important; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js" defer></script>
@@ -25,6 +42,7 @@
     <script src="/js/learn-lessons.js?v=4.0.0" defer></script>
     <script src="/js/learn-linux.js?v=1.1.0" defer></script>
     <script src="/js/learn-bash.js?v=1.0.0" defer></script>
+    <script src="/js/terminal-bg.js?v=1.0.0" defer></script>
     <script src="/js/learn-terminal.js?v=3.6.0" defer></script>
 </head>
 

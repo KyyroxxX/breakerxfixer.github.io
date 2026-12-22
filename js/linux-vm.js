@@ -17,7 +17,8 @@
     const PROMPT = "\\[\\033[38;5;183m\\]root@bxf\\[\\033[0m\\]:\\[\\033[38;5;111m\\]\\w\\[\\033[0m\\]\\$ ";
 
     const THEME = {
-        background: '#0a0a0f', foreground: '#e7e5f2', cursor: '#cba6f7', cursorAccent: '#0a0a0f',
+        // Fondo transparente: la imagen o el degradado del contenedor se ven detrás.
+        background: 'rgba(0,0,0,0)', foreground: '#e7e5f2', cursor: '#cba6f7', cursorAccent: '#0a0a0f',
         selectionBackground: 'rgba(203,166,247,0.3)',
         black: '#45475a', red: '#f38ba8', green: '#a6e3a1', yellow: '#f9e2af',
         blue: '#89b4fa', magenta: '#cba6f7', cyan: '#94e2d5', white: '#bac2de',
@@ -99,6 +100,7 @@
                 cursorBlink: true,
                 cursorStyle: 'bar',
                 scrollback: 8000,
+                allowTransparency: true,
                 theme: THEME
             });
             fit = new window.FitAddon.FitAddon();
