@@ -114,3 +114,12 @@ Para cambiar la cabecera o el pie, edita `_partials/` y ejecuta el script de sin
 HTML, CSS y JavaScript sin framework ni paso de compilación; xterm.js para la terminal; [Supabase](https://supabase.com) para cuentas y datos; una API FastAPI en Render para los retos web; GitHub Pages para el alojamiento.
 
 *breaking things just to fix it*
+
+## Retos CTF
+
+El catálogo está en `js/bxf-ctf-all-challenges.js` y los archivos de cada reto
+en `ctf-files/<ID>/`. Cada reto es autocontenido y se ha resuelto partiendo
+solo de su archivo antes de publicarlo. Las flags se validan en Supabase, que
+guarda únicamente su hash (`supabase/migrations/20261228_ctf_retos_reales.sql`).
+El script que genera los archivos no está en este repositorio, porque contiene
+las flags en claro.

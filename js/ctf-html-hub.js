@@ -13,329 +13,6 @@
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     }
 
-    function getCategoryStarter(cat) {
-        const c = String(cat || '').toLowerCase();
-        if (c === 'crypto') {
-            return {
-                en: ['Identify cipher or encoding pattern first.', 'Search examples in CyberChef + Python snippets.', 'Validate partial output before full decrypt.'],
-                es: ['Identifica primero el patrón de cifrado o encoding.', 'Busca ejemplos en CyberChef + snippets de Python.', 'Valida salidas parciales antes de descifrar completo.']
-            };
-        }
-        if (c === 'pwn') {
-            return {
-                en: ['Run binary with checksec / strings / gdb basics.', 'Map input length and crash behavior first.', 'Use Python pwntools script for reproducible exploit.'],
-                es: ['Analiza binario con checksec / strings / gdb básico.', 'Mapea longitud de entrada y patrón de crash.', 'Usa script de Python pwntools para exploit reproducible.']
-            };
-        }
-        if (c === 'forensics') {
-            return {
-                en: ['List files and metadata first (file, exiftool, binwalk).', 'Extract artifacts step by step to isolated folder.', 'Timeline what changed and where secret may hide.'],
-                es: ['Lista archivos y metadatos primero (file, exiftool, binwalk).', 'Extrae artefactos paso a paso en carpeta aislada.', 'Haz timeline de cambios y dónde podría estar el secreto.']
-            };
-        }
-        if (c === 'osint') {
-            return {
-                en: ['Extract every keyword, date and handle from prompt.', 'Pivot with Google dorks and archived sources.', 'Cross-check identity clues before submitting.'],
-                es: ['Extrae cada keyword, fecha y handle del enunciado.', 'Pivota con dorks de Google y fuentes archivadas.', 'Cruza pistas de identidad antes de enviar.']
-            };
-        }
-        if (c === 'rev' || c === 'reversing') {
-            return {
-                en: ['Start with strings + basic static analysis.', 'Rename functions and constants incrementally.', 'Mirror logic in small Python script to verify output.'],
-                es: ['Empieza con strings + análisis estático básico.', 'Renombra funciones y constantes por etapas.', 'Replica la lógica en script pequeño de Python para validar.']
-            };
-        }
-        if (c === 'programming') {
-            return {
-                en: ['Parse input carefully and write tiny test cases.', 'Solve brute-force with pruning or hashing where possible.', 'Automate full solve in one script for repeatability.'],
-                es: ['Parsea input con cuidado y crea casos de prueba pequeños.', 'Resuelve fuerza bruta con poda o hashing cuando aplique.', 'Automatiza la resolución completa en un script repetible.']
-            };
-        }
-        return {
-            en: ['Read prompt and tags twice before touching tools.', 'Break problem into 3 small verifiable steps.', 'Search exact error/message in Google and adapt solution.'],
-            es: ['Lee enunciado y tags dos veces antes de tocar herramientas.', 'Divide el problema en 3 pasos pequeños verificables.', 'Busca error/mensaje exacto en Google y adapta la solución.']
-        };
-    }
-
-    function getDifficultyExpectation(diff) {
-        const d = String(diff || '').toLowerCase();
-        if (d === 'easy') return { en: 'Expected time: 15-45 min with basic tooling.', es: 'Tiempo esperado: 15-45 min con tooling básico.' };
-        if (d === 'medium') return { en: 'Expected time: 45-120 min, requires chaining clues.', es: 'Tiempo esperado: 45-120 min, requiere encadenar pistas.' };
-        if (d === 'hard') return { en: 'Expected time: 2-6 h, requires deep debugging.', es: 'Tiempo esperado: 2-6 h, requiere depuración profunda.' };
-        return { en: 'Expected time: long session, script and iterate.', es: 'Tiempo esperado: sesión larga, script y muchas iteraciones.' };
-    }
-
-    const WEB_GUIDE_BY_ID = {
-        M01: {
-            focusEn: 'Find the exposed ledger endpoint without authentication.',
-            focusEs: 'Encuentra el endpoint del ledger expuesto sin autenticación.',
-            stepsEn: [
-                'Spider public routes and watch Network tab for JSON leaks.',
-                'Inspect JS bundles for API paths like /manifest, /ledger, /drop.',
-                'Replay the exact request in Caido/curl and extract key field values.'
-            ],
-            stepsEs: [
-                'Recorre rutas públicas y vigila la pestaña Network para fugas JSON.',
-                'Inspecciona bundles JS buscando paths tipo /manifest, /ledger, /drop.',
-                'Repite la petición exacta en Caido/curl y extrae los campos clave.'
-            ]
-        },
-        M02: {
-            focusEn: 'Abuse stale session/cookie reuse to access protected route.',
-            focusEs: 'Aprovecha reutilización de sesión/cookie caducada para ruta protegida.',
-            stepsEn: [
-                'Capture a valid and an invalid session response for comparison.',
-                'Replay old cookie/token values and test expiration checks.',
-                'Diff headers/body to identify bypass condition and recover target data.'
-            ],
-            stepsEs: [
-                'Captura respuesta con sesión válida y no válida para comparar.',
-                'Repite valores viejos de cookie/token y prueba checks de expiración.',
-                'Compara headers/body para detectar bypass y recuperar datos objetivo.'
-            ]
-        },
-        M03: {
-            focusEn: 'Forge trusted internal header to impersonate privileged identity.',
-            focusEs: 'Forja cabecera interna confiada para suplantar identidad privilegiada.',
-            stepsEn: [
-                'Identify upstream trust header (X-Forwarded-*, X-Internal-*, etc).',
-                'Replay request adding one header at a time to isolate effect.',
-                'Confirm role escalation from response fields and fetch hidden resource.'
-            ],
-            stepsEs: [
-                'Identifica cabecera de confianza upstream (X-Forwarded-*, X-Internal-*).',
-                'Repite petición añadiendo una cabecera cada vez para aislar efecto.',
-                'Confirma escalada de rol en la respuesta y accede al recurso oculto.'
-            ]
-        },
-        M04: {
-            focusEn: 'Exploit time-based blind SQL behavior to infer secret data.',
-            focusEs: 'Explota SQL ciego basado en tiempo para inferir datos secretos.',
-            stepsEn: [
-                'Measure baseline latency (10+ requests) before injection attempts.',
-                'Use boolean/time probes (sleep delay) in a single parameter.',
-                'Automate character-by-character extraction with a short script.'
-            ],
-            stepsEs: [
-                'Mide latencia base (10+ peticiones) antes de inyectar.',
-                'Usa probes boolean/time (sleep delay) en un parámetro.',
-                'Automatiza extracción carácter por carácter con script corto.'
-            ]
-        },
-        M05: {
-            focusEn: 'Bypass path filter and read local/internal files via traversal.',
-            focusEs: 'Bypassea filtro de rutas y lee ficheros locales/internos por traversal.',
-            stepsEn: [
-                'Test traversal payload variants (../, URL-encoded, double encoded).',
-                'Probe harmless files first to validate read primitive.',
-                'Pivot to config/secret files hinted by challenge description.'
-            ],
-            stepsEs: [
-                'Prueba variantes de traversal (../, URL-encoded, doble encoded).',
-                'Valida primero con ficheros inofensivos para confirmar lectura.',
-                'Salta luego a config/secrets sugeridos por el enunciado.'
-            ]
-        },
-        M06: {
-            focusEn: 'Turn image fetch/proxy feature into SSRF for metadata access.',
-            focusEs: 'Convierte fetch/proxy de imágenes en SSRF para acceder a metadatos.',
-            stepsEn: [
-                'Map accepted URL schemes/hosts and normalization behavior.',
-                'Try localhost/internal ranges/metadata targets with bypass formats.',
-                'Use response differences (status/body length/errors) as oracle.'
-            ],
-            stepsEs: [
-                'Mapea esquemas/hosts aceptados y cómo normaliza URLs.',
-                'Prueba localhost/rangos internos/metadatos con formatos bypass.',
-                'Usa diferencias de estado/tamaño/error como oráculo.'
-            ]
-        },
-        M07: {
-            focusEn: 'Abuse JWT verification fallback (none/alg confusion).',
-            focusEs: 'Abusa fallback de verificación JWT (none/confusión de algoritmo).',
-            stepsEn: [
-                'Decode token and inspect alg, kid and payload claims.',
-                'Craft alternative token variant and replay protected request.',
-                'Verify accepted token path and retrieve privileged challenge artifact.'
-            ],
-            stepsEs: [
-                'Decodifica el token e inspecciona alg, kid y claims.',
-                'Crea variante de token y reintenta petición protegida.',
-                'Verifica qué token acepta y recupera el artefacto del reto.'
-            ]
-        },
-        M08: {
-            focusEn: 'Trigger race condition for duplicate credit/state transition.',
-            focusEs: 'Dispara condición de carrera para crédito/estado duplicado.',
-            stepsEn: [
-                'Find action endpoint with non-atomic update semantics.',
-                'Send parallel requests (same payload) with controlled timing.',
-                'Check for duplicated side effects and capture proof response.'
-            ],
-            stepsEs: [
-                'Encuentra endpoint de acción con update no atómico.',
-                'Lanza peticiones paralelas (mismo payload) con timing controlado.',
-                'Comprueba side effects duplicados y guarda respuesta prueba.'
-            ]
-        }
-    };
-
-    function inferWebGuide(m) {
-        const byId = WEB_GUIDE_BY_ID[String(m.id || '').toUpperCase()];
-        if (byId) return byId;
-        const blob = (String(m.titleEN || '') + ' ' + String(m.titleES || '') + ' ' + String(m.descEN || '') + ' ' + String(m.descES || '')).toLowerCase();
-        if (blob.includes('sql')) return WEB_GUIDE_BY_ID.M04;
-        if (blob.includes('header')) return WEB_GUIDE_BY_ID.M03;
-        if (blob.includes('token') || blob.includes('session') || blob.includes('cookie')) return WEB_GUIDE_BY_ID.M02;
-        if (blob.includes('jwt') || blob.includes('signature')) return WEB_GUIDE_BY_ID.M07;
-        if (blob.includes('path') || blob.includes('local file') || blob.includes('travers')) return WEB_GUIDE_BY_ID.M05;
-        if (blob.includes('proxy') || blob.includes('ssrf') || blob.includes('metadata')) return WEB_GUIDE_BY_ID.M06;
-        if (blob.includes('race') || blob.includes('queue')) return WEB_GUIDE_BY_ID.M08;
-        return WEB_GUIDE_BY_ID.M01;
-    }
-
-    function buildEntryGuideHtml(m, lang) {
-        const isEs = lang === 'es';
-        const eta = getDifficultyExpectation(m.difficulty);
-        if (String(m.category || '').toLowerCase() === 'web') {
-            const g = inferWebGuide(m);
-            const lines = (isEs ? g.stepsEs : g.stepsEn).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
-            const title = isEs ? 'Ruta específica de este reto web' : 'Web challenge specific route';
-            const focusLabel = isEs ? 'Objetivo técnico:' : 'Technical goal:';
-            const etaTxt = isEs ? eta.es : eta.en;
-            const toolNote = isEs
-                ? 'Herramientas recomendadas: navegador + DevTools, Caido/Burp, curl y script corto.'
-                : 'Recommended tools: browser + DevTools, Caido/Burp, curl and a short script.';
-            return (
-                '<section class="ctf-entry-guide">' +
-                '<h4>' + esc(title) + '</h4>' +
-                '<p class="ctf-entry-guide__eta">' + esc(etaTxt) + '</p>' +
-                '<p class="ctf-entry-guide__focus"><strong>' + esc(focusLabel) + '</strong> ' + esc(isEs ? g.focusEs : g.focusEn) + '</p>' +
-                '<ol>' + lines + '</ol>' +
-                '<ul class="ctf-entry-guide__bullets"><li>' + esc(toolNote) + '</li></ul>' +
-                '</section>'
-            );
-        }
-
-        const steps = getCategoryStarter(m.category);
-        const lines = (isEs ? steps.es : steps.en).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
-        const etaTxt = isEs ? eta.es : eta.en;
-        const title = isEs ? 'Guía de arranque' : 'Starter guide';
-        const research = isEs
-            ? 'Búscalo en Google con: categoría + técnica + error exacto.'
-            : 'Google query style: category + technique + exact error message.';
-        const cli = isEs
-            ? 'Terminal base: curl, grep, strings, file, python3, jq.'
-            : 'Terminal baseline: curl, grep, strings, file, python3, jq.';
-        const validator = isEs
-            ? 'Cuando tengas resultado, envía flag en formato bxf{...}.'
-            : 'When you have result, submit flag in bxf{...} format.';
-        return (
-            '<section class="ctf-entry-guide">' +
-            '<h4>' + esc(title) + '</h4>' +
-            '<p class="ctf-entry-guide__eta">' + esc(etaTxt) + '</p>' +
-            '<ol>' + lines + '</ol>' +
-            '<ul class="ctf-entry-guide__bullets">' +
-            '<li>' + esc(research) + '</li>' +
-            '<li>' + esc(cli) + '</li>' +
-            '<li>' + esc(validator) + '</li>' +
-            '</ul>' +
-            '</section>'
-        );
-    }
-
-    function getMissionArc(m, lang) {
-        const isEs = lang === 'es';
-        const cat = String(m.category || '').toLowerCase();
-        const title = isEs ? (m.titleES || m.titleEN || m.id) : (m.titleEN || m.titleES || m.id);
-        if (cat === 'web') {
-            return isEs
-                ? 'La célula rival ha expuesto una superficie web inestable. Tu trabajo en "' + title + '" es encontrar el fallo de confianza y convertirlo en acceso real.'
-                : 'The rival cell exposed a fragile web surface. In "' + title + '" your mission is to locate the trust flaw and turn it into real access.';
-        }
-        if (cat === 'crypto') {
-            return isEs
-                ? 'Interceptamos tráfico cifrado del convoy. En "' + title + '" debes romper su esquema y recuperar el mensaje operativo que ocultan.'
-                : 'We intercepted encrypted convoy traffic. In "' + title + '" you must break their scheme and recover the hidden operational message.';
-        }
-        if (cat === 'pwn') {
-            return isEs
-                ? 'El binario de control del nodo tiene una grieta. En "' + title + '" debes tomar el flujo de ejecución sin romper la estabilidad del servicio.'
-                : 'The node control binary has a crack. In "' + title + '" you must seize execution flow without destroying service stability.';
-        }
-        if (cat === 'forensics') {
-            return isEs
-                ? 'Solo quedan restos digitales del incidente. En "' + title + '" debes reconstruir la línea temporal y extraer el artefacto correcto.'
-                : 'Only digital residue remains from the incident. In "' + title + '" you must rebuild the timeline and extract the right artifact.';
-        }
-        if (cat === 'osint') {
-            return isEs
-                ? 'La inteligencia es dispersa y sucia. En "' + title + '" debes correlacionar identidades, tiempos y fuentes hasta una prueba sólida.'
-                : 'Intel is noisy and fragmented. In "' + title + '" you must correlate identities, timestamps and sources into solid proof.';
-        }
-        if (cat === 'rev' || cat === 'reversing') {
-            return isEs
-                ? 'El adversario ofuscó su lógica para esconder la clave. En "' + title + '" debes desmontar su código y reproducir su algoritmo.'
-                : 'The adversary obfuscated core logic to hide the key. In "' + title + '" you must disassemble code flow and reproduce the algorithm.';
-        }
-        if (cat === 'programming') {
-            return isEs
-                ? 'La misión exige automatización y precisión. En "' + title + '" debes diseñar una solución robusta que aguante casos límite.'
-                : 'This mission demands automation and precision. In "' + title + '" you must build a robust solver that survives edge cases.';
-        }
-        return isEs
-            ? 'Este reto forma parte de la cadena de operaciones BXF. Tu objetivo es producir evidencia técnica verificable y cerrar el objetivo sin ruido.'
-            : 'This challenge belongs to the BXF operation chain. Your objective is to produce verifiable technical evidence and close the objective cleanly.';
-    }
-
-    function getMissionObjective(m, lang) {
-        const isEs = lang === 'es';
-        const cat = String(m.category || '').toLowerCase();
-        if (cat === 'web') return isEs ? 'Identificar input controlable, validar bypass y extraer dato/acción privilegiada.' : 'Identify controllable input, validate bypass, and extract privileged data/action.';
-        if (cat === 'crypto') return isEs ? 'Descifrar o derivar clave suficiente para reconstruir el mensaje original.' : 'Decrypt or derive enough keying material to reconstruct the original message.';
-        if (cat === 'pwn') return isEs ? 'Demostrar control de ejecución (RIP/ret2* / heap pivot) y alcanzar la ruta de éxito.' : 'Demonstrate execution control (RIP/ret2* / heap pivot) and reach the success path.';
-        if (cat === 'forensics') return isEs ? 'Extraer artefacto válido desde evidencia y justificar su origen técnico.' : 'Extract a valid artifact from evidence and justify its technical origin.';
-        if (cat === 'osint') return isEs ? 'Correlacionar fuentes independientes hasta una única conclusión verificable.' : 'Correlate independent sources into a single verifiable conclusion.';
-        if (cat === 'rev' || cat === 'reversing') return isEs ? 'Recuperar la lógica de transformación y reproducir la salida esperada.' : 'Recover transformation logic and reproduce the expected output.';
-        if (cat === 'programming') return isEs ? 'Implementar solver determinista y validar contra entradas de prueba.' : 'Implement a deterministic solver and validate it against test inputs.';
-        return isEs ? 'Convertir pistas técnicas en una prueba reproducible de compromiso o acceso.' : 'Convert technical clues into reproducible proof of compromise or access.';
-    }
-
-    function getMissionWinCondition(m, lang) {
-        const isEs = lang === 'es';
-        return isEs
-            ? 'Condición de victoria: puedes explicar cómo llegaste a la flag, repetir el flujo y entregar bxf{...} sin pasos manuales ambiguos.'
-            : 'Win condition: you can explain how you reached the flag, replay the flow, and submit bxf{...} without ambiguous manual steps.';
-    }
-
-    function getMissionFunTip(m, lang) {
-        const isEs = lang === 'es';
-        const d = String(m.difficulty || '').toLowerCase();
-        if (d === 'easy') return isEs ? 'Tip: si no avanzas en 15 min, vuelve a leer el enunciado y etiqueta cada pista por tipo (input, filtro, salida).' : 'Tip: if stuck after 15 minutes, re-read the prompt and tag each clue by type (input, filter, output).';
-        if (d === 'medium') return isEs ? 'Tip: crea una libreta de hipótesis y descarta rápido lo que no cambia respuestas.' : 'Tip: keep a hypothesis notebook and quickly discard anything that does not change responses.';
-        if (d === 'hard') return isEs ? 'Tip: automatiza pronto; repetir manualmente en hard suele ocultar errores y perder tiempo.' : 'Tip: automate early; manual repetition in hard challenges often hides mistakes and wastes time.';
-        return isEs ? 'Tip: divide el reto en subobjetivos pequeños y celebra cada avance, los retos insane se ganan por iteración.' : 'Tip: split the challenge into tiny milestones and celebrate progress; insane challenges are won by iteration.';
-    }
-
-    function buildMissionOpsHtml(m, lang) {
-        const isEs = lang === 'es';
-        const arcTitle = isEs ? 'Contexto' : 'Context';
-        const objectiveTitle = isEs ? 'Objetivo' : 'Goal';
-        const winTitle = isEs ? 'Cómo sabes que lo resolviste' : 'How you know it is solved';
-        const tipTitle = isEs ? 'Consejo' : 'Tip';
-        return (
-            '<section class="ctf-mission-ops">' +
-            '<h4>' + esc(arcTitle) + '</h4>' +
-            '<p class="ctf-mission-ops__arc">' + esc(getMissionArc(m, lang)) + '</p>' +
-            '<div class="ctf-mission-ops__grid">' +
-            '<article><h5>' + esc(objectiveTitle) + '</h5><p>' + esc(getMissionObjective(m, lang)) + '</p></article>' +
-            '<article><h5>' + esc(winTitle) + '</h5><p>' + esc(getMissionWinCondition(m, lang)) + '</p></article>' +
-            '<article><h5>' + esc(tipTitle) + '</h5><p>' + esc(getMissionFunTip(m, lang)) + '</p></article>' +
-            '</div>' +
-            '</section>'
-        );
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
         try {
             const listContainer = document.getElementById('ctf-list-container');
@@ -346,8 +23,8 @@
             const statFiltered = document.getElementById('ctf-stat-filtered');
             const statSolved = document.getElementById('ctf-stat-solved');
             const statPoints = document.getElementById('ctf-stat-points');
-            const CTF_PAGE_SIZE = 12;
-            const categoryOrder = ['Web', 'Crypto', 'Pwn', 'Forensics', 'OSINT', 'Rev', 'Programming', 'Hardware'];
+            const CTF_PAGE_SIZE = 24;
+            const categoryOrder = ['Crypto', 'Forensics', 'Rev', 'Programming', 'Web', 'Pwn', 'OSINT', 'Hardware'];
             let currentModalChallengeId = null;
 
             if (!listContainer) return;
@@ -517,9 +194,16 @@
                     '<span class="badge points-badge">' + esc(m.points) + ' PTS</span>' +
                     '<span class="badge ' + esc(m.diffClass) + '">' + esc(lang === 'es' ? diffEs(m.difficulty) : m.difficulty) + '</span>' +
                     '<span class="badge">' + esc(m.category) + '</span>';
-                document.getElementById('ctf-modal-desc').innerHTML = esc(desc);
-                document.getElementById('ctf-modal-ops').innerHTML = buildMissionOpsHtml(m, lang);
-                document.getElementById('ctf-modal-guide').innerHTML = buildEntryGuideHtml(m, lang);
+                // Enunciado completo y pistas, que se despliegan de una en una.
+                const brief = (lang === 'es' ? m.briefES : m.briefEN) || desc;
+                const hints = (lang === 'es' ? m.hintsES : m.hintsEN) || [];
+                document.getElementById('ctf-modal-desc').innerHTML = esc(brief);
+                document.getElementById('ctf-modal-ops').innerHTML = hints.length
+                    ? '<div class="ctf-hints">' + hints.map(function (h, i) {
+                        return '<details class="ctf-hint"><summary>' + (lang === 'es' ? 'Pista ' : 'Hint ') + (i + 1) + '</summary><p>' + esc(h) + '</p></details>';
+                    }).join('') + '</div>'
+                    : '';
+                document.getElementById('ctf-modal-guide').innerHTML = '';
 
                 const fb = window.__bxfFbMap && window.__bxfFbMap.get(m.id);
                 document.getElementById('ctf-modal-fb').innerHTML = fb
@@ -539,7 +223,7 @@
                     })
                     .join('');
                 document.getElementById('ctf-modal-assets').innerHTML = assets
-                    ? '<strong>' + (lang === 'es' ? 'Archivos:' : 'Files:') + '</strong> ' + assets
+                    ? '<strong>' + (lang === 'es' ? 'Archivos del reto' : 'Challenge files') + '</strong>' + assets
                     : '';
 
                 document.getElementById('ctf-modal-flag-input').value = '';

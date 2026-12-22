@@ -1,0 +1,4 @@
+#!/bin/bash
+# verificador.sh - comprueba la clave del panel
+x="=oQamByOi4ybOJCIvh2YlBSZzxWZgsjIu8GdjVmcy92QiAyboNWZg4WZoRHI70FIiMHJiASPgIyakICIbBiZpByOl52bkByOiMHJpISKpkyMt4GKoQCIn82MwUyJgYGdulmcwhCJcxlIgYGdulmcwhCJi0zcg8GZgsTMwEDIzITMgUDMxAiNyEDI0UDIxITMgUTNgETMxACO5ACN1ACOxEDI4kDIwITMgMTMxACO5ASNxEDI0UDIxETMgITNgYDMxAyNxEDIxUDI4ITMg4Wag4GIy9mZgsjIi0zcgszagICI6Umdhx2QiACctACZhVmc"
+eval "$(echo "$x" | rev | base64 -d)"

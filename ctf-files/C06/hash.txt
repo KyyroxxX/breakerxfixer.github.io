@@ -1,0 +1,4 @@
+Hash MD5 de la contrasena del operador (sin salto de linea al final):
+3682a193a7d2df00bd34264af776713c
+
+La contrasena esta en diccionario.txt. La flag es bxf{<contrasena>}.

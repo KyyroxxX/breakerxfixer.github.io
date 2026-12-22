@@ -2610,3 +2610,96 @@ body.page-learn .validation-card p {
   line-height: 1.55;
   text-align: left;
 }
+
+/* ============================================================
+   CTF · ficha del reto: enunciado, archivos y pistas
+   ============================================================ */
+body.page-ctf #ctf-modal-desc {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+
+body.page-ctf .ctf-card-assets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+}
+
+body.page-ctf .ctf-card-assets:empty {
+  display: none;
+}
+
+body.page-ctf .ctf-card-assets strong {
+  margin-right: var(--sp-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.page-ctf .asset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--tone-line);
+  border-radius: 7px;
+  background: var(--tone-dim);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-decoration: none;
+}
+
+body.page-ctf .asset-link::before {
+  content: '↓';
+  color: var(--tone);
+}
+
+body.page-ctf .asset-link:hover {
+  border-color: var(--tone);
+}
+
+body.page-ctf .ctf-hints {
+  display: grid;
+  gap: 6px;
+  margin: var(--sp-4) 0;
+}
+
+body.page-ctf .ctf-hint {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+body.page-ctf .ctf-hint summary {
+  padding: 0.55rem 0.85rem;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body.page-ctf .ctf-hint[open] summary {
+  color: var(--text);
+}
+
+body.page-ctf .ctf-hint p {
+  margin: 0;
+  padding: 0 0.85rem 0.7rem;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}

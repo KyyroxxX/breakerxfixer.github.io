@@ -1,714 +1,126 @@
-/**
- * Todas las misiones CTF (Season 0 + Season 1).
- * Regenerar: node scratch/build-ctf-all.js
+/*
+ * Catálogo de retos CTF.
+ *
+ * Cada reto es autocontenido: trae sus archivos en /ctf-files/<ID>/ y se
+ * resuelve en tu propio equipo o en la terminal de la web. La flag tiene
+ * siempre la forma bxf{...} y se valida en el servidor (función submit_flag
+ * de Supabase), que guarda solo su hash.
+ *
+ *   brief  enunciado completo [es, en]
+ *   hints  pistas, de menos a más explícitas [[es, en], …]
+ *
+ * Los archivos se generan con un script aparte y cada reto se ha resuelto
+ * partiendo solo de su archivo antes de publicarlo.
  */
 (function () {
-    var season0 = [
-        {
-                id: "M01",
-                titleEN: "Mission 01: Dead Drop Manifest",
-                titleES: "Mision 01: Manifiesto del Buzon Muerto",
-                descEN: "An exposed endpoint leaks the first logistics ledger. Follow the trail without auth.",
-                descES: "Un endpoint expuesto filtra el primer ledger logistico. Sigue el rastro sin autenticacion.",
-                points: 75,
-                category: "Web",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Recon",
-                        "API"
-                ],
-                assets: null
-        },
-        {
-                id: "M02",
-                titleEN: "Mission 02: Badge Replay",
-                titleES: "Mision 02: Reutilizacion de Credencial",
-                descEN: "A stale session token still unlocks operator routes. Replay it before rotation.",
-                descES: "Un token de sesion obsoleto aun abre rutas de operador. Reutilizalo antes de la rotacion.",
-                points: 75,
-                category: "Web",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Session",
-                        "Web"
-                ],
-                assets: null
-        },
-        {
-                id: "M03",
-                titleEN: "Mission 03: Header Masquerade",
-                titleES: "Mision 03: Mascara por Cabecera",
-                descEN: "The gateway trusts an internal header. Forge identity and enter the staging node.",
-                descES: "El gateway confia en una cabecera interna. Forja identidad y entra al nodo de staging.",
-                points: 100,
-                category: "Web",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Headers",
-                        "Spoofing"
-                ],
-                assets: null
-        },
-        {
-                id: "M04",
-                titleEN: "Mission 04: Clockwork SQL",
-                titleES: "Mision 04: SQL de Relojeria",
-                descEN: "Timed responses reveal blind SQL behavior. Build confidence bit by bit.",
-                descES: "Respuestas temporizadas revelan SQL ciego. Construye certeza bit a bit.",
-                points: 200,
-                category: "Web",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "SQLi",
-                        "Blind"
-                ],
-                assets: null
-        },
-        {
-                id: "M05",
-                titleEN: "Mission 05: Recursive Local File",
-                titleES: "Mision 05: Archivo Local Recursivo",
-                descEN: "Path filters are naive. Traverse the vault map and recover internal config.",
-                descES: "Los filtros de ruta son ingenuos. Recorre el mapa del vault y recupera configuracion interna.",
-                points: 200,
-                category: "Web",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Traversal",
-                        "LFI"
-                ],
-                assets: null
-        },
-        {
-                id: "M06",
-                titleEN: "Mission 06: Proxy of No Return",
-                titleES: "Mision 06: Proxy sin Retorno",
-                descEN: "An image fetcher can be coerced into server side requests. Reach forbidden metadata.",
-                descES: "Un fetcher de imagenes puede forzarse a peticiones del lado servidor. Alcanza metadatos prohibidos.",
-                points: 375,
-                category: "Web",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "SSRF",
-                        "Cloud"
-                ],
-                assets: null
-        },
-        {
-                id: "M07",
-                titleEN: "Mission 07: Null Signature Choir",
-                titleES: "Mision 07: Coro de Firma Nula",
-                descEN: "Legacy JWT verification accepts the none algorithm under fallback mode.",
-                descES: "La verificacion JWT legacy acepta el algoritmo none en modo fallback.",
-                points: 375,
-                category: "Web",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "JWT",
-                        "Auth"
-                ],
-                assets: null
-        },
-        {
-                id: "M08",
-                titleEN: "Mission 08: Night Shift Queue",
-                titleES: "Mision 08: Cola de Turno Nocturno",
-                descEN: "Race two workers against each other and force duplicate payout credits.",
-                descES: "Haz competir dos workers y fuerza creditos de pago duplicados.",
-                points: 900,
-                category: "Web",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Race",
-                        "Logic"
-                ],
-                assets: null
-        },
-        {
-                id: "M09",
-                titleEN: "Mission 09: Caesar in Static",
-                titleES: "Mision 09: Cesar entre Estatica",
-                descEN: "A low effort substitution cipher hides a dispatch key in plain text.",
-                descES: "Un cifrado por sustitucion simple oculta una clave de despacho a plena vista.",
-                points: 75,
-                category: "Crypto",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Caesar",
-                        "Classical"
-                ],
-                assets: null
-        },
-        {
-                id: "M10",
-                titleEN: "Mission 10: XOR Relay",
-                titleES: "Mision 10: Rele XOR",
-                descEN: "Recover the repeating XOR key from known protocol structure.",
-                descES: "Recupera la clave XOR repetida desde la estructura conocida del protocolo.",
-                points: 200,
-                category: "Crypto",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "XOR",
-                        "Known-Plaintext"
-                ],
-                assets: null
-        },
-        {
-                id: "M11",
-                titleEN: "Mission 11: RSA Cracked Ledger",
-                titleES: "Mision 11: Ledger RSA Roto",
-                descEN: "Small primes, big mistake. Factor n and decrypt shipment notes.",
-                descES: "Primos pequenos, error enorme. Factoriza n y descifra notas de envio.",
-                points: 375,
-                category: "Crypto",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "RSA",
-                        "Math"
-                ],
-                assets: null
-        },
-        {
-                id: "M12",
-                titleEN: "Mission 12: Padding Oracle Storm",
-                titleES: "Mision 12: Tormenta de Oraculo de Padding",
-                descEN: "CBC error leaks become an oracle. Recover the command packet one block at a time.",
-                descES: "Los errores CBC se convierten en oraculo. Recupera el paquete bloque a bloque.",
-                points: 900,
-                category: "Crypto",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "CBC",
-                        "Oracle"
-                ],
-                assets: null
-        },
-        {
-                id: "M13",
-                titleEN: "Mission 13: Stack Warmup",
-                titleES: "Mision 13: Calentamiento de Pila",
-                descEN: "Simple stack overflow with a reachable win function. Control RIP cleanly.",
-                descES: "Overflow de pila simple con funcion win alcanzable. Controla RIP de forma limpia.",
-                points: 100,
-                category: "Pwn",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "BOF"
-                ],
-                assets: null
-        },
-        {
-                id: "M14",
-                titleEN: "Mission 14: Canary Whisper",
-                titleES: "Mision 14: Susurro del Canary",
-                descEN: "Leak the canary through format confusion and return safely to shell.",
-                descES: "Filtra el canary via confusion de formato y retorna seguro a shell.",
-                points: 200,
-                category: "Pwn",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Canary",
-                        "FmtStr"
-                ],
-                assets: null
-        },
-        {
-                id: "M15",
-                titleEN: "Mission 15: GOT Eclipse",
-                titleES: "Mision 15: Eclipse de la GOT",
-                descEN: "Overwrite a GOT target and redirect execution into your payload path.",
-                descES: "Sobrescribe un objetivo GOT y redirige ejecucion a tu payload.",
-                points: 375,
-                category: "Pwn",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "GOT",
-                        "ELF"
-                ],
-                assets: null
-        },
-        {
-                id: "M16",
-                titleEN: "Mission 16: Heap Cathedral",
-                titleES: "Mision 16: Catedral del Heap",
-                descEN: "Abuse allocator metadata to pivot pointers and seize privileged flow.",
-                descES: "Abusa metadatos del allocator para pivotar punteros y tomar flujo privilegiado.",
-                points: 900,
-                category: "Pwn",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Heap",
-                        "Allocator"
-                ],
-                assets: null
-        },
-        {
-                id: "M17",
-                titleEN: "Mission 17: EXIF Breadcrumbs",
-                titleES: "Mision 17: Migas EXIF",
-                descEN: "Image metadata carries location breadcrumbs and operator initials.",
-                descES: "Los metadatos de imagen guardan migas de ubicacion e iniciales de operador.",
-                points: 75,
-                category: "Forensics",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "EXIF",
-                        "Metadata"
-                ],
-                assets: null
-        },
-        {
-                id: "M18",
-                titleEN: "Mission 18: PCAP Drift",
-                titleES: "Mision 18: Deriva en PCAP",
-                descEN: "Reassemble fragmented traffic and recover a credential fragment.",
-                descES: "Reensambla trafico fragmentado y recupera un fragmento de credencial.",
-                points: 200,
-                category: "Forensics",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "PCAP",
-                        "Traffic"
-                ],
-                assets: null
-        },
-        {
-                id: "M19",
-                titleEN: "Mission 19: Audio Ghostline",
-                titleES: "Mision 19: Linea Fantasma de Audio",
-                descEN: "A spectrogram watermark hides the extraction phrase.",
-                descES: "Una marca en espectrograma esconde la frase de extraccion.",
-                points: 375,
-                category: "Forensics",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "Audio",
-                        "Spectrogram"
-                ],
-                assets: null
-        },
-        {
-                id: "M20",
-                titleEN: "Mission 20: Time Capsule Zip",
-                titleES: "Mision 20: Zip Capsula Temporal",
-                descEN: "Recursive archive layers and timestamp clues unlock final artifact.",
-                descES: "Capas recursivas de archivo y pistas temporales desbloquean el artefacto final.",
-                points: 900,
-                category: "Forensics",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Archive",
-                        "Timeline"
-                ],
-                assets: null
-        },
-        {
-                id: "M21",
-                titleEN: "Mission 21: Handle Drift",
-                titleES: "Mision 21: Deriva del Alias",
-                descEN: "Track one alias across commit history, mirrors and profile reuse.",
-                descES: "Rastrea un alias entre commits, espejos y reutilizacion de perfiles.",
-                points: 100,
-                category: "OSINT",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Alias",
-                        "Git"
-                ],
-                assets: null
-        },
-        {
-                id: "M22",
-                titleEN: "Mission 22: Satellite Delta",
-                titleES: "Mision 22: Delta Satelital",
-                descEN: "Correlate map tiles, sun angle and shadows to geolocate the relay.",
-                descES: "Correlaciona teselas, angulo solar y sombras para geolocalizar el rele.",
-                points: 375,
-                category: "OSINT",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "Geo",
-                        "Correlation"
-                ],
-                assets: null
-        }
+    const F = '/ctf-files/';
+    const POINTS = { Easy: 50, Medium: 100, Hard: 200 };
+
+    const RAW = [
+        // ---------- Cripto ----------
+        { id: 'C01', cat: 'Crypto', diff: 'Easy', tags: ['base64'], files: ['mensaje.txt'],
+          t: ['Capas de cebolla', 'Onion layers'],
+          d: ['Un mensaje que alguien «protegió» codificándolo varias veces.', 'A message someone "protected" by encoding it several times.'],
+          brief: ['Hemos interceptado mensaje.txt. No está cifrado: está codificado, y más de una vez. Deshaz las capas hasta que aparezca la flag.', 'We intercepted mensaje.txt. It is not encrypted: it is encoded, more than once. Peel the layers until the flag shows up.'],
+          hints: [['Letras, números y a veces un = al final: es Base64.', 'Letters, digits and sometimes a trailing =: that is Base64.'], ['base64 -d deshace una capa. Repite hasta que el resultado se pueda leer.', 'base64 -d undoes one layer. Repeat until the result is readable.']] },
+        { id: 'C02', cat: 'Crypto', diff: 'Easy', tags: ['César', 'sustitución'], files: ['interceptado.txt'],
+          t: ['El turno de noche', 'The night shift'],
+          d: ['Un parte de turno cifrado con el método más viejo del mundo.', 'A shift report encrypted with the oldest method in the world.'],
+          brief: ['interceptado.txt es un parte del turno de noche. Cada letra se ha cambiado por otra que está unas posiciones más adelante en el abecedario; los números y los símbolos no se han tocado. Descífralo: la flag está dentro.', 'interceptado.txt is a night shift report. Each letter was swapped for one a few positions further in the alphabet; digits and symbols are untouched. Decrypt it: the flag is inside.'],
+          hints: [['Es un cifrado César: solo hay 25 desplazamientos posibles.', 'It is a Caesar cipher: only 25 shifts are possible.'], ['La flag empieza por bxf{. Busca en el texto tres letras seguidas de { y calcula cuánto se han movido.', 'The flag starts with bxf{. Find three letters followed by { and work out how far they moved.']] },
+        { id: 'C03', cat: 'Crypto', diff: 'Medium', tags: ['XOR', 'hex'], files: ['cifrado.hex'],
+          t: ['Un solo byte', 'A single byte'],
+          d: ['Un registro cifrado con XOR y una clave de un byte.', 'A record encrypted with XOR and a one-byte key.'],
+          brief: ['cifrado.hex contiene un texto en hexadecimal. Cada byte del original se combinó con XOR con el mismo byte secreto. Encuentra ese byte y recupera el mensaje.', 'cifrado.hex holds text in hexadecimal. Each original byte was XORed with the same secret byte. Find that byte and recover the message.'],
+          hints: [['Con una clave de un byte solo hay 256 posibilidades: pruébalas todas.', 'A one-byte key has only 256 possibilities: try them all.'], ['Quédate con el resultado que contenga bxf{.', 'Keep the result containing bxf{.']] },
+        { id: 'C04', cat: 'Crypto', diff: 'Medium', tags: ['Vigenère', 'texto conocido'], files: ['vigenere.txt'],
+          t: ['La palabra clave', 'The keyword'],
+          d: ['Un Vigenère cuya clave se delata sola.', 'A Vigenère whose key gives itself away.'],
+          brief: ['vigenere.txt está cifrado con Vigenère: solo cambian las letras, y la clave avanza una posición con cada letra. Sabes algo del texto original: en algún punto pone bxf{. Con eso puedes sacar parte de la clave y deducir el resto.', 'vigenere.txt is encrypted with Vigenère: only letters change, and the key advances one position per letter. You know something about the plaintext: somewhere it says bxf{. That reveals part of the key; deduce the rest.'],
+          hints: [['Resta a las tres letras cifradas que van antes de { las letras b, x y f: salen tres letras de la clave.', 'Subtract b, x and f from the three ciphertext letters before {: you get three key letters.'], ['La clave es una palabra de 6 letras que cualquiera que use Linux conoce.', 'The key is a 6-letter word every Linux user knows.']] },
+        { id: 'C05', cat: 'Crypto', diff: 'Hard', tags: ['RSA', 'factorización'], files: ['rsa.txt'],
+          t: ['Primos pequeños', 'Small primes'],
+          d: ['RSA de juguete: el módulo es demasiado pequeño.', 'Toy RSA: the modulus is far too small.'],
+          brief: ['rsa.txt trae una clave pública RSA (n y e) y un mensaje cifrado por bloques de 6 bytes. La seguridad de RSA depende de que nadie pueda factorizar n, y este n es diminuto. Factorízalo, calcula la clave privada y descifra los bloques en orden.', 'rsa.txt has an RSA public key (n and e) and a message encrypted in 6-byte blocks. RSA is safe only while nobody can factor n, and this n is tiny. Factor it, compute the private key and decrypt the blocks in order.'],
+          hints: [['n tiene unos 20 dígitos: se factoriza en segundos por fuerza bruta o con cualquier herramienta de factorización.', 'n has about 20 digits: it factors in seconds by brute force or with any factoring tool.'], ['Con p y q: phi = (p-1)(q-1) y d es el inverso de e módulo phi.', 'With p and q: phi = (p-1)(q-1) and d is the inverse of e modulo phi.'], ['Cada bloque descifrado es un número: pásalo a hexadecimal y de ahí a texto.', 'Each decrypted block is a number: turn it into hex and then into text.']] },
+        { id: 'C06', cat: 'Crypto', diff: 'Medium', tags: ['hash', 'diccionario'], files: ['hash.txt', 'diccionario.txt'],
+          t: ['La contraseña del operador', 'The operator\'s password'],
+          d: ['Un hash MD5 y una lista de palabras: una de ellas es la contraseña.', 'An MD5 hash and a word list: one of them is the password.'],
+          brief: ['hash.txt guarda el hash MD5 de una contraseña. No se puede invertir, pero sí comprobar: calcula el hash de cada palabra de diccionario.txt hasta que uno coincida. La flag es bxf{contraseña}.', 'hash.txt stores the MD5 hash of a password. It cannot be reversed, but it can be checked: hash each word in diccionario.txt until one matches. The flag is bxf{password}.'],
+          hints: [['Cuidado con el salto de línea: el hash es de la palabra sola.', 'Mind the newline: the hash is of the bare word.'], ['Un bucle que lea el diccionario línea a línea y compare con el hash lo resuelve.', 'A loop reading the dictionary line by line and comparing with the hash solves it.']] },
+
+        // ---------- Forense ----------
+        { id: 'F01', cat: 'Forensics', diff: 'Easy', tags: ['strings'], files: ['firmware.bin'],
+          t: ['Algo legible en el ruido', 'Something readable in the noise'],
+          d: ['Un binario lleno de basura con un texto dentro.', 'A binary full of garbage with a text inside.'],
+          brief: ['firmware.bin son 48 KB de bytes sin sentido. En medio hay una cadena de texto normal y corriente. Encuéntrala.', 'firmware.bin is 48 KB of meaningless bytes. Somewhere in the middle sits a plain text string. Find it.'],
+          hints: [['strings saca las cadenas legibles de un binario.', 'strings extracts readable strings from a binary.'], ['Filtra con grep bxf.', 'Filter with grep bxf.']] },
+        { id: 'F02', cat: 'Forensics', diff: 'Easy', tags: ['hexdump', 'gzip'], files: ['volcado.hex'],
+          t: ['Del volcado al archivo', 'From dump to file'],
+          d: ['Solo queda el volcado hexadecimal de un archivo.', 'Only the hex dump of a file is left.'],
+          brief: ['Del servidor antiguo solo se conserva volcado.hex, la salida de un volcado hexadecimal. Reconstruye el archivo original a partir de él, averigua de qué tipo es y léelo.', 'All that remains of the old server is volcado.hex, the output of a hex dump. Rebuild the original file from it, find out its type and read it.'],
+          hints: [['xxd -r convierte un volcado de xxd de nuevo en binario.', 'xxd -r turns an xxd dump back into binary.'], ['Los primeros bytes, 1f 8b, son la firma de gzip.', 'The first bytes, 1f 8b, are the gzip signature.']] },
+        { id: 'F03', cat: 'Forensics', diff: 'Medium', tags: ['formatos', 'capas'], files: ['paquete'],
+          t: ['Muñecas rusas', 'Russian dolls'],
+          d: ['Un archivo dentro de otro, dentro de otro, dentro de otro.', 'A file inside another, inside another, inside another.'],
+          brief: ['El archivo paquete no tiene extensión y no es lo que parece. Dentro hay otro archivo en otro formato, y dentro de ese, otro. Identifica cada capa y ábrela hasta llegar al fondo.', 'The file paquete has no extension and is not what it seems. Inside is another file in another format, and inside that one, another. Identify each layer and open it until you reach the bottom.'],
+          hints: [['file te dice qué es cada capa. Si no lo tienes, mira los primeros bytes.', 'file tells you what each layer is. Without it, look at the first bytes.'], ['Vas a encontrar Base64, gzip, tar y hexadecimal, alguno más de una vez.', 'You will meet Base64, gzip, tar and hex, some more than once.']] },
+        { id: 'F04', cat: 'Forensics', diff: 'Medium', tags: ['logs', 'análisis'], files: ['access.log'],
+          t: ['Lo que cuentan los registros', 'What the logs tell'],
+          d: ['Entre 2600 visitas normales, un cliente se comporta distinto.', 'Among 2600 normal visits, one client behaves differently.'],
+          brief: ['access.log es el registro de un servidor web. Casi todo es tráfico normal, pero un cliente hace unas pocas peticiones distintas a las demás, y cada una lleva un trozo de un mensaje en la dirección. Encuentra a ese cliente, junta los trozos en orden y lee el mensaje.', 'access.log is a web server log. Nearly all of it is normal traffic, but one client makes a few requests unlike the rest, each carrying a piece of a message in the address. Find that client, join the pieces in order and read the message.'],
+          hints: [['Fíjate en el programa cliente (lo último de cada línea): uno no es un navegador.', 'Look at the client program (the last thing on each line): one is not a browser.'], ['Cada una de esas peticiones lleva un parámetro con unos pocos caracteres hexadecimales.', 'Each of those requests carries a parameter with a few hex characters.'], ['Júntalos en orden de aparición y pásalos de hexadecimal a texto.', 'Join them in order of appearance and turn hex into text.']] },
+        { id: 'F05', cat: 'Forensics', diff: 'Medium', tags: ['git', 'historial'], files: ['repo.tar.gz'],
+          t: ['Git no olvida', 'Git never forgets'],
+          d: ['Alguien subió un secreto a un repositorio y luego lo «borró».', 'Someone committed a secret to a repository and then "deleted" it.'],
+          brief: ['repo.tar.gz es un repositorio git. Un commit dice «ups, quito el .env». El archivo ya no está en la carpeta, pero un repositorio guarda todo lo que alguna vez contuvo. Recupera lo que había en ese archivo.', 'repo.tar.gz is a git repository. One commit says "ups, quito el .env". The file is no longer in the folder, but a repository keeps everything it ever held. Recover what was in that file.'],
+          hints: [['git log enseña la historia.', 'git log shows the history.'], ['git log -p enseña además qué cambió en cada commit.', 'git log -p also shows what changed in each commit.']] },
+
+        // ---------- Reversing ----------
+        { id: 'R01', cat: 'Rev', diff: 'Easy', tags: ['bash', 'lectura de código'], files: ['verificador.sh'],
+          t: ['El verificador', 'The verifier'],
+          d: ['Un script que pide una clave y no enseña a las claras cómo la comprueba.', 'A script that asks for a key and does not plainly show how it checks it.'],
+          brief: ['verificador.sh pide una clave y dice si es correcta, pero su código viene codificado. No lo ejecutes a ciegas: decodifícalo, lee lo que hace de verdad y saca la clave. Esa clave es la flag.', 'verificador.sh asks for a key and says whether it is right, but its code comes encoded. Do not run it blindly: decode it, read what it really does and extract the key. That key is the flag.'],
+          hints: [['El script decodifica su propio código antes de ejecutarlo: haz tú los mismos pasos, pero imprimiendo en vez de ejecutar.', 'The script decodes its own code before running it: do the same steps yourself, but print instead of executing.'], ['Dentro hay una lista de números: cada uno es una letra con un pequeño desplazamiento, y el orden está invertido.', 'Inside is a list of numbers: each is a letter with a small offset, and the order is reversed.']] },
+        { id: 'R02', cat: 'Rev', diff: 'Medium', tags: ['javascript', 'invertir'], files: ['comprobar.js'],
+          t: ['Leer al revés', 'Reading backwards'],
+          d: ['Un comprobador que transforma tu entrada y la compara con una tabla.', 'A checker that transforms your input and compares it with a table.'],
+          brief: ['comprobar.js recibe un texto y responde Correcto o No. No guarda la flag: guarda una tabla de números y una operación que convierte cada carácter en uno de ellos. Invierte la operación para sacar el texto que da Correcto.', 'comprobar.js takes a text and answers Correcto or No. It does not store the flag: it stores a table of numbers and an operation that turns each character into one of them. Invert the operation to get the text that yields Correcto.'],
+          hints: [['Lee la condición del bucle: es una ecuación con una incógnita, el carácter.', 'Read the loop condition: it is an equation with one unknown, the character.'], ['XOR se deshace con el mismo XOR, y la suma, restando.', 'XOR undoes itself with the same XOR, and addition with subtraction.']] },
+        { id: 'R03', cat: 'Rev', diff: 'Hard', tags: ['máquina virtual', 'bytecode'], files: ['vm.js'],
+          t: ['Máquina de juguete', 'Toy machine'],
+          d: ['La comprobación está escrita en el lenguaje de una máquina inventada.', 'The check is written in the language of a made-up machine.'],
+          brief: ['vm.js es un pequeño intérprete con cinco instrucciones y un programa escrito para él. El programa comprueba tu entrada carácter a carácter. Entiende qué hace cada instrucción, sigue el programa y deduce la única entrada que lo supera.', 'vm.js is a tiny interpreter with five instructions and a program written for it. The program checks your input one character at a time. Understand each instruction, follow the program and work out the only input that passes.'],
+          hints: [['El programa repite el mismo patrón de cuatro instrucciones por cada carácter.', 'The program repeats the same four-instruction pattern per character.'], ['De cada grupo sabes el resultado esperado y las operaciones: deshazlas en orden inverso.', 'For each group you know the expected result and the operations: undo them in reverse order.']] },
+
+        // ---------- Programación ----------
+        { id: 'P01', cat: 'Programming', diff: 'Easy', tags: ['automatizar'], files: ['numeros.txt'],
+          t: ['Sumar con reglas', 'Sum with rules'],
+          d: ['Veinte mil números y una cuenta que no vas a hacer a mano.', 'Twenty thousand numbers and a sum you will not do by hand.'],
+          brief: ['numeros.txt tiene 20 000 enteros, uno por línea. Suma todos los que sean múltiplos de 7 y, al resultado, réstale la cantidad de números negativos que hay en el archivo. La flag es bxf{resultado}.', 'numeros.txt has 20,000 integers, one per line. Add up all the multiples of 7 and subtract from that the count of negative numbers in the file. The flag is bxf{result}.'],
+          hints: [['Con awk sale en una línea; con cualquier lenguaje, en cinco.', 'One line of awk; five in any language.'], ['Ojo: los negativos también pueden ser múltiplos de 7, y el 0 lo es.', 'Careful: negatives can be multiples of 7 too, and so is 0.']] },
+        { id: 'P02', cat: 'Programming', diff: 'Medium', tags: ['codificaciones', 'automatizar'], files: ['lineas.txt'],
+          t: ['Cada línea, un formato', 'One format per line'],
+          d: ['Cientos de líneas, cada una codificada de una forma distinta y desordenadas.', 'Hundreds of lines, each encoded differently and shuffled.'],
+          brief: ['Cada línea de lineas.txt empieza por el nombre de una codificación (hex, b64, rot13 o rev, que es el texto del revés) y sigue con un dato codificado así. Al decodificarlo sale una posición y un carácter, por ejemplo 0042:e. Decodifica todas las líneas, ordénalas por posición y junta los caracteres: el mensaje contiene la flag.', 'Each line of lineas.txt starts with the name of an encoding (hex, b64, rot13 or rev, meaning reversed text) followed by data encoded that way. Decoding yields a position and a character, for example 0042:e. Decode every line, sort by position and join the characters: the message contains the flag.'],
+          hints: [['Escribe una función por codificación y elige según la primera palabra de la línea.', 'Write one function per encoding and choose by the first word of the line.'], ['El carácter puede ser un espacio: no lo pierdas al partir la línea.', 'The character may be a space: do not lose it when splitting the line.']] }
     ];
-    var season1 = [
-        {
-                id: "S1M01",
-                titleEN: "Mission S1-01: Boot Sector Murmur",
-                titleES: "Mision S1-01: Murmullo de Boot Sector",
-                descEN: "A damaged disk image still boots hidden clues if inspected byte by byte.",
-                descES: "Una imagen de disco danada aun arranca pistas ocultas si se inspecciona byte a byte.",
-                points: 75,
-                category: "Rev",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Disk",
-                        "Hex"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M02",
-                titleEN: "Mission S1-02: Obfuscated Courier",
-                titleES: "Mision S1-02: Mensajero Ofuscado",
-                descEN: "A courier binary masks constants through simple arithmetic fog.",
-                descES: "Un binario mensajero enmascara constantes bajo niebla aritmetica simple.",
-                points: 200,
-                category: "Rev",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Static",
-                        "Deobfuscation"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M03",
-                titleEN: "Mission S1-03: Bytecode Mirage",
-                titleES: "Mision S1-03: Espejismo de Bytecode",
-                descEN: "Custom VM bytecode validates a key stream. Reverse opcodes and win.",
-                descES: "Un bytecode de VM valida una secuencia clave. Revierte opcodes y gana.",
-                points: 375,
-                category: "Rev",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "VM",
-                        "Opcode"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M04",
-                titleEN: "Mission S1-04: Self-Defending Loader",
-                titleES: "Mision S1-04: Loader Autodefensivo",
-                descEN: "Anti-debug and anti-tamper layers guard the final branch.",
-                descES: "Capas anti-debug y anti-tamper guardan la rama final.",
-                points: 900,
-                category: "Rev",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Anti-Debug",
-                        "Loader"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M05",
-                titleEN: "Mission S1-05: Kernel Log Echo",
-                titleES: "Mision S1-05: Eco de Log del Kernel",
-                descEN: "System logs reveal accidental credentials and host transitions.",
-                descES: "Los logs del sistema revelan credenciales accidentales y saltos de host.",
-                points: 75,
-                category: "Programming",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Parsing",
-                        "Logs"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M06",
-                titleEN: "Mission S1-06: Regex Circuit",
-                titleES: "Mision S1-06: Circuito Regex",
-                descEN: "Build a parser that extracts valid payload records from noisy streams.",
-                descES: "Construye un parser que extraiga registros validos de flujos con ruido.",
-                points: 200,
-                category: "Programming",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Regex",
-                        "Parser"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M07",
-                titleEN: "Mission S1-07: Rate-Limit Marathon",
-                titleES: "Mision S1-07: Maraton de Rate Limit",
-                descEN: "Automate token rotation to finish challenge rounds within strict windows.",
-                descES: "Automatiza la rotacion de tokens para completar rondas bajo ventanas estrictas.",
-                points: 375,
-                category: "Programming",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "Automation",
-                        "API"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M08",
-                titleEN: "Mission S1-08: Distributed Solver",
-                titleES: "Mision S1-08: Solver Distribuido",
-                descEN: "Parallel tasks and retries are required to beat the orchestrator timer.",
-                descES: "Se requieren tareas paralelas y reintentos para vencer el temporizador del orquestador.",
-                points: 900,
-                category: "Programming",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Concurrency",
-                        "Queue"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M09",
-                titleEN: "Mission S1-09: Bus Sniffer",
-                titleES: "Mision S1-09: Sniffer de Bus",
-                descEN: "Decode I2C captures and identify the command that unlocks maintenance mode.",
-                descES: "Decodifica capturas I2C e identifica el comando que desbloquea mantenimiento.",
-                points: 100,
-                category: "Hardware",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "I2C",
-                        "Bus"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M10",
-                titleEN: "Mission S1-10: SPI Relay",
-                titleES: "Mision S1-10: Rele SPI",
-                descEN: "Recovered SPI traces contain segmented firmware headers.",
-                descES: "Trazas SPI recuperadas contienen cabeceras segmentadas de firmware.",
-                points: 200,
-                category: "Hardware",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "SPI",
-                        "Firmware"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M11",
-                titleEN: "Mission S1-11: UART Nightwatch",
-                titleES: "Mision S1-11: Guardia Nocturna UART",
-                descEN: "A serial console challenge leaks privileged mode through timing.",
-                descES: "Un reto de consola serial filtra modo privilegiado por temporizacion.",
-                points: 375,
-                category: "Hardware",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "UART",
-                        "Timing"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M12",
-                titleEN: "Mission S1-12: FPGA Smoke",
-                titleES: "Mision S1-12: Humo en FPGA",
-                descEN: "Gate level netlists reveal a hidden check path in custom logic.",
-                descES: "Netlists a nivel compuerta revelan una ruta oculta de verificacion.",
-                points: 900,
-                category: "Hardware",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "FPGA",
-                        "Logic"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M13",
-                titleEN: "Mission S1-13: Archive of Ghost Accounts",
-                titleES: "Mision S1-13: Archivo de Cuentas Fantasma",
-                descEN: "Cross-link public profiles and forgotten mirrors to tie identities.",
-                descES: "Cruza perfiles publicos y espejos olvidados para unir identidades.",
-                points: 75,
-                category: "OSINT",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Profiles",
-                        "Correlation"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M14",
-                titleEN: "Mission S1-14: Transit Camera Triangulation",
-                titleES: "Mision S1-14: Triangulacion de Camaras",
-                descEN: "Triangulate route timestamps from open transport feeds.",
-                descES: "Triangula marcas temporales de ruta usando feeds abiertos de transporte.",
-                points: 200,
-                category: "OSINT",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Transport",
-                        "Timeline"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M15",
-                titleEN: "Mission S1-15: Cloud Breadcrumbs",
-                titleES: "Mision S1-15: Migas en la Nube",
-                descEN: "Public bucket metadata and commit leaks converge into one key artifact.",
-                descES: "Metadatos de bucket publico y fugas en commits convergen en un artefacto clave.",
-                points: 375,
-                category: "OSINT",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "Cloud",
-                        "Leaks"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M16",
-                titleEN: "Mission S1-16: Phantom Persona Engine",
-                titleES: "Mision S1-16: Motor de Persona Fantasma",
-                descEN: "Build an attribution graph from scattered traces and dead links.",
-                descES: "Construye un grafo de atribucion desde trazas dispersas y enlaces muertos.",
-                points: 900,
-                category: "OSINT",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Attribution",
-                        "Graph"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M17",
-                titleEN: "Mission S1-17: Honey Endpoint",
-                titleES: "Mision S1-17: Endpoint Trampa",
-                descEN: "A fake service fingerprints your payload style. Blend in to proceed.",
-                descES: "Un servicio falso perfila tu estilo de payload. Camuflate para avanzar.",
-                points: 100,
-                category: "Web",
-                difficulty: "Easy",
-                diffClass: "diff-easy",
-                tags: [
-                        "Recon",
-                        "Fingerprint"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M18",
-                titleEN: "Mission S1-18: Cookie Confession",
-                titleES: "Mision S1-18: Confesion en Cookie",
-                descEN: "Session cookies expose role claims after weak encoding.",
-                descES: "Las cookies de sesion exponen claims de rol por codificacion debil.",
-                points: 200,
-                category: "Web",
-                difficulty: "Medium",
-                diffClass: "diff-medium",
-                tags: [
-                        "Cookie",
-                        "Auth"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M19",
-                titleEN: "Mission S1-19: Templating Rift",
-                titleES: "Mision S1-19: Grieta de Plantillas",
-                descEN: "Server side template rendering leaks internals under crafted expressions.",
-                descES: "El render de plantillas del servidor filtra internos con expresiones preparadas.",
-                points: 375,
-                category: "Web",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "SSTI",
-                        "Template"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M20",
-                titleEN: "Mission S1-20: Multi-Stage Pivot",
-                titleES: "Mision S1-20: Pivot Multietapa",
-                descEN: "Chain auth confusion, SSRF and cache poisoning into final takeover.",
-                descES: "Encadena confusion de auth, SSRF y poisoning de cache hasta la toma final.",
-                points: 900,
-                category: "Web",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Chain",
-                        "Pivot"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M21",
-                titleEN: "Mission S1-21: Last Handshake",
-                titleES: "Mision S1-21: Ultimo Handshake",
-                descEN: "Recover a sabotaged TLS transcript and identify the rogue cert path.",
-                descES: "Recupera un transcript TLS saboteado e identifica la ruta de certificado rogue.",
-                points: 375,
-                category: "Forensics",
-                difficulty: "Hard",
-                diffClass: "diff-hard",
-                tags: [
-                        "TLS",
-                        "Network"
-                ],
-                assets: null
-        },
-        {
-                id: "S1M22",
-                titleEN: "Mission S1-22: Dawn of the Grid",
-                titleES: "Mision S1-22: Amanecer de la Red",
-                descEN: "Final raid: correlate all channels and deliver the shutdown phrase.",
-                descES: "Incursion final: correlaciona todos los canales y entrega la frase de cierre.",
-                points: 1000,
-                category: "Programming",
-                difficulty: "Insane",
-                diffClass: "diff-insane",
-                tags: [
-                        "Finale",
-                        "Orchestration"
-                ],
-                assets: null
-        }
-    ];
-    window.BXF_CTF_ALL_CHALLENGES = season0.concat(season1);
+
+    window.BXF_CTF_ALL_CHALLENGES = RAW.map((c) => ({
+        id: c.id,
+        titleES: c.t[0],
+        titleEN: c.t[1],
+        descES: c.d[0],
+        descEN: c.d[1],
+        briefES: c.brief[0],
+        briefEN: c.brief[1],
+        hintsES: c.hints.map((h) => h[0]),
+        hintsEN: c.hints.map((h) => h[1]),
+        points: POINTS[c.diff],
+        category: c.cat,
+        difficulty: c.diff,
+        diffClass: 'diff-' + c.diff.toLowerCase(),
+        tags: c.tags,
+        assets: c.files.map((name) => ({ name, path: F + c.id + '/' + name }))
+    }));
 })();

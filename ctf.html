@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Retos CTF — Breaker x Fixer</title>
-    <meta name="description" content="44 retos CTF de web, pwn, cripto, forense, reversing, OSINT, hardware y programación. Filtra por categoría y dificultad y valida tus flags.">
+    <meta name="description" content="16 retos CTF de cripto, forense, reversing y programación, cada uno con sus archivos. Filtra por categoría y dificultad y valida tus flags.">
     <link rel="canonical" href="https://breakerxfixer.online/ctf.html">
     <meta property="og:title" content="Retos CTF — Breaker x Fixer">
-    <meta property="og:description" content="44 retos de ocho categorías, de fácil a insane, con validación de flags y puntos.">
+    <meta property="og:description" content="16 retos con sus archivos, de fácil a difícil, con validación de flags y puntos.">
     <meta property="og:url" content="https://breakerxfixer.online/ctf.html">
     <!-- bxf:head -->
     <meta name="theme-color" content="#0e0d14">
@@ -27,15 +27,15 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=4.8.0">
+    <link rel="stylesheet" href="/css/skin.css?v=4.9.0">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/main.js?v=3.4.0" defer></script>
     <script src="/social.js?v=3.3.1" defer></script>
     <script src="/tutorial.js?v=3.0.0" defer></script>
     <!-- /bxf:head -->
     <link rel="stylesheet" href="/css/pages/ctf.css?v=3.0.0">
-    <script src="/js/bxf-ctf-all-challenges.js?v=3.0.0" defer></script>
-    <script src="/js/ctf-html-hub.js?v=3.5.0" defer></script>
+    <script src="/js/bxf-ctf-all-challenges.js?v=4.0.0" defer></script>
+    <script src="/js/ctf-html-hub.js?v=4.0.0" defer></script>
 </head>
 
 <body class="page-ctf">
@@ -97,13 +97,13 @@
                 <p class="eyebrow" data-en="breaker · ctf" data-es="breaker · ctf">breaker · ctf</p>
                 <h1 id="ctf-hero-title" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</h1>
                 <p class="page-head__lead"
-                    data-en="Find the flag, submit it and score. Every challenge has its own story, a clear goal and a starter guide if you get stuck."
-                    data-es="Encuentra la flag, envíala y suma puntos. Cada reto tiene su historia, un objetivo claro y una guía de arranque por si te atascas.">
-                    Encuentra la flag, envíala y suma puntos. Cada reto tiene su historia, un objetivo claro y una guía de arranque por si te atascas.</p>
+                    data-en="Find the flag, submit it and score. Every challenge comes with its files, a clear goal and hints you can unfold if you get stuck."
+                    data-es="Encuentra la flag, envíala y suma puntos. Cada reto trae sus archivos, un objetivo claro y pistas que puedes desplegar si te atascas.">
+                    Encuentra la flag, envíala y suma puntos. Cada reto trae sus archivos, un objetivo claro y pistas que puedes desplegar si te atascas.</p>
                 <p class="page-head__meta">
-                    <span><b>44</b> <span data-en="challenges" data-es="retos">retos</span></span>
-                    <span><b>8</b> <span data-en="categories" data-es="categorías">categorías</span></span>
-                    <span><b>4</b> <span data-en="difficulty levels" data-es="niveles de dificultad">niveles de dificultad</span></span>
+                    <span><b>16</b> <span data-en="challenges" data-es="retos">retos</span></span>
+                    <span><b>4</b> <span data-en="categories" data-es="categorías">categorías</span></span>
+                    <span><b>3</b> <span data-en="difficulty levels" data-es="niveles de dificultad">niveles de dificultad</span></span>
                 </p>
             </div>
         </header>
@@ -118,16 +118,12 @@
                     <ol class="ctf-primer__steps">
                         <li><b data-en="Pick a challenge" data-es="Elige un reto">Elige un reto</b><span data-en="Start with the Easy ones." data-es="Empieza por los de dificultad Easy.">Empieza por los de dificultad Easy.</span></li>
                         <li><b data-en="Read and explore" data-es="Lee y explora">Lee y explora</b><span data-en="The description and the files are the clues." data-es="La descripción y los archivos son las pistas.">La descripción y los archivos son las pistas.</span></li>
-                        <li><b data-en="Exploit or solve" data-es="Explota o resuelve">Explota o resuelve</b><span data-en="With your own tools or the site's terminal." data-es="Con tus herramientas o con la terminal de la web.">Con tus herramientas o con la terminal de la web.</span></li>
+                        <li><b data-en="Solve it" data-es="Resuélvelo">Resuélvelo</b><span data-en="With your own tools or the site's terminal." data-es="Con tus herramientas o con la terminal de la web.">Con tus herramientas o con la terminal de la web.</span></li>
                         <li><b data-en="Submit the flag" data-es="Envía la flag">Envía la flag</b><span data-en="Format: &lt;code&gt;bxf{...}&lt;/code&gt;" data-es="Formato: &lt;code&gt;bxf{...}&lt;/code&gt;">Formato: <code>bxf{...}</code></span></li>
                     </ol>
                 </div>
             </details>
 
-            <p class="note is-breaker ctf-target api-target-info">
-                <span data-en="Target API for the web challenges:" data-es="API objetivo de los retos web:">API objetivo de los retos web:</span>
-                <code id="api-base-url">https://breakerxfixer-api.onrender.com/api/v1</code>
-            </p>
 
             <div class="ctf-dashboard" id="ctf-hub">
                 <aside class="ctf-dashboard__aside" aria-label="Filtros" data-en-label="Filters" data-es-label="Filtros">
@@ -160,7 +156,6 @@
                             <button type="button" class="ctf-pill ctf-diff-btn" data-diff="easy">Easy</button>
                             <button type="button" class="ctf-pill ctf-diff-btn" data-diff="medium">Medium</button>
                             <button type="button" class="ctf-pill ctf-diff-btn" data-diff="hard">Hard</button>
-                            <button type="button" class="ctf-pill ctf-diff-btn" data-diff="insane">Insane</button>
                         </div>
                     </section>
 
