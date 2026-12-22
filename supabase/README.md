@@ -9,7 +9,7 @@ proyecto real.** Pruébalo primero en un concurso de prueba.
 
 ## Qué hace
 
-1. El editor del concurso (`js/contest-ide.js`) registra eventos con la RPC
+1. La sala del reto (`js/contest-room.js`) registra eventos con la RPC
    `log_contest_activity`: abrir el reto, pegar texto (solo el tamaño, no el
    contenido), cambiar de pestaña, probar y enviar. Al probar y al enviar
    guarda además una copia del script.

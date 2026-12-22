@@ -254,14 +254,14 @@
             </aside>
             <div class="ite-practice-column" id="ite-practice-column">
                 <p class="terminal-os-notice" role="note"
-                    data-en="We recommend using your own operating system (e.g. Linux in a VM or dual boot) for real practice. This in-browser BXF terminal is a sandbox with limitations."
-                    data-es="Recomendamos usar tu propio sistema operativo (p. ej. Linux en una VM o dual boot) para practicar de verdad. Esta terminal BXF en el navegador es un sandbox con limitaciones.">
-                    We recommend using your own operating system (e.g. Linux in a VM or dual boot) for real practice. This in-browser BXF terminal is a sandbox with limitations.
+                    data-en="We recommend using your own operating system (e.g. Linux in a VM or dual boot) for real practice. The terminal below is a real Linux with Bash running in your browser: small, but what you learn here works the same there."
+                    data-es="Recomendamos usar tu propio sistema operativo (p. ej. Linux en una VM o dual boot) para practicar de verdad. La terminal de abajo es un Linux real con Bash dentro del navegador: pequeño, pero lo que aprendas aquí funciona igual allí.">
+                    We recommend using your own operating system (e.g. Linux in a VM or dual boot) for real practice. The terminal below is a real Linux with Bash running in your browser: small, but what you learn here works the same there.
                 </p>
                 <div id="bash-learn-panel" class="bash-learn-panel" hidden>
                     <div class="bash-learn-panel__intro">
                         <h3 class="bash-learn-panel__title" data-en="Script editor" data-es="Editor de scripts">Script editor</h3>
-                        <p class="bash-learn-panel__lead" data-en="Write your solution from scratch. Submit injects it into the BXF sandbox and runs the same validator as the full terminal — pass or fail, no false positives." data-es="Escribe tu solución desde cero. Al enviar se inyecta en el sandbox BXF y se usa el mismo validador que la terminal completa: si cumples el objetivo, correcto; si no, no.">Write your solution from scratch. Submit injects it into the BXF sandbox and runs the same validator as the full terminal — pass or fail, no false positives.</p>
+                        <p class="bash-learn-panel__lead" data-en="Write your solution from scratch. On submit it runs on the real Linux below and is checked automatically: the expected result, plus what the exercise requires your code to use." data-es="Escribe tu solución desde cero. Al enviar se ejecuta en el Linux real de abajo y se comprueba sola: el resultado esperado y lo que el ejercicio exige que uses en el código.">Escribe tu solución desde cero. Al enviar se ejecuta en el Linux real de abajo y se comprueba sola: el resultado esperado y lo que el ejercicio exige que uses en el código.</p>
                     </div>
                     <label for="bash-script-editor" class="bash-editor-label"><span data-en="Workspace" data-es="Entorno">Workspace</span> <span class="bash-editor-cwd">~/ctf</span></label>
                     <textarea id="bash-script-editor" class="bash-script-editor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="#!/bin/bash&#10;"></textarea>
@@ -887,7 +887,7 @@
             // Load terminal
             const iframe = document.getElementById('terminal-iframe');
             const lessonId = learnLessonMap[id] || id;
-            let terminalUrl = `/sandbox.html?mode=embed&lesson=${lessonId}&v=2.6.58`;
+            let terminalUrl = `/learn-terminal.html?lesson=${lessonId}&v=3.3.1`;
             const overlay = document.getElementById('ite-overlay');
             overlay.setAttribute('data-mod-id', lessonId);
             overlay.setAttribute('data-current-path', path);
@@ -926,7 +926,13 @@
                 practiceCol.classList.toggle('ite-practice-column--linux', path === 'linux');
             }
 
-            iframe.src = terminalUrl;
+            // La máquina ya arrancada se reutiliza al cambiar de lección; solo se carga de cero la primera vez.
+            let reused = false;
+            try {
+                reused = iframe.contentWindow.location.pathname === '/learn-terminal.html';
+            } catch (_) { reused = false; }
+            if (reused) iframe.contentWindow.postMessage({ type: 'SET_LESSON', lesson: lessonId }, window.location.origin);
+            else iframe.src = terminalUrl;
             updateIteLessonNav(path, id);
 
             // Load scratchpad from localStorage

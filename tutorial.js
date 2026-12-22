@@ -98,7 +98,7 @@
 
     const tourForPath = (pathname) => {
         const p = (pathname || '/').toLowerCase();
-        if (p.includes('sandbox.html')) return null; // entorno incrustado de Learn y concursos
+        if (p.includes('learn-terminal.html')) return null; // terminal incrustada de Learn
         if (p.includes('terminal.html')) return 'terminal';
         if (p.includes('contest')) return null; // concursos tiene su propia guía (js/contests.js)
         if (p.includes('leaderboard.html')) return 'leaderboard';

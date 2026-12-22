@@ -224,6 +224,8 @@
                 // Bash se descarga en paralelo con el arranque del núcleo.
                 const bashBytes = fetchBytes(V86_DIR + 'bash-static.bin');
                 bashBytes.catch(() => {});
+                const profileBytes = fetchBytes(V86_DIR + 'profile.sh');
+                profileBytes.catch(() => {});
 
                 const firstPrompt = waitFor('~% ', 90000);
                 emulator = new window.V86({
@@ -252,6 +254,7 @@
                 await firstPrompt;
                 opts.onProgress(86, 'shell');
                 await emulator.create_file('/.bxf_bash', await bashBytes);
+                await emulator.create_file('/.bxf_profile', await profileBytes);
 
                 measure();
                 const ready = waitFor(READY_MARK, 30000);
@@ -261,7 +264,7 @@
                 );
                 await sleep(400);
                 emulator.serial0_send(
-                    " export PS1='" + PROMPT + "' HISTCONTROL=ignoreboth; alias ll='ls -la'; " +
+                    " export PS1='" + PROMPT + "' HISTCONTROL=ignoreboth; . /mnt/.bxf_profile; rm -f /mnt/.bxf_profile; " +
                     'stty cols ' + vm.cols + ' rows ' + vm.rows + " 2>/dev/null; echo '__BXF_'READY'__'\n"
                 );
                 await ready;

@@ -17,7 +17,7 @@ Llevar el pulso de tu práctica en seguridad en un solo sitio: **romper** retos 
 ## Para quién es
 
 - **Quien entrena CTF:** grid unificado, temporadas, flags `bxf{...}`, concursos con envío desde la terminal.
-- **Quien quiere base sólida en Linux y Bash:** rutas Learn con lecciones, objetivos claros y validación en sandbox.
+- **Quien quiere base sólida en Linux y Bash:** rutas Learn con lecciones, objetivos claros y comprobación automática sobre un Linux real.
 - **Quien documenta y comparte:** writeups técnicos (a menudo desbloqueados tras completar el solve en la plataforma).
 - **Quien compite o enseña en clase:** rankings globales, separación Red/Blue, eventos tipo repaso y paneles de concurso.
 - **Quien cuida la privacidad:** cuentas seudónimas, sin PII obligatorio; política explícita en [Privacidad](https://breakerxfixer.online/privacy.html).
@@ -36,11 +36,11 @@ Tablero de misiones con búsqueda y filtros por categoría y dificultad. Retos c
 
 ### Learn OS — Track Fixer
 
-Catálogo de lecciones **Linux** y **Bash** por niveles. Cada módulo abre un entorno integrado: instrucciones, terminal embebida y editor de scripts. Al enviar, el sandbox ejecuta tu solución y aplica el mismo validador que en la terminal completa.
+Catálogo de lecciones **Linux** y **Bash** por niveles. Cada módulo abre un entorno integrado: instrucciones, terminal embebida y editor de scripts. Al enviar, la máquina ejecuta tu solución y aplica el mismo validador que en la terminal completa.
 
 ### BXF Terminal
 
-Shell en el navegador (estilo Arch + xterm): sistema de archivos virtual persistente, `curl`, codificación/decodificación, hashes, Python ligero, editores `nano`/`nvim` simulados y comandos de pentest “teatralizados” donde el sandbox lo limita. Modo **embed** para Learn; modo **concurso** con editor lateral y `contest_submit`.
+Un Linux real dentro del navegador (emulador v86 + BusyBox + Bash 5.2): arranca en unos segundos, no necesita servidor y todo lo que escribes se ejecuta de verdad. Es la misma máquina que usan las lecciones de Learn (con comprobación automática del objetivo y de lo que el ejercicio exige usar) y la sala de retos de los concursos (donde un juez con Claude valida cada envío).
 
 ### Leaderboard
 
@@ -99,7 +99,9 @@ y abre `http://localhost:8090`. El servidor reenvía `/__supabase/` al proyecto 
 | `main.js` | Idioma, sesión, panel de cuenta, ranking y perfiles |
 | `js/` | CTF, concursos, writeups de la comunidad, administración, terminal animada de la portada y editor del modo concurso |
 | `terminal.html`, `assets/v86/` | La terminal: un Linux real en el navegador con el emulador v86 (`js/terminal-vm.js`) |
-| `sandbox.html` | Entorno simulado que usan Learn y los concursos para comprobar las soluciones. No es la terminal pública |
+| `learn-terminal.html`, `js/learn-terminal.js`, `js/learn-lessons.js` | La terminal de cada lección de Learn y lo que comprueba: resultado esperado y comandos o construcciones obligatorias |
+| `reto.html`, `js/contest-room.js` | Sala de un reto de concurso: editor, Linux real para probar y envío al juez |
+| `assets/v86/profile.sh` | Perfil de la shell: órdenes que la imagen mínima no trae (`file`, `tar -z`, `ss`, `timeout`…) |
 | `_writeups/`, `_layouts/` | Writeups en Markdown y su plantilla (Jekyll) |
 | `supabase/` | Migración y Edge Function de la revisión de integridad de concursos. No se publica |
 
