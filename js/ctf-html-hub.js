@@ -98,7 +98,7 @@
                     'beforeend',
                     '<div class="ctf-modal-overlay" id="ctf-challenge-modal" hidden>' +
                         '<div class="ctf-modal">' +
-                            '<button type="button" class="ctf-modal-close" id="ctf-modal-close" aria-label="Cerrar">×</button>' +
+                            '<button type="button" class="ctf-modal-close" id="ctf-modal-close" aria-label="Cerrar" data-en-label="Close" data-es-label="Cerrar">×</button>' +
                             '<div class="ctf-modal-head">' +
                                 '<span class="ctf-modal-id" id="ctf-modal-id"></span>' +
                                 '<h3 id="ctf-modal-title"></h3>' +
@@ -127,6 +127,9 @@
                     if (!overlay) return;
                     overlay.hidden = true;
                     overlay.style.display = 'none';
+                    // El foco vuelve al botón que abrió la ficha (teclado y lectores de pantalla).
+                    if (window.__ctfModalOpener && document.contains(window.__ctfModalOpener)) window.__ctfModalOpener.focus();
+                    window.__ctfModalOpener = null;
                 };
                 if (close) {
                     close.addEventListener('click', function (e) {
@@ -142,6 +145,14 @@
                 }
                 document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape' && overlay && !overlay.hidden) closeModal();
+                    // Tab no se sale de la ficha mientras está abierta.
+                    if (e.key === 'Tab' && overlay && !overlay.hidden) {
+                        const f = [...overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), summary')].filter(function (el) { return el.offsetParent; });
+                        if (!f.length) return;
+                        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+                        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+                        else if (!overlay.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+                    }
                 });
                 const validateBtn = document.getElementById('ctf-modal-validate-btn');
                 if (validateBtn) {
@@ -269,8 +280,11 @@
 
                 document.getElementById('ctf-modal-flag-input').value = '';
                 syncModalSolveState(m.id, lang);
+                if (overlay.hidden !== false && !overlay.contains(document.activeElement)) window.__ctfModalOpener = document.activeElement;
                 overlay.hidden = false;
                 overlay.style.display = 'flex';
+                var closeBtn = document.getElementById('ctf-modal-close');
+                if (closeBtn) closeBtn.focus({ preventScroll: true });
                 if (window.refreshBxfI18n) window.refreshBxfI18n();
             }
 

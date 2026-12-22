@@ -49,6 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.querySelectorAll('[data-en-label][data-es-label]').forEach(el => {
             el.setAttribute('aria-label', el.getAttribute(`data-${lang}-label`));
+            // Si además lleva title (el texto que sale al pasar el ratón), va en el mismo idioma.
+            if (el.hasAttribute('title')) el.setAttribute('title', el.getAttribute(`data-${lang}-label`));
         });
 
         if (window._tutEngine) window._tutEngine.lang = lang;

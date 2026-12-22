@@ -9,6 +9,8 @@
     <!-- bxf:head -->
     <meta name="theme-color" content="#0e0d14">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- Política de contenido: solo se cargan scripts, estilos y conexiones de los orígenes que usa la web. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qkeiajxyynvpybctxxuv.supabase.co wss://qkeiajxyynvpybctxxuv.supabase.co https://breakerxfixer-api.onrender.com; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta property="og:site_name" content="Breaker x Fixer">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
@@ -24,9 +26,9 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=6.1.3">
+    <link rel="stylesheet" href="/css/skin.css?v=6.1.4">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
-    <script src="/main.js?v=3.5.4" defer></script>
+    <script src="/main.js?v=3.5.5" defer></script>
     <script src="/js/terminal-bg.js?v=1.1.0" defer></script>
     <script src="/js/prefs-sync.js?v=1.1.0" defer></script>
     <script src="/js/ciberruta.js?v=1.1.0" defer></script>
@@ -121,9 +123,9 @@
           <h2 data-en="Seasons" data-es="Temporadas">Temporadas</h2>
           <p class="admin-pane-hint" data-en="Create or edit seasons. Challenges and contests reference a season ID." data-es="Crea o edita temporadas. Los retos CTF y concursos usan el ID de temporada.">Crea o edita temporadas. Los retos CTF y concursos usan el ID de temporada.</p>
           <form id="admin-season-form" class="admin-form">
-            <input type="number" id="season-id" placeholder="ID (vacío = nueva)" min="0" data-en-placeholder="ID (empty = new)" data-es-placeholder="ID (vacío = nueva)">
-            <input type="text" id="season-name" placeholder="Nombre" required>
-            <input type="text" id="season-description" placeholder="Descripción" class="admin-form-span-2">
+            <input type="number" id="season-id" placeholder="ID (vacío = nueva)" aria-label="ID (vacío = nueva)" min="0" data-en-placeholder="ID (empty = new)" data-es-placeholder="ID (vacío = nueva)">
+            <input type="text" id="season-name" placeholder="Nombre" aria-label="Nombre" required>
+            <input type="text" id="season-description" placeholder="Descripción" aria-label="Descripción" class="admin-form-span-2">
             <label class="admin-inline admin-form-span-2"><input type="checkbox" id="season-active"> <span data-en="Active season" data-es="Temporada activa">Temporada activa</span></label>
             <div class="admin-form-actions admin-form-span-2">
               <button type="submit" data-en="Save season" data-es="Guardar temporada">Guardar temporada</button>
@@ -138,37 +140,37 @@
           <h2 data-en="Global CTF challenges" data-es="Retos CTF globales">Retos CTF globales</h2>
           <p class="admin-pane-hint" data-en="Create or update by challenge ID. Choose how the player validates the mission (flag on web, terminal, or bash checker). Flag field stores a bcrypt hash when set." data-es="Crea o actualiza por ID de reto. Elige el ámbito (hacking/Linux/bash) y cómo se valida (flag en web, terminal o corrector bash). La flag opcional guarda el hash.">Crea o actualiza por ID de reto. Elige el ámbito (hacking/Linux/bash) y cómo se valida (flag en web, terminal o corrector bash). La flag opcional guarda el hash.</p>
           <form id="admin-ctf-form" class="admin-form">
-            <input type="text" id="ctf-id" placeholder="ID reto (ej: M99)" required>
-            <input type="text" id="ctf-title" placeholder="Título" required>
+            <input type="text" id="ctf-id" placeholder="ID reto (ej: M99)" aria-label="ID reto (ej: M99)" required>
+            <input type="text" id="ctf-title" placeholder="Título" aria-label="Título" required>
             <label class="admin-field-label admin-form-span-2" for="ctf-content-focus" data-en="Mission context (what it teaches)" data-es="Ámbito del reto (qué tipo de práctica es)">Ámbito del reto (qué tipo de práctica es)</label>
-            <select id="ctf-content-focus" class="admin-form-span-2" title="Ámbito">
+            <select id="ctf-content-focus" class="admin-form-span-2" title="Ámbito" aria-label="Ámbito">
               <option value="hacking" data-en="Hacking / CTF (web, pwn, crypto…)" data-es="Hacking / CTF (web, pwn, crypto…)">Hacking / CTF (web, pwn, crypto…)</option>
               <option value="linux" data-en="Linux / sysadmin" data-es="Linux / administración de sistemas">Linux / administración de sistemas</option>
               <option value="bash" data-en="Bash / scripting" data-es="Bash / scripting">Bash / scripting</option>
             </select>
             <label class="admin-field-label admin-form-span-2" for="ctf-solve-mode" data-en="How it is validated" data-es="Cómo se valida la solución">Cómo se valida la solución</label>
-            <select id="ctf-solve-mode" class="admin-form-span-2" title="Validación">
+            <select id="ctf-solve-mode" class="admin-form-span-2" title="Validación" aria-label="Validación">
               <option value="flag" data-en="Flag on this website (submit bxf{…} below)" data-es="Flag en esta web (envío bxf{…} abajo)">Flag en esta web (envío bxf{…} abajo)</option>
               <option value="terminal" data-en="Terminal / SSH / external platform (not validated here)" data-es="Terminal / SSH / plataforma externa (no se valida en la web)">Terminal / SSH / plataforma externa (no se valida en la web)</option>
               <option value="bash_checker" data-en="Bash checker / autograder (external)" data-es="Corrector bash / autograder (externo)">Corrector bash / autograder (externo)</option>
             </select>
-            <input type="text" id="ctf-category" placeholder="Categoría técnica (p. ej. Web, Forensics)" value="Web">
-            <select id="ctf-difficulty">
+            <input type="text" id="ctf-category" placeholder="Categoría técnica (p. ej. Web, Forensics)" aria-label="Categoría técnica (p. ej. Web, Forensics)" value="Web">
+            <select id="ctf-difficulty" aria-label="Dificultad">
               <option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option>
             </select>
-            <input type="number" id="ctf-points" placeholder="Puntos" min="1" value="100">
-            <select id="ctf-season-id" title="Temporada / Season"></select>
-            <textarea id="ctf-desc-en" placeholder="Descripción EN" class="admin-form-span-2"></textarea>
-            <textarea id="ctf-desc-es" placeholder="Descripción ES" class="admin-form-span-2"></textarea>
+            <input type="number" id="ctf-points" placeholder="Puntos" aria-label="Puntos" min="1" value="100">
+            <select id="ctf-season-id" title="Temporada / Season" aria-label="Temporada / Season"></select>
+            <textarea id="ctf-desc-en" placeholder="Descripción EN" aria-label="Descripción EN" class="admin-form-span-2"></textarea>
+            <textarea id="ctf-desc-es" placeholder="Descripción ES" aria-label="Descripción ES" class="admin-form-span-2"></textarea>
             <label class="admin-field-label admin-form-span-2" for="ctf-flag" data-en="Flag text (optional; stored as hash — only for “Flag on this website”)" data-es="Texto de flag (opcional; se guarda como hash — solo si validación = flag en web)">Texto de flag (opcional; se guarda como hash — solo si validación = flag en web)</label>
-            <input type="text" id="ctf-flag" placeholder="bxf{…}" class="admin-form-span-2" autocomplete="off">
+            <input type="text" id="ctf-flag" placeholder="bxf{…}" aria-label="bxf{…}" class="admin-form-span-2" autocomplete="off">
             <div class="admin-form-actions admin-form-span-2">
               <button type="submit" data-en="Save challenge" data-es="Guardar reto">Guardar reto</button>
               <button type="button" class="admin-btn-secondary" id="admin-ctf-clear" data-en="Clear form" data-es="Limpiar formulario">Limpiar formulario</button>
             </div>
           </form>
           <div class="admin-toolbar">
-            <input type="search" id="admin-ctf-filter" class="admin-filter-input" placeholder="Filtrar por ID, título, categoría…" autocomplete="off" data-en-placeholder="Filter by id, title, category…" data-es-placeholder="Filtrar por ID, título, categoría…">
+            <input type="search" id="admin-ctf-filter" class="admin-filter-input" placeholder="Filtrar por ID, título, categoría…" aria-label="Filtrar por ID, título, categoría…" autocomplete="off" data-en-placeholder="Filter by id, title, category…" data-es-placeholder="Filtrar por ID, título, categoría…">
           </div>
           <h3 class="admin-subtitle" data-en="Challenges" data-es="Retos">Retos</h3>
           <div id="admin-ctf-list" class="admin-list"></div>
@@ -180,26 +182,26 @@
           <p class="admin-pane-hint" style="margin: -6px 0 8px;" data-en="Status: draft = not listed; scheduled/active = visible; closed = no new solves; archived = read-only list." data-es="Estado: draft = borrador (no listado); scheduled/active = visible; closed = sin envíos nuevos; archived = histórico.">Estado: <strong>draft</strong> = borrador (no listado); <strong>scheduled</strong> / <strong>active</strong> = visible; <strong>closed</strong> = sin envíos nuevos; <strong>archived</strong> = histórico.</p>
           <form id="admin-contest-form" class="admin-form">
             <label class="admin-field-label admin-form-span-2" for="contest-id" data-en="Contest ID (empty = new UUID)" data-es="ID del concurso (vacío = se genera uno nuevo)">ID del concurso (vacío = se genera uno nuevo)</label>
-            <input type="text" id="contest-id" placeholder="UUID o vacío para nuevo" class="admin-form-span-2" autocomplete="off">
+            <input type="text" id="contest-id" placeholder="UUID o vacío para nuevo" aria-label="UUID o vacío para nuevo" class="admin-form-span-2" autocomplete="off">
             <label class="admin-field-label" for="contest-season-id" data-en="Season (optional)" data-es="Temporada (opcional)">Temporada (opcional)</label>
             <label class="admin-field-label" for="contest-slug" data-en="URL slug (lowercase, no spaces)" data-es="Slug URL (minúsculas, sin espacios)">Slug URL (minúsculas, sin espacios)</label>
-            <select id="contest-season-id" title="Temporada (opcional)"></select>
-            <input type="text" id="contest-slug" placeholder="mi-concurso-2026" required inputmode="text">
+            <select id="contest-season-id" title="Temporada (opcional)" aria-label="Temporada (opcional)"></select>
+            <input type="text" id="contest-slug" placeholder="mi-concurso-2026" aria-label="mi-concurso-2026" required inputmode="text">
             <label class="admin-field-label admin-form-span-2" for="contest-title" data-en="Public title" data-es="Título público">Título público</label>
-            <input type="text" id="contest-title" placeholder="Título visible" required class="admin-form-span-2">
-            <textarea id="contest-description" placeholder="Descripción para participantes" class="admin-form-span-2"></textarea>
+            <input type="text" id="contest-title" placeholder="Título visible" aria-label="Título visible" required class="admin-form-span-2">
+            <textarea id="contest-description" placeholder="Descripción para participantes" aria-label="Descripción para participantes" class="admin-form-span-2"></textarea>
             <label class="admin-field-label" for="contest-mode" data-en="Participation mode" data-es="Modo de participación">Modo de participación</label>
             <label class="admin-field-label" for="contest-status" data-en="Visibility / lifecycle" data-es="Visibilidad y ciclo de vida">Visibilidad y ciclo de vida</label>
-            <select id="contest-mode" title="Modo"><option value="solo" data-en="Solo (individual)" data-es="Solo (individual)">Solo (individual)</option><option value="team" data-en="Team" data-es="Por equipos">Por equipos</option></select>
-            <select id="contest-status" title="Estado"><option value="draft">draft — borrador</option><option value="scheduled">scheduled — programado</option><option value="active">active — en curso</option><option value="closed">closed — cerrado</option><option value="archived">archived — archivo</option></select>
+            <select id="contest-mode" title="Modo" aria-label="Modo"><option value="solo" data-en="Solo (individual)" data-es="Solo (individual)">Solo (individual)</option><option value="team" data-en="Team" data-es="Por equipos">Por equipos</option></select>
+            <select id="contest-status" title="Estado" aria-label="Estado"><option value="draft">draft — borrador</option><option value="scheduled">scheduled — programado</option><option value="active">active — en curso</option><option value="closed">closed — cerrado</option><option value="archived">archived — archivo</option></select>
             <div class="admin-datetime-pair admin-form-span-2">
               <div class="admin-datetime-field">
                 <span class="admin-mini-label" data-en="Starts" data-es="Inicio">Inicio</span>
-                <input type="datetime-local" id="contest-starts-at">
+                <input type="datetime-local" id="contest-starts-at" aria-label="Inicio del concurso">
               </div>
               <div class="admin-datetime-field">
                 <span class="admin-mini-label" data-en="Ends" data-es="Fin">Fin</span>
-                <input type="datetime-local" id="contest-ends-at">
+                <input type="datetime-local" id="contest-ends-at" aria-label="Fin del concurso">
               </div>
             </div>
             <div class="admin-form-actions admin-form-span-2">
@@ -208,7 +210,7 @@
             </div>
           </form>
           <div class="admin-toolbar">
-            <input type="search" id="admin-contest-filter" class="admin-filter-input" placeholder="Filtrar concursos…" autocomplete="off" data-en-placeholder="Filter contests…" data-es-placeholder="Filtrar concursos…">
+            <input type="search" id="admin-contest-filter" class="admin-filter-input" placeholder="Filtrar concursos…" aria-label="Filtrar concursos…" autocomplete="off" data-en-placeholder="Filter contests…" data-es-placeholder="Filtrar concursos…">
           </div>
           <h3 class="admin-subtitle" data-en="Contests" data-es="Concursos">Concursos</h3>
           <div id="admin-contests-list" class="admin-list"></div>
@@ -217,36 +219,36 @@
           <p class="admin-pane-hint" style="margin-top: 0;" data-en="Link this challenge to a contest UUID (use “Contest ID” above or pick a contest from the list). Set context + validation so players know if they submit a flag here or solve elsewhere." data-es="Vincula el reto al UUID del concurso (el ID de arriba o elige un concurso en la lista). Ámbito + validación indican si envían flag aquí o resuelven fuera.">Vincula el reto al UUID del concurso. <strong>Ámbito</strong> y <strong>validación</strong> indican si el jugador envía la flag en esta web o el reto se corrige en terminal/corrector externo.</p>
           <form id="admin-contest-challenge-form" class="admin-form">
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-id" data-en="Challenge row ID (empty = new challenge)" data-es="ID interno del reto (vacío = reto nuevo)">ID interno del reto (vacío = reto nuevo)</label>
-            <input type="text" id="contest-challenge-id" placeholder="UUID del reto o vacío" class="admin-form-span-2" autocomplete="off">
+            <input type="text" id="contest-challenge-id" placeholder="UUID del reto o vacío" aria-label="UUID del reto o vacío" class="admin-form-span-2" autocomplete="off">
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-contest-id" data-en="Parent contest UUID (which competition this belongs to)" data-es="UUID del concurso padre (a qué competición pertenece)">UUID del concurso padre</label>
-            <input type="text" id="contest-challenge-contest-id" placeholder="Pegar UUID del concurso" required class="admin-form-span-2" autocomplete="off">
+            <input type="text" id="contest-challenge-contest-id" placeholder="Pegar UUID del concurso" aria-label="Pegar UUID del concurso" required class="admin-form-span-2" autocomplete="off">
             <label class="admin-field-label" for="contest-challenge-code" data-en="Short code (shown to players, e.g. C01)" data-es="Código corto (visible, ej. C01)">Código corto (ej. C01)</label>
             <label class="admin-field-label" for="contest-challenge-title" data-en="Challenge title" data-es="Título del reto">Título del reto</label>
-            <input type="text" id="contest-challenge-code" placeholder="C01" required>
-            <input type="text" id="contest-challenge-title" placeholder="Título del reto" required>
+            <input type="text" id="contest-challenge-code" placeholder="C01" aria-label="C01" required>
+            <input type="text" id="contest-challenge-title" placeholder="Título del reto" aria-label="Título del reto" required>
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-description" data-en="Statement / instructions" data-es="Enunciado / instrucciones">Enunciado / instrucciones</label>
-            <textarea id="contest-challenge-description" placeholder="Enunciado, enlaces, qué debe entregar el alumno…" class="admin-form-span-2"></textarea>
+            <textarea id="contest-challenge-description" placeholder="Enunciado, enlaces, qué debe entregar el alumno…" aria-label="Enunciado, enlaces, qué debe entregar el alumno…" class="admin-form-span-2"></textarea>
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-content-focus" data-en="Mission context" data-es="Ámbito del reto">Ámbito del reto</label>
-            <select id="contest-challenge-content-focus" class="admin-form-span-2">
+            <select id="contest-challenge-content-focus" class="admin-form-span-2" aria-label="Ámbito del reto">
               <option value="hacking">Hacking / CTF</option>
               <option value="linux">Linux / sysadmin</option>
               <option value="bash">Bash / scripting</option>
             </select>
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-solve-mode" data-en="Validation" data-es="Validación">Validación</label>
-            <select id="contest-challenge-solve-mode" class="admin-form-span-2">
+            <select id="contest-challenge-solve-mode" class="admin-form-span-2" aria-label="Validación del reto">
               <option value="flag">Flag en esta web (bxf{…})</option>
               <option value="terminal">Terminal / SSH / externo (no flag aquí)</option>
               <option value="bash_checker">Corrector bash / autograder (externo)</option>
             </select>
             <label class="admin-field-label" for="contest-challenge-category" data-en="Technical category (label)" data-es="Etiqueta de categoría (Web, Pwn…)">Categoría (etiqueta)</label>
-            <select id="contest-challenge-difficulty"><option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option></select>
-            <input type="text" id="contest-challenge-category" placeholder="Web, Pwn, Bash…" value="Web">
+            <select id="contest-challenge-difficulty" aria-label="Dificultad del reto"><option>Easy</option><option>Medium</option><option>Hard</option><option>Insane</option></select>
+            <input type="text" id="contest-challenge-category" placeholder="Web, Pwn, Bash…" aria-label="Web, Pwn, Bash…" value="Web">
             <label class="admin-field-label" for="contest-challenge-points" data-en="Points" data-es="Puntos">Puntos</label>
             <label class="admin-field-label" for="contest-challenge-position" data-en="Order in list (0 = first)" data-es="Orden en lista (0 = primero)">Orden</label>
-            <input type="number" id="contest-challenge-points" placeholder="Puntos" min="1" value="100">
-            <input type="number" id="contest-challenge-position" placeholder="0" value="0">
+            <input type="number" id="contest-challenge-points" placeholder="Puntos" aria-label="Puntos" min="1" value="100">
+            <input type="number" id="contest-challenge-position" placeholder="0" aria-label="0" value="0">
             <label class="admin-field-label admin-form-span-2" for="contest-challenge-flag" data-en="Flag plaintext (optional; hashed — only if validation = flag on website)" data-es="Flag en texto (opcional; se guarda hash — solo si validación = flag en web)">Flag en texto (opcional; solo validación “flag en web”)</label>
-            <input type="text" id="contest-challenge-flag" placeholder="bxf{…}" class="admin-form-span-2" autocomplete="off">
+            <input type="text" id="contest-challenge-flag" placeholder="bxf{…}" aria-label="bxf{…}" class="admin-form-span-2" autocomplete="off">
             <div class="admin-form-actions admin-form-span-2">
               <button type="submit" data-en="Save contest challenge" data-es="Guardar reto de concurso">Guardar reto de concurso</button>
             </div>
@@ -258,7 +260,7 @@
           <h2>Moderación de Writeups</h2>
           <div class="admin-writeups-toolbar">
             <label for="admin-writeups-search" class="admin-sr-only">Buscar</label>
-            <input type="search" id="admin-writeups-search" class="admin-writeups-search" placeholder="Buscar por título, etiqueta o @usuario" autocomplete="off">
+            <input type="search" id="admin-writeups-search" class="admin-writeups-search" placeholder="Buscar por título, etiqueta o @usuario" aria-label="Buscar por título, etiqueta o @usuario" autocomplete="off">
           </div>
           <div id="admin-writeups-list" class="admin-list"></div>
         </section>
@@ -278,7 +280,7 @@
               <form id="admin-support-reply-form" class="admin-form" style="margin-top:10px;">
                 <input type="hidden" id="admin-support-target">
                 <div class="admin-support-reply-head" id="admin-support-reply-head">Selecciona un ticket para responder.</div>
-                <textarea id="admin-support-reply" placeholder="Respuesta de soporte" maxlength="2000" required></textarea>
+                <textarea id="admin-support-reply" placeholder="Respuesta de soporte" aria-label="Respuesta de soporte" maxlength="2000" required></textarea>
                 <button type="submit">Responder</button>
               </form>
             </div>
