@@ -1095,3 +1095,252 @@ body.page-leaderboard .podium-card.p3 {
     flex-basis: 100%;
   }
 }
+
+/* ============================================================
+   Learn · lección abierta
+   Dos columnas: a la izquierda el enunciado, a la derecha se trabaja
+   (editor arriba en las lecciones de Bash, terminal abajo).
+   ============================================================ */
+body.page-learn #ite-overlay {
+  background: var(--bg);
+}
+
+body.page-learn .ite-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+body.page-learn .ite-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body.page-learn .ite-breadcrumb__track {
+  color: var(--tone);
+}
+
+body.page-learn .ite-action {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--green);
+  color: var(--on-accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+body.page-learn .ite-body {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - 56px);
+  gap: 0;
+}
+
+body.page-learn .pane-instructions {
+  min-height: 0;
+  padding: var(--sp-5);
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  overflow-y: auto;
+}
+
+body.page-learn .instruction-section + .instruction-section {
+  margin-top: var(--sp-5);
+}
+
+body.page-learn .instruction-heading {
+  margin-bottom: var(--sp-2);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.page-learn .instruction-objective {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--tone-line);
+  border-left-width: 2px;
+  border-radius: var(--radius);
+  background: var(--tone-dim);
+  color: var(--text);
+}
+
+body.page-learn .exercise-steps {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+
+body.page-learn .scratchpad {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+body.page-learn .ite-practice-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  background: var(--bg-sunken);
+}
+
+body.page-learn .ite-practice-column--bash {
+  grid-template-rows: minmax(220px, 1fr) minmax(200px, 42%);
+}
+
+/* Editor: el área de texto ocupa lo que sobra y los botones nunca se cortan */
+body.page-learn .bash-learn-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-height: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+body.page-learn .bash-learn-panel__title {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.page-learn .bash-learn-panel__lead {
+  max-width: none;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+body.page-learn .bash-script-editor {
+  flex: 1 1 auto;
+  min-height: 90px;
+  height: auto;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  resize: none;
+}
+
+body.page-learn .bash-script-editor:focus {
+  border-color: var(--tone-line);
+  box-shadow: 0 0 0 3px var(--tone-dim);
+  outline: none;
+}
+
+body.page-learn .bash-learn-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+body.page-learn .bash-help-btn,
+body.page-learn .bash-submit-btn {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: none;
+  box-shadow: none;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+body.page-learn .bash-submit-btn {
+  border-color: transparent;
+  background: var(--green);
+  color: var(--on-accent);
+}
+
+body.page-learn .bash-submit-btn:hover {
+  filter: brightness(1.08);
+}
+
+body.page-learn .pane-terminal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 0;
+  background: var(--bg-sunken);
+}
+
+body.page-learn .pane-terminal__bar {
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+body.page-learn #terminal-iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+body.page-learn .terminal-os-notice {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body.page-learn .ite-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 34%) minmax(0, 1fr);
+  }
+
+  body.page-learn .pane-instructions {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.page-learn .bash-learn-panel__lead {
+    display: none;
+  }
+}
+
+body.page-learn .pane-instructions {
+  height: auto;
+  max-height: none;
+}
+
+@media (max-width: 900px) {
+  body.page-learn .ite-breadcrumb__muted,
+  body.page-learn .ite-breadcrumb__sep {
+    display: none;
+  }
+
+  body.page-learn .ite-breadcrumb {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  body.page-learn .ite-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
