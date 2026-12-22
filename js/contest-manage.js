@@ -50,10 +50,13 @@
     // ---------- Diálogo de crear / editar ----------
     function ensureDialog() {
         if (dialog) return dialog;
-        dialog = document.createElement('dialog');
-        dialog.className = 'contest-form';
+        // Modal propio (capa fija con z-index) en lugar de <dialog>: no depende de
+        // cómo apile el navegador la capa superior.
+        dialog = document.createElement('div');
+        dialog.className = 'contest-form-overlay';
+        dialog.hidden = true;
         dialog.innerHTML =
-            '<form method="dialog" class="contest-form__body" id="cm-form">' +
+            '<form class="contest-form contest-form__body" id="cm-form" role="dialog" aria-modal="true" aria-labelledby="cm-title" novalidate>' +
             '<header class="contest-form__head"><h2 id="cm-title"></h2>' +
             '<button type="button" class="contest-form__close" id="cm-close" aria-label="' + esc(tr('Cerrar', 'Close')) + '">×</button></header>' +
             '<label class="field" id="cm-template-field"><span>' + esc(tr('Plantilla', 'Template')) + '</span>' +
@@ -81,11 +84,18 @@
             '<button type="submit" class="btn btn--primary" id="cm-save"></button></footer>' +
             '</form>';
         document.body.appendChild(dialog);
-        $('cm-close').addEventListener('click', () => dialog.close());
-        $('cm-cancel').addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+        $('cm-close').addEventListener('click', closeForm);
+        $('cm-cancel').addEventListener('click', closeForm);
+        dialog.addEventListener('mousedown', (e) => { if (e.target === dialog) closeForm(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dialog.hidden) closeForm(); });
         $('cm-template').addEventListener('change', fillTemplateHint);
         return dialog;
+    }
+
+    function closeForm() {
+        if (!dialog) return;
+        dialog.hidden = true;
+        document.documentElement.classList.remove('contest-form-open');
     }
 
     function fillTemplateHint() {
@@ -139,6 +149,7 @@
                 return showError(tr('Rellena las dos fechas.', 'Fill in both dates.'));
             }
             if (end <= start) return showError(tr(ERRORS.INVALID_DATES[0], ERRORS.INVALID_DATES[1]));
+            if ($('cm-name').value.trim().length < 3) return showError(tr(ERRORS.TITLE_TOO_SHORT[0], ERRORS.TITLE_TOO_SHORT[1]));
             const save = $('cm-save');
             save.disabled = true;
             showError('');
@@ -165,7 +176,8 @@
             window.location.href = '/contests.html?id=' + encodeURIComponent(id);
         };
 
-        dialog.showModal();
+        dialog.hidden = false;
+        document.documentElement.classList.add('contest-form-open');
         $('cm-name').focus();
     }
 

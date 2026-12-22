@@ -2437,3 +2437,32 @@ body.page-contests .contest-detail__header {
   margin: auto;
   height: fit-content;
 }
+
+/* Formulario de concurso: capa fija propia, por encima de todo */
+.contest-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(8, 7, 12, 0.78);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.contest-form-overlay[hidden] {
+  display: none;
+}
+
+.contest-form-overlay .contest-form {
+  position: static;
+  inset: auto;
+  margin: 0;
+  height: auto;
+  max-height: none;
+}
+
+html.contest-form-open {
+  overflow: hidden;
+}
