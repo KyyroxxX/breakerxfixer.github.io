@@ -3439,3 +3439,94 @@ body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-column: 1; 
   .cr-avatar { width: 40px; height: 40px; }
   .cr-row__progress, .cr-row__chips { grid-column: 2 / -1; justify-content: flex-start; }
 }
+
+/* ============================================================
+   Efectos (js/fx.js): entrada, pulsación, barras y celebración.
+   Solo transform y opacity. base.css los anula con
+   prefers-reduced-motion.
+   ============================================================ */
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fx-pop {
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fx-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Entrada escalonada, solo en la primera carga de la página (body.fx-intro
+   se quita a los pocos segundos): al filtrar o repintar no se repite. */
+body.fx-intro .ctf-card,
+body.fx-intro .module-item,
+body.fx-intro .cr-row,
+body.fx-intro .lb-table tbody tr,
+body.fx-intro .page-head__inner > *,
+body.fx-intro .home-hero__copy > * {
+  animation: fx-rise 0.34s ease-out both;
+}
+
+body.fx-intro .ctf-card:nth-child(2), body.fx-intro .module-item:nth-child(2), body.fx-intro .lb-table tbody tr:nth-child(2), body.fx-intro .cr-row:nth-child(2) { animation-delay: 40ms; }
+body.fx-intro .ctf-card:nth-child(3), body.fx-intro .module-item:nth-child(3), body.fx-intro .lb-table tbody tr:nth-child(3), body.fx-intro .cr-row:nth-child(3) { animation-delay: 80ms; }
+body.fx-intro .ctf-card:nth-child(4), body.fx-intro .module-item:nth-child(4), body.fx-intro .lb-table tbody tr:nth-child(4), body.fx-intro .cr-row:nth-child(4) { animation-delay: 120ms; }
+body.fx-intro .ctf-card:nth-child(5), body.fx-intro .module-item:nth-child(5), body.fx-intro .lb-table tbody tr:nth-child(5), body.fx-intro .cr-row:nth-child(5) { animation-delay: 160ms; }
+body.fx-intro .ctf-card:nth-child(6), body.fx-intro .module-item:nth-child(6), body.fx-intro .lb-table tbody tr:nth-child(6), body.fx-intro .cr-row:nth-child(6) { animation-delay: 200ms; }
+body.fx-intro .ctf-card:nth-child(n+7), body.fx-intro .module-item:nth-child(n+7), body.fx-intro .lb-table tbody tr:nth-child(n+7), body.fx-intro .cr-row:nth-child(n+7) { animation-delay: 240ms; }
+
+/* Pulsación y elevación */
+.btn, .ctf-card-open, .lb-tab-btn, .learn-level-pill, .fx-sound-btn {
+  transition: transform 0.12s ease, background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.btn:active, .ctf-card-open:active, .lb-tab-btn:active, .learn-level-pill:active, .fx-sound-btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .ctf-card, .module-item { transition: transform 0.16s ease, border-color var(--t-fast), background var(--t-fast); }
+  .ctf-card:hover, .module-item:hover { transform: translateY(-2px); }
+}
+
+/* Barras que crecen desde cero */
+.cr-bar > *, .bxf-pp-progress-fill, .hud__fill {
+  transform-origin: left center;
+  animation: fx-grow 0.7s ease-out both;
+}
+
+/* Un salto pequeño cuando algo pasa a «hecho» */
+.solve-status.success,
+.module-item[data-status="done"] .module-num,
+.learn-level-head.is-complete .learn-level-head__count {
+  animation: fx-pop 0.36s ease-out both;
+}
+
+/* Confeti: por encima de todo y sin estorbar a los clics */
+.fx-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Interruptor de sonido en la cabecera */
+.fx-sound-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.fx-sound-btn:hover { color: var(--text); border-color: var(--line-strong); }
+.fx-sound-btn[aria-pressed="false"] { color: var(--text-3); }

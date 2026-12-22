@@ -13,7 +13,7 @@
  */
 (function () {
     'use strict';
-    const UI_KEYS = ['lang', 'bxf_tty_font', 'bxf_learn_font', 'bxf_learn_split', 'bxf_learn_edit_h'];
+    const UI_KEYS = ['lang', 'bxf_sound', 'bxf_tty_font', 'bxf_learn_font', 'bxf_learn_split', 'bxf_learn_edit_h'];
     const GROUPS = [
         { pref: 'notes', prefix: 'scratch_', max: 4000 },
         { pref: 'drafts', prefix: 'bash_draft_', max: 6000 }
@@ -85,6 +85,7 @@
         if (split >= 25 && split <= 75) document.body.style.setProperty('--ite-split', split + '%');
         const edit = Number(localStorage.getItem('bxf_learn_edit_h'));
         if (edit >= 20 && edit <= 80) document.body.style.setProperty('--ite-editor-h', edit + '%');
+        window.dispatchEvent(new Event('bxf-prefs-synced'));
     }
 
     async function start() {
