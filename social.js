@@ -17,24 +17,31 @@
     // ── DOM refs ──────────────────────────────────────────────────────────────
     const $id = (id) => document.getElementById(id);
 
-    const socialWidget   = $id('social-widget');
-    const socialToggleBtn= $id('social-toggle-btn');
-    const socialPanel    = $id('social-panel');
-    const socialBadge    = $id('social-badge');
-    const tabFriends     = $id('tab-friends');
-    const tabRequests    = $id('tab-requests');
-    const tabReqBadge    = $id('tab-req-badge');
-    const friendsList    = $id('social-friends-list');
-    const requestsList   = $id('social-requests-list');
-    const chatWindow     = $id('chat-window');
-    const chatBackBtn    = $id('chat-back-btn');
-    const chatCloseBtn   = $id('chat-close-btn');
-    const chatPeerAvatar = $id('chat-peer-avatar');
-    const chatPeerName   = $id('chat-peer-name');
-    const chatMessages   = $id('chat-messages');
-    const chatInput      = $id('chat-input');
-    const chatTextarea   = $id('chat-textarea');
-    const chatSendBtn    = $id('chat-send-btn');
+    // El panel lo crea main.js al cargar la página, así que las referencias se
+    // resuelven en init() y no al evaluar este archivo: entonces aún no existe.
+    let socialWidget, socialToggleBtn, socialPanel, socialBadge, tabFriends, tabRequests, tabReqBadge,
+        friendsList, requestsList, chatWindow, chatBackBtn, chatCloseBtn, chatPeerAvatar, chatPeerName,
+        chatMessages, chatInput, chatTextarea, chatSendBtn;
+    function bindDom() {
+        socialWidget = $id('social-widget');
+        socialToggleBtn = $id('social-toggle-btn');
+        socialPanel = $id('social-panel');
+        socialBadge = $id('social-badge');
+        tabFriends = $id('tab-friends');
+        tabRequests = $id('tab-requests');
+        tabReqBadge = $id('tab-req-badge');
+        friendsList = $id('social-friends-list');
+        requestsList = $id('social-requests-list');
+        chatWindow = $id('chat-window');
+        chatBackBtn = $id('chat-back-btn');
+        chatCloseBtn = $id('chat-close-btn');
+        chatPeerAvatar = $id('chat-peer-avatar');
+        chatPeerName = $id('chat-peer-name');
+        chatMessages = $id('chat-messages');
+        chatInput = $id('chat-input');
+        chatTextarea = $id('chat-textarea');
+        chatSendBtn = $id('chat-send-btn');
+    }
     function closePanel() {
         if (!socialPanel) return;
         socialPanel.classList.remove('open');
@@ -116,6 +123,8 @@
         if (!session) return; // not logged in, social disabled
 
         currentUserId = session.user.id;
+        bindDom();
+        if (!socialWidget) return;
 
         // Load own profile
         const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUserId).single();
@@ -162,6 +171,7 @@
         renderFriendsList();
         renderRequestsList();
         updateBadges();
+        refreshUnreadTotal();
         syncAddFriendRequestButtons();
         window.dispatchEvent(new CustomEvent('bxf-social-refresh'));
     }
@@ -169,7 +179,7 @@
     // ── Render friends ────────────────────────────────────────────────────────
     function renderFriendsList() {
         if (!friendsList) return;
-        const accepted = friendships.filter(f => f.status === 'accepted');
+        const accepted = friendships.filter(f => f.status === 'accepted' && f.peer);
 
         if (accepted.length === 0) {
             friendsList.innerHTML = `<div class="social-empty">Todavía no tienes amigos.<small>Añade a alguien desde el ranking.</small></div>`;
@@ -202,6 +212,7 @@
     }
 
     async function loadUnreadCount(peerId) {
+        refreshUnreadTotal();
         const dot = document.getElementById(`unread-dot-${peerId}`);
         if (!dot || !sb || !currentUserId) return;
         const { count } = await sb
@@ -289,9 +300,80 @@
             tabReqBadge.className = 'social-tab-badge' + (inbound > 0 ? ' visible' : '');
         }
         if (socialBadge) {
-            socialBadge.textContent = inbound;
-            socialBadge.className = 'social-badge' + (inbound > 0 ? ' visible' : '');
+            const total = inbound + unreadTotal;
+            socialBadge.textContent = total > 9 ? '9+' : total;
+            socialBadge.className = 'social-badge' + (total > 0 ? ' visible' : '');
         }
+    }
+
+    let unreadTotal = 0;
+    async function refreshUnreadTotal() {
+        if (!sb || !currentUserId) return;
+        const { count } = await sb
+            .from('messages')
+            .select('id', { count: 'exact', head: true })
+            .eq('receiver_id', currentUserId)
+            .is('read_at', null);
+        unreadTotal = count || 0;
+        updateBadges();
+    }
+
+    // ── Buscar usuarios ───────────────────────────────────────────────────────
+    let searchTimer = null;
+    function mountSearch() {
+        const view = $id('social-requests-view');
+        if (!view || $id('social-search-input')) return;
+        const box = document.createElement('div');
+        box.className = 'social-search';
+        box.innerHTML =
+            '<label class="social-section-label" for="social-search-input">Añadir amigo</label>' +
+            '<input type="search" id="social-search-input" class="social-search__input" maxlength="32" autocomplete="off" placeholder="Nombre de usuario">' +
+            '<div id="social-search-results"></div>';
+        view.insertBefore(box, view.firstChild);
+        $id('social-search-input').addEventListener('input', (e) => {
+            clearTimeout(searchTimer);
+            const q = e.target.value;
+            searchTimer = setTimeout(() => searchUsers(q), 300);
+        });
+    }
+
+    async function searchUsers(raw) {
+        const out = $id('social-search-results');
+        if (!out) return;
+        // Solo los caracteres que puede tener un nombre de usuario.
+        const q = String(raw || '').replace(/[^\w.-]/g, '').slice(0, 32);
+        if (q.length < 2) { out.innerHTML = ''; return; }
+        const { data, error } = await sb
+            .from('profiles')
+            .select('id, username, avatar_url')
+            .ilike('username', '%' + q + '%')
+            .neq('id', currentUserId)
+            .order('username')
+            .limit(6);
+        const input = $id('social-search-input');
+        if (input && input.value.replace(/[^\w.-]/g, '').slice(0, 32) !== q) return; // ya se ha escrito otra cosa
+        if (error) { out.innerHTML = '<div class="social-empty">No se ha podido buscar.</div>'; return; }
+        if (!data || !data.length) { out.innerHTML = '<div class="social-empty">Nadie con ese nombre.</div>'; return; }
+        out.innerHTML = data.map((p) => {
+            const state = window._socialGetFriendState(p.id);
+            const av = p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : '<span class="bxf-ico bxf-ico--operator bxf-ico--md" aria-hidden="true"></span>';
+            const action = state === 'accepted' ? '<span class="social-item-sub">ya sois amigos</span>'
+                : state === 'pending_out' ? '<span class="social-item-sub">solicitud enviada</span>'
+                : state === 'pending_in' ? '<span class="social-item-sub">te ha enviado solicitud</span>'
+                : `<button type="button" class="soc-btn accept" data-add-friend="${esc(p.id)}">Añadir</button>`;
+            return `
+            <div class="social-item">
+                <div class="social-item-avatar">${av}</div>
+                <div class="social-item-info"><div class="social-item-name">${esc(p.username)}</div></div>
+                <div class="social-item-actions">${action}</div>
+            </div>`;
+        }).join('');
+        out.querySelectorAll('[data-add-friend]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                await window._socialAddFriend(btn.dataset.addFriend, btn);
+                searchUsers(q);
+            });
+        });
     }
 
     // ── Tabs ──────────────────────────────────────────────────────────────────
@@ -394,6 +476,7 @@
     function appendMessage(m) {
         if (!chatMessages) return;
         const mine = m.sender_id === currentUserId;
+        if (m.id != null && chatMessages.querySelector('[data-msg-id="' + m.id + '"]')) return; // ya está pintado
         const div = document.createElement('div');
         div.className = `chat-msg ${mine ? 'mine' : 'theirs'}`;
         div.dataset.msgId = m.id;
@@ -408,9 +491,35 @@
         if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
+    // Respaldo del tiempo real: mientras hay un chat abierto se piden los mensajes
+    // nuevos cada pocos segundos. Los repetidos se descartan por su id.
+    let chatPoll = null;
+    async function pollChat() {
+        const peerId = activeChatPeerId;
+        if (!peerId || !chatMessages || document.hidden) return;
+        const ids = [...chatMessages.querySelectorAll('[data-msg-id]')].map((el) => Number(el.dataset.msgId) || 0);
+        const lastId = ids.length ? Math.max(...ids) : 0;
+        const { data } = await sb
+            .from('messages')
+            .select('id, sender_id, content, created_at')
+            .eq('sender_id', peerId)
+            .eq('receiver_id', currentUserId)
+            .gt('id', lastId)
+            .order('id', { ascending: true })
+            .limit(40);
+        if (!data || !data.length || activeChatPeerId !== peerId) return;
+        data.forEach((m) => appendMessage(m));
+        scrollChatToBottom();
+        await sb.from('messages').update({ read_at: new Date().toISOString() })
+            .is('read_at', null).eq('receiver_id', currentUserId).eq('sender_id', peerId);
+        loadUnreadCount(peerId);
+    }
+
     function subscribeChat(peerId) {
         // Unsubscribe previous
         if (activeChatSub) { activeChatSub.unsubscribe(); activeChatSub = null; }
+        clearInterval(chatPoll);
+        chatPoll = setInterval(pollChat, 5000);
 
         activeChatSub = sb.channel(`chat-${currentUserId}-${peerId}`)
             .on('postgres_changes', {
@@ -641,6 +750,7 @@
 
     // ── Panel close / chat close ──────────────────────────────────────────────
     function closeChatWindow() {
+        clearInterval(chatPoll);
         if (chatWindow) chatWindow.classList.remove('open');
         if (activeChatSub) { activeChatSub.unsubscribe(); activeChatSub = null; }
         activeChatPeerId = null;
@@ -728,6 +838,10 @@
                 closePanel();
             }
         });
+
+        mountSearch();
+        // Respaldo del tiempo real para solicitudes y mensajes sin leer.
+        setInterval(() => { if (!document.hidden) refreshFriendships(); }, 45000);
 
         chatSendBtn && chatSendBtn.addEventListener('click', sendMessage);
         const comp = chatComposer();

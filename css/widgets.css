@@ -465,3 +465,35 @@
   margin-top: var(--sp-1);
   font-size: var(--fs-xs);
 }
+
+/* Buscador de usuarios en la pestaña de solicitudes */
+.social-search {
+    padding-bottom: var(--space-3, 12px);
+    margin-bottom: var(--space-3, 12px);
+    border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+}
+
+.social-search .social-section-label {
+    display: block;
+}
+
+.social-search__input {
+    width: 100%;
+    margin: 6px 0 8px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+    border-radius: 8px;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.social-search__input:focus {
+    outline: none;
+    border-color: var(--mauve, #cba6f7);
+}
+
+.social-search .social-empty {
+    padding: 10px 0;
+}
