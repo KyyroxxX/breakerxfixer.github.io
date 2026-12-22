@@ -56,8 +56,8 @@
     const avatarHtml = (url, size = 36) => {
         const s = `width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:rgba(203, 166, 247, 0.08);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;`;
         const content = url
-            ? `<img src="${esc(url)}?t=${Date.now()}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-            : '👾';
+            ? `<img src="${esc(url)}?t=${Date.now()}" alt="">`
+            : '<span class="bxf-ico bxf-ico--operator bxf-ico--md" aria-hidden="true"></span>';
         return `<div style="${s}">${content}</div>`;
     };
 
@@ -172,14 +172,14 @@
         const accepted = friendships.filter(f => f.status === 'accepted');
 
         if (accepted.length === 0) {
-            friendsList.innerHTML = `<div class="social-empty">SIN_AMIGOS_AÚN<br><span style="font-size:0.65rem;opacity:0.5;">Añade a alguien desde la leaderboard</span></div>`;
+            friendsList.innerHTML = `<div class="social-empty">Todavía no tienes amigos.<small>Añade a alguien desde el ranking.</small></div>`;
             return;
         }
 
         friendsList.innerHTML = accepted.map(f => {
             const p = f.peer;
             const name = p ? esc(p.username) : 'ENTITY';
-            const av = p && p.avatar_url ? `<img src="${esc(p.avatar_url)}?t=${Date.now()}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : '👾';
+            const av = p && p.avatar_url ? `<img src="${esc(p.avatar_url)}?t=${Date.now()}" alt="">` : '<span class="bxf-ico bxf-ico--operator bxf-ico--md" aria-hidden="true"></span>';
             return `
             <div class="social-item" data-peer-id="${f.peer.id}" onclick="window._socialOpenChat('${f.peer.id}')">
                 <div class="social-item-avatar">${av}</div>
@@ -240,28 +240,28 @@
         let html = '';
 
         if (pending.length > 0) {
-            html += `<div style="padding:8px 14px 4px;font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Recibidas</div>`;
+            html += `<div class="social-section-label">Recibidas</div>`;
             html += pending.map(f => {
                 const p = f.peer;
                 const name = p ? esc(p.username) : 'ENTITY';
-                const av = p && p.avatar_url ? `<img src="${esc(p.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : '👾';
+                const av = p && p.avatar_url ? `<img src="${esc(p.avatar_url)}" alt="">` : '<span class="bxf-ico bxf-ico--operator bxf-ico--md" aria-hidden="true"></span>';
                 return `
                 <div class="social-item">
                     <div class="social-item-avatar">${av}</div>
                     <div class="social-item-info">
                         <div class="social-item-name">${name}</div>
-                        <div class="social-item-sub">solicitud pendiente</div>
+                        <div class="social-item-sub">quiere ser tu amigo</div>
                     </div>
                     <div class="social-item-actions">
-                        <button class="soc-btn accept" onclick="window._socialRespond(${f.id},'accept')">✓</button>
-                        <button class="soc-btn decline" onclick="window._socialRespond(${f.id},'decline')">✕</button>
+                        <button type="button" class="soc-btn accept" onclick="window._socialRespond(${f.id},'accept')">Aceptar</button>
+                        <button type="button" class="soc-btn decline" onclick="window._socialRespond(${f.id},'decline')" aria-label="Rechazar">✕</button>
                     </div>
                 </div>`;
             }).join('');
         }
 
         if (sent.length > 0) {
-            html += `<div style="padding:8px 14px 4px;font-family:var(--font-mono);font-size:0.65rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Enviadas</div>`;
+            html += `<div class="social-section-label">Enviadas</div>`;
             html += sent.map(f => {
                 const p = f.peer;
                 const name = p ? esc(p.username) : 'ENTITY';
@@ -278,7 +278,7 @@
             }).join('');
         }
 
-        requestsList.innerHTML = html || `<div class="social-empty">SIN_SOLICITUDES</div>`;
+        requestsList.innerHTML = html || `<div class="social-empty">No tienes solicitudes pendientes.</div>`;
     }
 
     // ── Badges ────────────────────────────────────────────────────────────────
@@ -337,8 +337,8 @@
         // Populate header
         if (chatPeerName) chatPeerName.textContent = peer ? peer.username : 'ENTITY';
         if (chatPeerAvatar) chatPeerAvatar.innerHTML = peer && peer.avatar_url
-            ? `<img src="${esc(peer.avatar_url)}?t=${Date.now()}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-            : '👾';
+            ? `<img src="${esc(peer.avatar_url)}?t=${Date.now()}" alt="">`
+            : '<span class="bxf-ico bxf-ico--operator bxf-ico--md" aria-hidden="true"></span>';
 
         // Open window
         if (chatWindow) chatWindow.classList.add('open');
@@ -361,7 +361,7 @@
 
     async function loadChatHistory(peerId) {
         if (!chatMessages) return;
-        chatMessages.innerHTML = '<div style="text-align:center;color:var(--text-dim);font-family:var(--font-mono);font-size:0.7rem;padding:20px;">cargando...</div>';
+        chatMessages.innerHTML = '<div class="social-empty">Cargando…</div>';
 
         const { data, error } = await sb
             .from('messages')
@@ -370,11 +370,11 @@
             .order('created_at', { ascending: true })
             .limit(80);
 
-        if (error) { chatMessages.innerHTML = '<div class="social-empty">ERROR al cargar mensajes</div>'; return; }
+        if (error) { chatMessages.innerHTML = '<div class="social-empty">No se han podido cargar los mensajes.</div>'; return; }
 
         chatMessages.innerHTML = '';
         if (!data || data.length === 0) {
-            chatMessages.innerHTML = '<div class="social-empty">Aún no hay mensajes.<br><span style="font-size:0.65rem;opacity:0.5;">Di hola 👋</span></div>';
+            chatMessages.innerHTML = '<div class="social-empty">Aún no hay mensajes.<small>Escribe el primero.</small></div>';
             return;
         }
 
@@ -489,11 +489,19 @@
     };
 
     window._socialRespond = async function (friendshipId, action) {
-        const { data } = await sb.rpc('respond_friend_request', {
+        const { data, error } = await sb.rpc('respond_friend_request', {
             p_friendship_id: friendshipId,
             p_action: action
         });
-        if (data && data.ok) await refreshFriendships();
+        // Se refresca siempre: si falló, la lista vuelve a mostrar el estado real.
+        await refreshFriendships();
+        if (error || (data && data.ok === false)) {
+            const reason = (error && error.message) || (data && (data.error || data.message)) || '';
+            window.alert('No se ha podido responder a la solicitud.' + (reason ? ' (' + reason + ')' : ''));
+            return false;
+        }
+        window.dispatchEvent(new CustomEvent('bxf-notifications-updated'));
+        return true;
     };
 
     // Public API for leaderboard "Add friend" button

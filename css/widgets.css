@@ -452,3 +452,16 @@
   font-size: var(--fs-xs);
   color: var(--text-3);
 }
+
+.social-section-label {
+  padding: var(--sp-3) var(--sp-4) var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+.social-empty small {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+}
