@@ -605,6 +605,10 @@
         // Se refresca siempre: si falló, la lista vuelve a mostrar el estado real.
         await refreshFriendships();
         if (error || (data && data.ok === false)) {
+            if (data && data.error === 'NOT_FOUND') {
+                window.alert('Esa solicitud ya no existe: se canceló o es muy antigua.');
+                return false;
+            }
             const reason = (error && error.message) || (data && (data.error || data.message)) || '';
             window.alert('No se ha podido responder a la solicitud.' + (reason ? ' (' + reason + ')' : ''));
             return false;

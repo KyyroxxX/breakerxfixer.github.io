@@ -2625,7 +2625,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.head.appendChild(link);
         return new Promise((resolve) => {
             const s = document.createElement('script');
-            s.src = '/notifications.js?v=3.2.0';
+            s.src = '/notifications.js?v=3.3.0';
             s.async = true;
             s.onload = () => resolve();
             s.onerror = () => resolve();

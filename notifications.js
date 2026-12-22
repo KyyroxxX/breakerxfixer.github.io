@@ -883,11 +883,44 @@
                             p_friendship_id: parseInt(b.getAttribute('data-friendship'), 10),
                             p_action: action === 'friend-accept' ? 'accept' : 'decline'
                         });
-                        // Si ya se respondió desde otro sitio, la notificación sobra igualmente.
-                        if (n.id && (frErr || !fr || fr.ok !== false)) await markIdsRead([n.id]);
-                        if (n.id && !frErr) await Promise.resolve(archiveRpcIds([n.id])).catch(() => {});
+                        const fid = parseInt(b.getAttribute('data-friendship'), 10);
+                        if (frErr || (fr && fr.ok === false && fr.error !== 'NOT_FOUND')) {
+                            b.disabled = false;
+                            window.alert('No se ha podido responder a la solicitud. Inténtalo de nuevo.');
+                            return;
+                        }
+                        // La función responde «ok» aunque la solicitud ya no exista, así que se
+                        // comprueba cómo ha quedado de verdad antes de dar la notificación por resuelta.
+                        let note = '';
+                        if (action === 'friend-accept') {
+                            const { data: row } = await sb.from('friendships').select('id, status').eq('id', fid).maybeSingle();
+                            if (!row) {
+                                // La solicitud original se canceló o se borró: se le manda una nueva a esa persona.
+                                const { data: sess } = await sb.auth.getSession();
+                                const me = sess && sess.session ? sess.session.user.id : null;
+                                const other = n.payload.requester_id;
+                                let sent = false;
+                                if (me && other) {
+                                    const { error: insErr } = await sb.from('friendships')
+                                        .insert({ requester_id: me, addressee_id: other, status: 'pending' });
+                                    sent = !insErr || insErr.code === '23505'; // 23505: ya había una solicitud tuya
+                                }
+                                note = sent
+                                    ? 'Esa solicitud ya no existía (se canceló o es muy antigua). Se le ha enviado una solicitud tuya: seréis amigos cuando la acepte.'
+                                    : 'Esa solicitud ya no existe: se canceló o es muy antigua. Búscale en el panel de amigos para enviarle una nueva.';
+                            } else if (row.status !== 'accepted') {
+                                b.disabled = false;
+                                window.alert('La solicitud sigue pendiente: no se ha podido aceptar. Inténtalo de nuevo.');
+                                return;
+                            }
+                        }
+                        if (n.id) {
+                            await markIdsRead([n.id]);
+                            await Promise.resolve(archiveRpcIds([n.id])).catch(() => {});
+                        }
                         await refresh();
                         if (window._socialFocusRequests && action === 'friend-accept') window._socialFocusRequests();
+                        if (note) window.alert(note);
                         window.dispatchEvent(new CustomEvent('bxf-notifications-updated'));
                         return;
                     }
