@@ -88,3 +88,27 @@ Crear un concurso clona la plantilla con sus retos y sus validadores. Comprueba
 el primer concurso clonado con una cuenta de prueba antes de usarlo en clase:
 la terminal decide qué validador local aplicar mirando el título y los códigos
 de reto (Q01, Q02…), así que conviene mantener «Bash Scripting» en el título.
+
+# Juez de concursos (Claude evalúa cada envío)
+
+`migrations/20261225_contest_judge.sql` y `functions/contest-judge/`.
+**Escrito, sin desplegar ni probar contra el proyecto real.**
+
+Cada vez que un participante pulsa «Enviar» en `/reto.html`, la función
+`contest-judge` le pasa a Claude el enunciado y el script. Claude lo ejecuta de
+verdad en su entorno de ejecución de código, con casos de prueba que deduce del
+enunciado, y entrega un veredicto. Si aprueba, la función apunta los puntos en
+`contest_solves`; el veredicto y el script quedan en `contest_judgements`.
+
+Despliegue: pega la migración en el editor SQL y crea la función
+`contest-judge` (Edge Functions → Deploy a new function → Via Editor) con el
+contenido de `functions/contest-judge/index.ts`. Usa el mismo secreto
+`ANTHROPIC_API_KEY` que `contest-integrity`.
+
+A tener en cuenta:
+- **Hasta que esté desplegada, nadie puede enviar soluciones**: la sala nueva ya
+  no usa el validador antiguo.
+- Cada envío consume tu clave de la API y tarda en torno a un minuto. Hay un
+  límite de un envío cada 20 segundos por participante y reto.
+- El criterio sale del enunciado: cuanto más preciso sea (entradas, formato de
+  salida, casos límite), más justo es el veredicto.
