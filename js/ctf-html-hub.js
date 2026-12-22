@@ -24,7 +24,7 @@
             const statSolved = document.getElementById('ctf-stat-solved');
             const statPoints = document.getElementById('ctf-stat-points');
             const CTF_PAGE_SIZE = 24;
-            const categoryOrder = ['Crypto', 'Forensics', 'Rev', 'Programming', 'Web', 'Pwn', 'OSINT', 'Hardware'];
+            const categoryOrder = ['SOC', 'Web', 'Crypto', 'Forensics', 'Rev', 'Programming', 'OSINT', 'Hardware', 'Pwn'];
             let currentModalChallengeId = null;
 
             if (!listContainer) return;

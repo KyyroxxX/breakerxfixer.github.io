@@ -1,0 +1,9 @@
+12:00:01.100 IP 10.0.0.9.51000 > 10.0.0.1.80: Flags [P.], HTTP: GET / HTTP/1.1
+..E.....@..~..
+12:00:03.880 IP 10.0.0.23.51844 > 10.0.0.1.80: Flags [P.], HTTP: POST /login HTTP/1.1
+Host: portal.bxf.lab
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 40
+
+user=admin&pass=bxf{http_cl4r0_sn1ff34d0}
+12:00:05.200 IP 10.0.0.1.80 > 10.0.0.23.51844: Flags [P.], HTTP: HTTP/1.1 302 Found

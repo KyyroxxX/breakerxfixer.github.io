@@ -2783,31 +2783,42 @@ body.page-ctf .ctf-hint p {
   color: var(--text);
 }
 
-/* Selector de fondo */
+/* Selector de fondo: panel compacto a un lado, para ver la terminal al ajustar */
 .termbg-overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  display: grid;
-  place-items: center;
-  padding: 14px;
-  background: rgba(8, 7, 12, 0.78);
-  backdrop-filter: blur(4px);
+  pointer-events: none; /* los clics pasan a la terminal; solo el panel captura */
 }
 
 .termbg-overlay[hidden] { display: none; }
 
 .termbg {
-  width: min(520px, calc(100vw - 28px));
-  max-height: calc(100dvh - 28px);
+  pointer-events: auto;
+  position: absolute;
+  top: calc(var(--header-h) + 12px);
+  right: 14px;
+  width: min(300px, calc(100vw - 28px));
+  max-height: calc(100dvh - var(--header-h) - 28px);
   overflow: auto;
   display: grid;
-  gap: var(--sp-4);
-  padding: var(--sp-5);
+  gap: var(--sp-3);
+  padding: var(--sp-4);
   border: 1px solid var(--line-strong);
-  border-radius: 18px;
-  background: var(--surface);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
   box-shadow: var(--shadow-pop);
+}
+
+@media (max-width: 560px) {
+  .termbg {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
 }
 
 .termbg__head {
@@ -2833,15 +2844,17 @@ body.page-ctf .ctf-hint p {
   cursor: pointer;
 }
 
+.termbg__head h2 { font-size: var(--fs-lg); }
+
 .termbg__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--sp-3);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
 }
 
 .termbg__opt {
   position: relative;
-  height: 76px;
+  height: 56px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background-size: cover;
