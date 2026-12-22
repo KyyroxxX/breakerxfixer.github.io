@@ -9,7 +9,7 @@ name: Mantener Supabase activo
 
 on:
   schedule:
-    - cron: '17 5,17 * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 permissions: {}
