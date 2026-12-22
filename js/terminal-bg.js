@@ -48,6 +48,37 @@
     function save(cfg) {
         try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) { /* almacenamiento lleno */ }
         apply(cfg);
+        pushToAccount(cfg);
+    }
+
+    // ---------- Sincronización con la cuenta ----------
+    // Con sesión iniciada, el fondo se guarda también en el perfil para que no
+    // se pierda al cambiar de equipo. localStorage sigue siendo la copia local
+    // inmediata y la que vale sin sesión.
+    let accountReady = false;
+    async function sbClient() {
+        for (let i = 0; i < 40 && !window._sbClient; i++) await new Promise((r) => setTimeout(r, 150));
+        return window._sbClient || null;
+    }
+    async function syncFromAccount() {
+        const sb = await sbClient();
+        if (!sb) return;
+        try {
+            const { data: sess } = await sb.auth.getSession();
+            if (!sess || !sess.session) return;
+            accountReady = true;
+            const { data } = await sb.rpc('bxf_get_prefs');
+            const cfg = data && data.term_bg;
+            if (cfg && cfg.type) {
+                try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) { /* vacío */ }
+                apply(cfg);
+                markActive();
+            }
+        } catch (_) { /* sin red o sin la función aún: se queda la copia local */ }
+    }
+    async function pushToAccount(cfg) {
+        if (!accountReady || !window._sbClient) return;
+        try { await window._sbClient.rpc('bxf_set_pref', { p_key: 'term_bg', p_value: cfg }); } catch (_) { /* se reintenta al próximo cambio */ }
     }
 
     // Reduce la imagen subida para que quepa en localStorage y cargue rápida.
@@ -178,6 +209,7 @@
 
     window.BXFTermBG = { apply, open, read };
     apply();
+    syncFromAccount();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountButton);
     else mountButton();
     // Si cambia en otra pestaña o en la página contenedora, se refleja aquí.
