@@ -1982,3 +1982,343 @@ body.page-contests .is-fixer {
 body.page-contests .contests-list-pane__title {
   padding-left: 0.9rem;
 }
+
+/* ============================================================
+   Learn · catálogo por niveles
+   Todas las lecciones a la vista, agrupadas por nivel. Cada nivel dice
+   cuántas llevas; cada lección lleva su número delante.
+   ============================================================ */
+body.page-learn .learn-pager {
+  display: none;
+}
+
+body.page-learn .module-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+body.page-learn .learn-level-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+body.page-learn .learn-level-head:first-child {
+  margin-top: 0;
+}
+
+body.page-learn .learn-level-head[hidden] {
+  display: none;
+}
+
+body.page-learn .learn-level-head__num {
+  color: var(--tone);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.page-learn .learn-level-head__name {
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body.page-learn .learn-level-head__count {
+  margin-left: auto;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-learn .learn-level-head.is-complete .learn-level-head__count {
+  color: var(--green);
+}
+
+body.page-learn .module-item {
+  justify-content: flex-start;
+  padding: 0.8rem var(--sp-4);
+  border-radius: var(--radius);
+}
+
+body.page-learn .module-item::before {
+  content: none;
+}
+
+body.page-learn .module-num {
+  flex: none;
+  width: 2rem;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--t);
+}
+
+body.page-learn .module-item:hover .module-num {
+  color: var(--tone);
+}
+
+body.page-learn .module-info {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+body.page-learn .module-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+body.page-learn .module-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+body.page-learn .module-item[data-status='done'] {
+  border-color: rgba(166, 227, 161, 0.28);
+}
+
+body.page-learn .module-item[data-status='done'] .module-num {
+  color: var(--green);
+}
+
+/* ============================================================
+   CTF · filtros arriba
+   La barra lateral pasa a ser una banda de control: búsqueda y progreso en
+   una fila, categorías y dificultad como fichas. Los retos ganan todo el
+   ancho y se muestran en tres columnas.
+   ============================================================ */
+body.page-ctf .ctf-dashboard {
+  display: block;
+}
+
+body.page-ctf .ctf-dashboard__aside {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-3) var(--sp-5);
+  align-items: center;
+  width: auto;
+  max-height: none;
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: visible;
+}
+
+body.page-ctf .ctf-side-block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+body.page-ctf .ctf-side-block:nth-child(1) {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+body.page-ctf .ctf-side-block:nth-child(1) .search {
+  flex: 1;
+}
+
+body.page-ctf .ctf-side-block:nth-child(3),
+body.page-ctf .ctf-side-block:nth-child(4) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+body.page-ctf .ctf-side-block:nth-child(4) {
+  grid-row: 2;
+}
+
+body.page-ctf .ctf-side-title {
+  flex: none;
+  width: 5.6rem;
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.page-ctf .ctf-side-block:nth-child(2) .ctf-side-title {
+  display: none;
+}
+
+body.page-ctf .ctf-stat-grid {
+  display: flex;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+body.page-ctf .ctf-stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+body.page-ctf .ctf-stat-item b {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-ctf .ctf-stat-item span {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+body.page-ctf .ctf-pill-rail,
+body.page-ctf .ctf-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+body.page-ctf .ctf-pill,
+body.page-ctf .ctf-side-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: none;
+  box-shadow: none;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+
+body.page-ctf .ctf-pill:hover,
+body.page-ctf .ctf-side-cat:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+body.page-ctf .ctf-pill.is-active,
+body.page-ctf .ctf-side-cat.is-active {
+  border-color: var(--tone-line);
+  background: var(--tone-dim);
+  color: var(--text);
+}
+
+body.page-ctf .ctf-side-cat b {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+body.page-ctf .ctf-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+@media (max-width: 760px) {
+  body.page-ctf .ctf-dashboard__aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.page-ctf .ctf-side-block:nth-child(3),
+  body.page-ctf .ctf-side-block:nth-child(4) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-2);
+  }
+
+  body.page-ctf .ctf-side-block:nth-child(4) {
+    grid-row: auto;
+  }
+
+  body.page-ctf .ctf-pill-rail,
+  body.page-ctf .ctf-category-list {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  body.page-ctf .ctf-pill,
+  body.page-ctf .ctf-side-cat {
+    flex: none;
+  }
+
+  body.page-ctf .ctf-stat-grid {
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+  }
+}
+
+/* ============================================================
+   Ranking · filtros en una banda
+   ============================================================ */
+body.page-leaderboard .lb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+body.page-leaderboard .lb-toolbar__search {
+  flex: 1 1 100%;
+}
+
+body.page-leaderboard .lb-toolbar__field {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+body.page-leaderboard .lb-toolbar__me {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  border-color: var(--tone-line);
+  background: var(--tone-dim);
+}

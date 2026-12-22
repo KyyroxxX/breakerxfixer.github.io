@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=4.3.2">
+    <link rel="stylesheet" href="/css/skin.css?v=4.4.0">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/main.js?v=3.4.0" defer></script>
     <script src="/social.js?v=3.3.1" defer></script>
@@ -533,6 +533,7 @@
                 if (!m) return;
                 row.dataset.status = isModuleDone(m) ? 'done' : '';
             });
+            updateLevelHeads();
             updateLearnStats();
         }
 
@@ -637,7 +638,7 @@
 
         let learnLinuxLevel = 'all';
         let learnBashLevel = 'all';
-        const LEARN_PAGE_SIZE = 6;
+        const LEARN_PAGE_SIZE = 999; // sin paginar: las lecciones se presentan agrupadas por nivel
         let linuxPage = 1;
         let bashPage = 1;
 
@@ -734,8 +735,22 @@
                 }
                 renderLearnPager(pid, page, totalPages, visible.length, track);
             });
+            updateLevelHeads();
             updateLinuxLevelCaption();
             updateBashLevelCaption();
+        }
+
+        /** Cada cabecera de nivel enseña cuántas lecciones lleva hechas y se oculta si el filtro la deja vacía. */
+        function updateLevelHeads() {
+            document.querySelectorAll('.learn-level-head').forEach((head) => {
+                const items = [...head.parentElement.querySelectorAll('.module-item[data-lv="' + head.dataset.lv + '"]')];
+                const shown = items.filter((el) => el.style.display !== 'none');
+                head.hidden = shown.length === 0;
+                const done = items.filter((el) => el.dataset.status === 'done').length;
+                const count = head.querySelector('.learn-level-head__count');
+                if (count) count.textContent = done + ' / ' + items.length;
+                head.classList.toggle('is-complete', items.length > 0 && done === items.length);
+            });
         }
 
         function updateLinuxLevelCaption() {
@@ -747,15 +762,15 @@
             const totAll = curriculum.linux.length + curriculum.bash.length;
             if (learnLinuxLevel === 'all') {
                 cap.textContent = lang === 'es'
-                    ? `${linux.length} lecciones Linux — ${LEARN_PAGE_SIZE} por página · ${totAll} en catálogo (Linux+Bash). Niveles L1–L8.`
-                    : `${linux.length} Linux lessons — ${LEARN_PAGE_SIZE} per page · ${totAll} in full catalog (Linux+Bash). Levels L1–L8.`;
+                    ? `${linux.length} lecciones Linux · ${totAll} en catálogo (Linux+Bash). Niveles L1–L8.`
+                    : `${linux.length} Linux lessons · ${totAll} in full catalog (Linux+Bash). Levels L1–L8.`;
                 return;
             }
             const blurb = (LINUX_LEVEL_BLURB[L] || LINUX_LEVEL_BLURB.en)[learnLinuxLevel] || '';
             const count = linux.filter(m => String(m.lv) === learnLinuxLevel).length;
             cap.textContent = lang === 'es'
-                ? `Nivel ${learnLinuxLevel} — ${blurb} · ${count} lección${count === 1 ? '' : 'es'} (paginado).`
-                : `Level ${learnLinuxLevel} — ${blurb} · ${count} lesson${count === 1 ? '' : 's'} (paged).`;
+                ? `Nivel ${learnLinuxLevel} — ${blurb} · ${count} lección${count === 1 ? '' : 'es'}.`
+                : `Level ${learnLinuxLevel} — ${blurb} · ${count} lesson${count === 1 ? '' : 's'}.`;
         }
 
         function updateBashLevelCaption() {
@@ -766,14 +781,14 @@
             const totAllB = curriculum.linux.length + curriculum.bash.length;
             if (learnBashLevel === 'all') {
                 cap.textContent = lang === 'es'
-                    ? `${bash.length} lecciones Bash — ${LEARN_PAGE_SIZE} por página · ${totAllB} en catálogo (Linux+Bash). Etapas L1–L19.`
-                    : `${bash.length} Bash lessons — ${LEARN_PAGE_SIZE} per page · ${totAllB} in full catalog (Linux+Bash). Stages L1–L19.`;
+                    ? `${bash.length} lecciones Bash · ${totAllB} en catálogo (Linux+Bash). Etapas L1–L19.`
+                    : `${bash.length} Bash lessons · ${totAllB} in full catalog (Linux+Bash). Stages L1–L19.`;
                 return;
             }
             const count = bash.filter(m => String(m.lv) === learnBashLevel).length;
             cap.textContent = lang === 'es'
-                ? `Etapa ${learnBashLevel} · ${count} lección${count === 1 ? '' : 'es'} (paginado).`
-                : `Stage ${learnBashLevel} · ${count} lesson${count === 1 ? '' : 's'} (paged).`;
+                ? `Etapa ${learnBashLevel} · ${count} lección${count === 1 ? '' : 'es'}.`
+                : `Stage ${learnBashLevel} · ${count} lesson${count === 1 ? '' : 's'}.`;
         }
 
         function setupLearnFilter() {
@@ -827,14 +842,29 @@
 
         function populateGrid() {
             Object.keys(curriculum).forEach(path => {
+                // Por nivel, conservando el orden dentro de cada uno.
+                curriculum[path].sort((a, b) => Number(a.lv) - Number(b.lv));
                 const modules = curriculum[path];
                 const lang = getLang();
+                let lastLevel = null;
                 const trackLabel = path === 'linux' ? 'Linux' : 'Bash';
                 modules.forEach((m, idx) => {
                     const list = path === 'linux'
                         ? document.getElementById('linux-modules')
                         : document.getElementById('bash-modules');
                     if (!list) return;
+                    if (String(m.lv) !== lastLevel) {
+                        lastLevel = String(m.lv);
+                        const blurbs = path === 'linux' ? (LINUX_LEVEL_BLURB[lang === 'es' ? 'es' : 'en'] || {}) : {};
+                        const head = document.createElement('div');
+                        head.className = 'learn-level-head';
+                        head.dataset.lv = lastLevel;
+                        head.innerHTML =
+                            '<span class="learn-level-head__num">' + (lang === 'es' ? 'Nivel ' : 'Level ') + escapeHtml(lastLevel) + '</span>' +
+                            (blurbs[lastLevel] ? '<span class="learn-level-head__name">' + escapeHtml(blurbs[lastLevel]) + '</span>' : '') +
+                            '<span class="learn-level-head__count"></span>';
+                        list.appendChild(head);
+                    }
                     const cid = learnLessonMap[m.id] || m.id;
                     const title = m.name[lang] || m.name.en;
                     const div = document.createElement('div');
@@ -852,8 +882,8 @@
                     }
                     const n = idx + 1;
                     div.innerHTML = `
+                        <span class="module-num" aria-hidden="true">${String(n).padStart(2, '0')}</span>
                         <div class="module-info">
-                            <span class="module-lesson">${trackLabel} · ${n}/${modules.length}</span>
                             <span class="module-name">${escapeHtml(title)}</span>
                             <span class="module-meta">${escapeHtml(m.meta)}</span>
                         </div>

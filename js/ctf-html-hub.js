@@ -346,7 +346,7 @@
             const statFiltered = document.getElementById('ctf-stat-filtered');
             const statSolved = document.getElementById('ctf-stat-solved');
             const statPoints = document.getElementById('ctf-stat-points');
-            const CTF_PAGE_SIZE = 8;
+            const CTF_PAGE_SIZE = 12;
             const categoryOrder = ['Web', 'Crypto', 'Pwn', 'Forensics', 'OSINT', 'Rev', 'Programming', 'Hardware'];
             let currentModalChallengeId = null;
 
