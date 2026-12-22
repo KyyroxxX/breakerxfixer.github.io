@@ -2228,8 +2228,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     let lbPublicProfileEscBound = false;
 
-    const PP_LEARN_TOTAL_LINUX = 32;
-    const PP_LEARN_TOTAL_BASH = 50;
+    const PP_LEARN_TOTAL_LINUX = 60; // misiones de js/learn-linux.js
+    const PP_LEARN_TOTAL_BASH = 60;  // misiones de js/learn-bash.js
     /** Inverted from learn.html learnLessonMap: challenge id (BA-/LX-) -> short module id. Avoids double-counting when markCompleted() stores both. */
     const PP_LEARN_CH_ID_TO_MOD = {
         'BA-1.1': 'bash1', 'BA-1.2': 'bash2', 'BA-2.1': 'bash3', 'BA-2.2': 'bash4', 'BA-3.1': 'bash5', 'BA-3.2': 'bash6', 'BA-4.1': 'bash7', 'BA-5.1': 'bash8', 'BA-6.1': 'bash9', 'BA-6.2': 'bash10', 'BA-6.3': 'bash11', 'BA-7.1': 'bash12', 'BA-7.2': 'bash13', 'BA-7.3': 'bash14', 'BA-8.1': 'bash15', 'BA-8.2': 'bash16', 'BA-8.3': 'bash17', 'BA-9.1': 'bash18', 'BA-9.2': 'bash19', 'BA-9.3': 'bash20', 'BA-10.1': 'bash21', 'BA-10.2': 'bash22', 'BA-10.3': 'bash23', 'BA-11.1': 'bash24', 'BA-11.2': 'bash25', 'BA-11.3': 'bash26', 'BA-12.1': 'bash27', 'BA-12.2': 'bash28', 'BA-12.3': 'bash29', 'BA-13.1': 'bash30', 'BA-13.2': 'bash31', 'BA-13.3': 'bash32', 'BA-14.1': 'bash33', 'BA-14.2': 'bash34', 'BA-14.3': 'bash35', 'BA-15.1': 'bash36', 'BA-15.2': 'bash37', 'BA-15.3': 'bash38', 'BA-16.1': 'bash39', 'BA-16.2': 'bash40', 'BA-16.3': 'bash41', 'BA-17.1': 'bash42', 'BA-17.2': 'bash43', 'BA-17.3': 'bash44', 'BA-18.1': 'bash45', 'BA-18.2': 'bash46', 'BA-18.3': 'bash47', 'BA-19.1': 'bash48', 'BA-19.2': 'bash49', 'BA-19.3': 'bash50',
@@ -3728,7 +3728,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <span class="podium-rank-num">#${realIdx + 1}</span>
                         </div>
                         <div class="podium-avatar">${avatarContent}</div>
-                        <div class="podium-name">${p.username}${betaPod}</div>
+                        <div class="podium-name">${escapeHtml(p.username)}${betaPod}</div>
                         <div class="podium-pts">${p.points.toLocaleString()} PTS</div>
                         <div class="podium-meta"><span class="podium-tier" style="color:${rankInfo.color}">${rankInfo.name}</span> · <span class="podium-momentum">⚡ ${mo}</span> · ${fl} flags</div>
                         ${!isSelf ? `<button class="lb-add-btn" data-peer-id="${p.id}" onclick="event.stopPropagation();window._socialAddFriend('${p.id}', this)" data-en="+ Add" data-es="+ Añadir">+ Add</button>` : ''}
@@ -3816,7 +3816,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <td>
                             <div class="lb-user">
                                 <div class="lb-avatar-sm">${avatarContent}</div>
-                                <div class="lb-user__name"><span class="lb-username">${p.username}</span>${betaTag}</div>
+                                <div class="lb-user__name"><span class="lb-username">${escapeHtml(p.username)}</span>${betaTag}</div>
                             </div>
                         </td>
                         <td class="lb-tier-cell" style="color:${rankInfo.color}">${rankInfo.name}</td>

@@ -5,6 +5,12 @@
  * - Conserva paginación y submit de flags.
  */
 (function () {
+    // Nombre visible de una categoría según el idioma (la clave interna no cambia).
+    var CAT_ES = { Crypto: 'Cripto', Forensics: 'Forense', Programming: 'Programación', Rev: 'Reversing' };
+    function catLabel(cat) {
+        return (localStorage.getItem('lang') || 'es') === 'en' ? cat : (CAT_ES[cat] || cat);
+    }
+
     function diffEs(d) {
         return String(d).replace('Easy', 'Fácil').replace('Medium', 'Media').replace('Hard', 'Difícil');
     }
@@ -194,7 +200,7 @@
                 document.getElementById('ctf-modal-meta').innerHTML =
                     '<span class="badge points-badge">' + esc(m.points) + ' PTS</span>' +
                     '<span class="badge ' + esc(m.diffClass) + '">' + esc(lang === 'es' ? diffEs(m.difficulty) : m.difficulty) + '</span>' +
-                    '<span class="badge">' + esc(m.category) + '</span>' +
+                    '<span class="badge">' + esc(catLabel(m.category)) + '</span>' +
                     (isOnline ? '<span class="badge badge--online">' + (lang === 'es' ? 'ONLINE' : 'ONLINE') + '</span>' : '');
                 // Enunciado completo y pistas, que se despliegan de una en una.
                 const brief = (lang === 'es' ? m.briefES : m.briefEN) || desc;
@@ -216,6 +222,7 @@
                             : 'Solve it from your own machine with curl or the browser. The in-browser terminal has no internet, so this challenge is not done from it.');
                 }
                 document.getElementById('ctf-modal-desc').innerHTML = esc(brief);
+                document.getElementById('ctf-modal-desc').classList.toggle('is-online', isOnline);
                 document.getElementById('ctf-modal-ops').innerHTML = hints.length
                     ? '<div class="ctf-hints">' + hints.map(function (h, i) {
                         return '<details class="ctf-hint"><summary>' + (lang === 'es' ? 'Pista ' : 'Hint ') + (i + 1) + '</summary><p>' + esc(h) + '</p></details>';
@@ -313,7 +320,7 @@
                     const active = currentCategory === cat.toLowerCase() ? ' is-active' : '';
                     html +=
                         '<button type="button" class="ctf-side-cat' + active + '" data-cat="' + cat.toLowerCase() + '">' +
-                        '<span>' + esc(cat) + '</span><b>' + counts[cat] + '</b></button>';
+                        '<span>' + esc(catLabel(cat)) + '</span><b>' + counts[cat] + '</b></button>';
                 });
                 categoryList.innerHTML = html;
 
@@ -439,7 +446,7 @@
                                 '<div class="ctf-card-meta">' +
                                 '<span class="badge points-badge">' + esc(m.points) + ' PTS</span>' +
                                 '<span class="badge ' + esc(m.diffClass) + '" data-en="' + esc(m.difficulty) + '" data-es="' + esc(diffEs(m.difficulty)) + '">' + esc(m.difficulty) + '</span>' +
-                                '<span class="badge">' + esc(m.category) + '</span>' +
+                                '<span class="badge">' + esc(catLabel(m.category)) + '</span>' +
                                 (m.endpoint ? '<span class="badge badge--online">ONLINE</span>' : '') +
                                 '</div>' +
                                 '<p class="ctf-card-summary" data-en="' + esc(summaryEn) + '" data-es="' + esc(summaryEs) + '">' + esc(summaryEn) + '</p>' +
@@ -452,7 +459,7 @@
                         listContainer.insertAdjacentHTML(
                             'beforeend',
                             '<section class="ctf-cat-section">' +
-                                '<header class="ctf-cat-section__head"><h3>' + esc(cat) + '</h3><span>' + rows.length + '</span></header>' +
+                                '<header class="ctf-cat-section__head"><h3>' + esc(catLabel(cat)) + '</h3><span>' + rows.length + '</span></header>' +
                                 '<div class="ctf-card-grid">' + cards + '</div>' +
                             '</section>'
                         );

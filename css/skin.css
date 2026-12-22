@@ -2626,7 +2626,7 @@ body.page-ctf #ctf-modal-desc {
 }
 
 /* La primera línea de los retos web es el endpoint: se resalta como código */
-body.page-ctf #ctf-modal-desc::first-line {
+body.page-ctf #ctf-modal-desc.is-online::first-line {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   color: var(--tone);
@@ -3530,3 +3530,96 @@ body.fx-intro .ctf-card:nth-child(n+7), body.fx-intro .module-item:nth-child(n+7
 
 .fx-sound-btn:hover { color: var(--text); border-color: var(--line-strong); }
 .fx-sound-btn[aria-pressed="false"] { color: var(--text-3); }
+
+/* En pantallas táctiles, los botones pequeños ganan altura para el dedo */
+@media (pointer: coarse) {
+  .ctf-card-open, .lang-toggle, .fx-sound-btn, .tty__btn, .tty__chip, .link-arrow,
+  .learn-level-pill, .lb-tab-btn, .ctf-side-cat, .pane-terminal__btn {
+    min-height: 40px;
+  }
+
+  .link-arrow, .ctf-card-open { display: inline-flex; align-items: center; }
+  .lang-toggle { align-items: center; }
+}
+
+@media (pointer: coarse) {
+  .tty__try button { min-height: 40px; }
+}
+
+/* Cabecera en móviles estrechos: que quepan sonido, idioma, entrar y menú */
+@media (max-width: 430px) {
+  .site-header__tools { gap: 6px; }
+  .site-header__inner { gap: 8px; }
+  .fx-sound-btn { width: 1.85rem; height: 1.85rem; min-height: 0; }
+  .brand__name { font-size: 0.95rem; }
+  #auth-btn { padding-inline: 0.7rem; }
+}
+
+/* Cabecera de la lección en móvil: el título ocupa su propia fila y nada se
+   parte letra a letra; los botones de acción van debajo, a lo ancho. */
+@media (max-width: 700px) {
+  body.page-learn .ite-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 56px;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  body.page-learn .ite-header__left { flex: 1 1 100%; min-width: 0; }
+  body.page-learn .ite-crumb { flex: 1 1 auto; min-width: 0; }
+
+  body.page-learn .ite-section {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body.page-learn .ite-section > * { flex: none; }
+  body.page-learn .ite-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  body.page-learn .ite-controls { flex: 1 1 100%; display: flex; gap: 8px; }
+  body.page-learn .ite-controls .ite-action { flex: 1; }
+
+  /* La altura del cuerpo descuenta la cabecera, que ahora mide lo que necesite */
+  body.page-learn #ite-overlay { flex-direction: column; }
+  body.page-learn .ite-body { flex: 1 1 auto; height: auto; min-height: 0; }
+}
+
+/* Clasificación de CiberRuta: sin hueco muerto por encima */
+.cr-board { margin-top: var(--sp-4); }
+
+/* Lección de Bash en móvil: enunciado y editor necesitan más alto que la
+   terminal, y el enunciado nunca se queda en una rendija. */
+@media (max-width: 900px) {
+  body.page-learn .ite-body:has(.ite-practice-column--bash) {
+    grid-template-rows: minmax(0, 60%) minmax(0, 1fr);
+  }
+
+  body.page-learn .ite-left .pane-instructions { min-height: 130px; }
+
+  body.page-learn .ite-left .bash-learn-panel {
+    min-height: 150px;
+    flex: 0 1 46%;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  /* El botón «Enviar y validar» siempre a la vista: el editor cede altura */
+  body.page-learn .ite-body:has(.ite-practice-column--bash) { grid-template-rows: minmax(0, 64%) minmax(0, 1fr); }
+  body.page-learn .ite-left .bash-learn-panel { min-height: 200px; }
+  body.page-learn .ite-left .bash-learn-panel textarea { min-height: 64px; height: 64px; flex: 1 1 64px; }
+  body.page-learn .ite-left .bash-learn-panel .scratch-hint,
+  body.page-learn .ite-left .bash-learn-panel > p { display: none; }
+}
+
+/* Barra de la terminal en móvil: los botones se desplazan en vez de cortarse */
+@media (max-width: 700px) {
+  .tty__bar { gap: 8px; }
+  .tty__actions { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; max-width: 100%; }
+  .tty__actions::-webkit-scrollbar { display: none; }
+  .tty__actions > * { flex: none; }
+  .tty__title { display: none; }
+}
