@@ -111,7 +111,7 @@
     };
 
     const say = (text, color) => {
-        if (vm.term) vm.term.write('\r\n\x1b[' + color + 'm' + text + '\x1b[0m\r\n');
+        if (vm.term) vm.term.write('\r\n\x1b[' + color + 'm' + String(text).replace(/\n/g, '\r\n') + '\x1b[0m\r\n');
         vm.send('\n');
     };
 
@@ -143,11 +143,15 @@
         }
         let ok = false;
         let missing = [];
+        let reason = '';
         try {
             const files = await snapshot();
             // Algunas misiones preguntan algo que solo sabe la máquina (un PID, un tamaño…).
             if (lesson.probe) files['@probe'] = (await vm.exec(lesson.probe, 15000)).output;
-            ok = !!lesson.validator(files, HOME + '/ctf');
+            // El validador responde true, false o un texto que explica el fallo.
+            const verdict = lesson.validator(files, HOME + '/ctf');
+            ok = verdict === true;
+            if (typeof verdict === 'string') reason = verdict;
             if (ok) missing = lessons.keyRules(modId, await sourceFor(files, code));
         } catch (_) {
             ok = false;
@@ -157,7 +161,7 @@
             post({ type: 'CHALLENGE_SUCCESS', modId });
             return;
         }
-        const hint = missing.length ? missingText(missing) : ((es() ? lesson.hint : (lesson.hintEn || lesson.hint)) || '');
+        const hint = missing.length ? missingText(missing) : (reason || (es() ? lesson.hint : (lesson.hintEn || lesson.hint)) || '');
         say(tr('✗ Todavía no. ', '✗ Not yet. ') + hint, '33');
         post({ type: 'BASH_LEARN_RESULT', ok: false, hint });
     };
@@ -170,6 +174,15 @@
         const name = cfg.kind === 'file' ? cfg.file : '.learn_submit.sh';
         await vm.writeFile('.bxf_learn', String(content).replace(/\r\n/g, '\n'));
         await vm.exec('cp /mnt/.bxf_learn ' + HOME + '/ctf/' + name + '; chmod +x ' + HOME + '/ctf/' + name);
+        if (cfg.run) {
+            // Misiones con casos de prueba: se ejecutan todos, sin teclado y con límite de tiempo.
+            await vm.writeFile('.bxf_run', cfg.run);
+            await vm.exec('cd ' + HOME + '/ctf && timeout 25 bash /mnt/.bxf_run </dev/null; rm -f /mnt/.bxf_run', 40000);
+            // En la terminal se enseña lo que imprime el primer caso, como referencia.
+            const first = (await vm.exec('cat ' + HOME + '/ctf/.t/0.out ' + HOME + '/ctf/.t/0.err 2>/dev/null | head -20')).output;
+            if (first.trim() && vm.term) vm.term.write('\r\n' + first.replace(/\n/g, '\r\n'));
+            return;
+        }
         const command = cfg.kind === 'file' ? cfg.postRun : 'bash .learn_submit.sh';
         if (!command) return;
         // Sin entrada interactiva y con límite de tiempo: un script que espera teclado no bloquea la comprobación.

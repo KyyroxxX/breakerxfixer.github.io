@@ -99,7 +99,9 @@ y abre `http://localhost:8090`. El servidor reenvía `/__supabase/` al proyecto 
 | `main.js` | Idioma, sesión, panel de cuenta, ranking y perfiles |
 | `js/` | CTF, concursos, writeups de la comunidad, administración, terminal animada de la portada y editor del modo concurso |
 | `terminal.html`, `assets/v86/` | La terminal: un Linux real en el navegador con el emulador v86 (`js/terminal-vm.js`) |
-| `learn-terminal.html`, `js/learn-terminal.js`, `js/learn-lessons.js` | La terminal de cada lección de Learn y lo que comprueba: resultado esperado y comandos o construcciones obligatorias |
+| `js/learn-linux.js`, `js/learn-bash.js` | Las misiones de Learn: 40 de Linux (se resuelven en la terminal) y 45 de Bash (se escribe un script y se prueba con varios casos). Textos, pistas y comprobaciones |
+| `learn-terminal.html`, `js/learn-terminal.js`, `js/learn-lessons.js` | La terminal de cada misión y el motor que la comprueba |
+| `assets/v86/learn-seed.sh` | El escenario sobre el que preguntan las misiones |
 | `reto.html`, `js/contest-room.js` | Sala de un reto de concurso: editor, Linux real para probar y envío al juez |
 | `assets/v86/profile.sh` | Perfil de la shell: órdenes que la imagen mínima no trae (`file`, `tar -z`, `ss`, `timeout`…) |
 | `_writeups/`, `_layouts/` | Writeups en Markdown y su plantilla (Jekyll) |

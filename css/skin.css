@@ -2602,3 +2602,11 @@ body.page-learn .exercise-steps li .step-code {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* Learn · el motivo del fallo se lee como un bloque, con sus saltos de línea */
+body.page-learn .validation-card p {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  text-align: left;
+}
