@@ -244,6 +244,21 @@
                     ? '<strong>' + (lang === 'es' ? 'Archivos del reto' : 'Challenge files') + '</strong>' + assets +
                       (m.endpoint ? '' : '<a class="asset-link asset-link--term" href="/terminal.html?reto=' + encodeURIComponent(m.id) + '" target="_blank" rel="noopener">' + (lang === 'es' ? 'Resolver en la terminal' : 'Solve in the terminal') + '</a>')
                     : '';
+                // Enlace a la sesión de CiberRuta que enseña este tipo de reto.
+                var crUrl = window.BXFCiberRuta && window.BXFCiberRuta.linkFor(m);
+                var crEl = document.getElementById('ctf-modal-ciberruta');
+                if (!crEl) {
+                    crEl = document.createElement('p');
+                    crEl.id = 'ctf-modal-ciberruta';
+                    crEl.className = 'ctf-ciberruta';
+                    var assetsEl = document.getElementById('ctf-modal-assets');
+                    assetsEl.parentNode.insertBefore(crEl, assetsEl.nextSibling);
+                }
+                crEl.hidden = !crUrl;
+                if (crUrl) {
+                    crEl.innerHTML = (lang === 'es' ? '¿No sabes por dónde empezar? ' : 'Not sure where to start? ') +
+                        '<a href="' + esc(crUrl) + '" target="_blank" rel="noopener">' + (lang === 'es' ? 'Apréndelo en CiberRuta' : 'Learn it in CiberRuta') + '</a>';
+                }
 
                 document.getElementById('ctf-modal-flag-input').value = '';
                 syncModalSolveState(m.id, lang);

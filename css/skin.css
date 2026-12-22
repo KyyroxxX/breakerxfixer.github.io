@@ -3239,3 +3239,98 @@ body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-column: 1; 
   border-color: rgba(166, 227, 161, 0.4) !important;
   color: var(--ok, #a6e3a1) !important;
 }
+
+/* ============================================================
+   CiberRuta: la ruta guiada de la misma cuenta (js/ciberruta.js)
+   ============================================================ */
+.site-nav__ext::after {
+  content: "↗";
+  margin-left: 0.25em;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+.home-ciberruta__box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  padding: var(--sp-5);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.home-ciberruta__box > div { flex: 1 1 420px; min-width: 0; }
+
+.home-ciberruta__continue {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--sp-3);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.home-ciberruta__continue[hidden] { display: none; }
+
+/* Bloque del perfil público y clasificación */
+.cr-route { margin: 0 0 var(--sp-2); font-weight: 600; }
+
+.cr-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.cr-bar > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fixer);
+}
+
+.cr-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.cr-stat {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.cr-stat b { display: block; font-family: var(--font-mono); font-size: var(--fs-md, 1rem); }
+.cr-stat span { color: var(--text-3); font-size: var(--fs-xs); }
+
+.cr-certs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3); }
+
+.cr-note { margin: var(--sp-3) 0 0; color: var(--text-3); font-size: var(--fs-xs); line-height: 1.5; }
+
+.cr-board { margin-top: var(--sp-6); margin-bottom: var(--sp-6); }
+.cr-board[hidden] { display: none; }
+.cr-board__title { font-size: var(--fs-lg); }
+.cr-board .lb-table-wrapper { margin-top: var(--sp-3); }
+
+/* Enlaces desde un reto y desde un nivel de Learn terminado */
+.ctf-ciberruta { margin: var(--sp-3) 0 0; color: var(--text-3); font-size: var(--fs-sm); }
+.ctf-ciberruta[hidden] { display: none; }
+
+.learn-level-head__more {
+  margin-left: auto;
+  color: var(--fixer);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+/* Con CiberRuta en el menú, en pantallas medianas no cabe todo: «Acerca de»
+   se queda solo en el pie (por debajo de 940px el menú ya es desplegable). */
+@media (min-width: 941px) and (max-width: 1280px) {
+  .site-nav a[href="/aboutus.html"] { display: none; }
+}

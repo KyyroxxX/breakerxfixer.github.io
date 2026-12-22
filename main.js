@@ -2869,6 +2869,8 @@ document.addEventListener("DOMContentLoaded", () => {
             p = prof;
         }
         ensurePublicProfileModal();
+        // js/ciberruta.js añade aquí el progreso que el usuario haya publicado en CiberRuta.
+        window.dispatchEvent(new CustomEvent('bxf-profile-open', { detail: { userId: p.id, username: p.username } }));
         const modal = document.getElementById('bxf-public-profile');
         const pts = p.points || 0;
         const rankInfo = getRankInfo(pts);
