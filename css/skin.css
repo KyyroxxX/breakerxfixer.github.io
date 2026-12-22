@@ -3233,3 +3233,9 @@ body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-column: 1; 
   body.page-learn .ite-body > .ite-practice-column { grid-column: 1; grid-row: 2; }
   body.page-learn.ite-term-max .ite-body > .ite-practice-column { grid-row: 1; }
 }
+
+/* Enlace «Resolver en la terminal» en la ficha de un reto de archivo */
+.asset-link--term {
+  border-color: rgba(166, 227, 161, 0.4) !important;
+  color: var(--ok, #a6e3a1) !important;
+}

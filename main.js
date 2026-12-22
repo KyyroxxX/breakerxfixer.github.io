@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const setLanguage = (lang) => {
+        window.setLanguage = setLanguage; // lo usa prefs-sync.js al recuperar el idioma de la cuenta
         localStorage.setItem('lang', lang);
         document.documentElement.lang = lang;
 

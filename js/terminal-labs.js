@@ -22,10 +22,13 @@
     function vm() { return window.bxfTerminal || null; }
 
     async function waitReady() {
-        const v = vm();
-        if (!v) return null;
-        for (let i = 0; i < 120 && !v.ready; i++) await new Promise((r) => setTimeout(r, 300));
-        return v.ready ? v : null;
+        // La máquina puede no existir aún (carga por URL) o estar arrancando: hasta ~90 s.
+        for (let i = 0; i < 300; i++) {
+            const v = vm();
+            if (v && v.ready) return v;
+            await new Promise((r) => setTimeout(r, 300));
+        }
+        return null;
     }
 
     function say(text, color) {
@@ -117,7 +120,16 @@
         bar.insertBefore(btn, bar.firstChild);
     }
 
+    // terminal.html?reto=ID carga ese reto al arrancar (enlace desde la ficha del CTF).
+    function autoload() {
+        const id = new URLSearchParams(location.search).get('reto');
+        const ch = id && challenges.find((c) => c.id === id.toUpperCase());
+        if (ch) load(ch);
+    }
+
     window.BXFTermLabs = { open };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoload);
+    else autoload();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
     else mount();
 })();

@@ -241,7 +241,8 @@
                     })
                     .join('');
                 document.getElementById('ctf-modal-assets').innerHTML = assets
-                    ? '<strong>' + (lang === 'es' ? 'Archivos del reto' : 'Challenge files') + '</strong>' + assets
+                    ? '<strong>' + (lang === 'es' ? 'Archivos del reto' : 'Challenge files') + '</strong>' + assets +
+                      (m.endpoint ? '' : '<a class="asset-link asset-link--term" href="/terminal.html?reto=' + encodeURIComponent(m.id) + '" target="_blank" rel="noopener">' + (lang === 'es' ? 'Resolver en la terminal' : 'Solve in the terminal') + '</a>')
                     : '';
 
                 document.getElementById('ctf-modal-flag-input').value = '';
