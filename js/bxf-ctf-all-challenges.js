@@ -384,9 +384,13 @@
         titleEN: c.t[1],
         descES: c.d[0],
         descEN: c.d[1],
-        // El endpoint se muestra antes del enunciado.
-        briefES: c.ep + '\n\n' + c.brief[0],
-        briefEN: c.ep + '\n\n' + c.brief[1],
+        // El endpoint, etiquetado (no es un comando de la terminal), y un aviso:
+        // los retos web se resuelven desde tu equipo, no desde la terminal del
+        // navegador, que no tiene internet.
+        briefES: 'Objetivo (' + c.ep.split(' ')[0] + '): ' + c.ep.split(' ').slice(1).join(' ') + '\n\n' + c.brief[0]
+            + '\n\nResuélvelo desde tu equipo con curl o el navegador. La terminal del navegador no tiene internet, así que los retos web no se hacen desde ella.',
+        briefEN: 'Target (' + c.ep.split(' ')[0] + '): ' + c.ep.split(' ').slice(1).join(' ') + '\n\n' + c.brief[1]
+            + '\n\nSolve it from your own machine with curl or the browser. The in-browser terminal has no internet, so web challenges are not done from it.',
         hintsES: c.hints.map((h) => h[0]),
         hintsEN: c.hints.map((h) => h[1]),
         points: POINTS[c.diff],

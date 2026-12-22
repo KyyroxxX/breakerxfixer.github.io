@@ -47,39 +47,5 @@
     // La terminal se carga en un iframe: al terminar de cargar se le pasa el tamaño guardado.
     iframe.addEventListener('load', sendFont);
 
-    // ---------- Tirador entre el editor y la terminal ----------
-    const splitter = document.createElement('div');
-    splitter.className = 'ite-splitter';
-    splitter.setAttribute('role', 'separator');
-    splitter.setAttribute('aria-orientation', 'horizontal');
-    splitter.title = tr('Arrastra para repartir el espacio', 'Drag to resize');
-    column.insertBefore(splitter, pane);
-
-    const applyHeight = (px) => {
-        const max = column.clientHeight - 250; // el editor conserva sitio para sus botones
-        const h = Math.max(140, Math.min(max > 140 ? max : 140, px));
-        column.style.setProperty('--term-h', h + 'px');
-        return h;
-    };
-    const saved = Number(localStorage.getItem(SPLIT_KEY));
-    if (saved > 0) column.style.setProperty('--term-h', saved + 'px');
-
-    splitter.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        splitter.setPointerCapture(e.pointerId);
-        document.body.classList.add('ite-resizing'); // el iframe deja de capturar el ratón mientras se arrastra
-        const move = (ev) => {
-            const h = applyHeight(column.getBoundingClientRect().bottom - ev.clientY);
-            try { localStorage.setItem(SPLIT_KEY, String(Math.round(h))); } catch (_) { /* sin almacenamiento */ }
-        };
-        const up = () => {
-            document.body.classList.remove('ite-resizing');
-            splitter.removeEventListener('pointermove', move);
-            splitter.removeEventListener('pointerup', up);
-            splitter.removeEventListener('pointercancel', up);
-        };
-        splitter.addEventListener('pointermove', move);
-        splitter.addEventListener('pointerup', up);
-        splitter.addEventListener('pointercancel', up);
-    });
+    // El tirador se retiró: la terminal ocupa toda su columna.
 })();

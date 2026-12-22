@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
     <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
     <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
-    <link rel="stylesheet" href="/css/skin.css?v=5.2.0">
+    <link rel="stylesheet" href="/css/skin.css?v=5.3.0">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="/main.js?v=3.5.0" defer></script>
     <script src="/js/terminal-bg.js?v=1.0.0" defer></script>
@@ -206,11 +206,8 @@
                     <button type="button" id="ite-lesson-prev" class="ite-lesson-nav-btn" disabled aria-label="Previous lesson">‹</button>
                     <button type="button" id="ite-lesson-next" class="ite-lesson-nav-btn" disabled aria-label="Next lesson">›</button>
                 </div>
-                <div class="ite-breadcrumb">
-                    <span class="ite-breadcrumb__muted" data-en="Learn" data-es="Aprender">Learn</span>
-                    <span class="ite-breadcrumb__sep" aria-hidden="true">/</span>
-                    <span id="ite-track-label" class="ite-breadcrumb__track">Linux</span>
-                    <span class="ite-breadcrumb__sep" aria-hidden="true">/</span>
+                <div class="ite-crumb">
+                    <div class="ite-section" id="ite-section"></div>
                     <h2 class="ite-title" id="ite-module-name">Lesson</h2>
                 </div>
             </div>
@@ -696,8 +693,26 @@
             const m = curriculum[path].find(x => x.id === id);
             const title = m.name[lang] || m.name.en;
             document.getElementById('ite-module-name').textContent = title;
-            const tl = document.getElementById('ite-track-label');
-            if (tl) tl.textContent = path === 'linux' ? (lang === 'es' ? 'Linux' : 'Linux') : 'Bash';
+            // Cabecera marcada: pista del track, nivel con su nombre y posición en la ruta.
+            const track = path === 'linux' ? window.BXF_LINUX_TRACK : window.BXF_BASH_TRACK;
+            const levelName = ((track && track.levels[lang === 'es' ? 'es' : 'en']) || {})[m.lv] || '';
+            const total = curriculum[path].length;
+            const posN = curriculum[path].findIndex(x => x.id === id) + 1;
+            const sec = document.getElementById('ite-section');
+            if (sec) sec.innerHTML =
+                '<span class="ite-section__track ite-section__track--' + path + '">' + (path === 'linux' ? 'Linux' : 'Bash') + '</span>' +
+                '<span class="ite-section__level">' + (lang === 'es' ? 'Nivel ' : 'Level ') + m.lv + (levelName ? ' · ' + escapeHtml(levelName) : '') + '</span>' +
+                '<span class="ite-section__pos">' + posN + ' / ' + total + '</span>';
+            // Distribución como la sala de concurso: enunciado y editor a la izquierda, terminal a la derecha.
+            const body = document.querySelector('.ite-body');
+            let leftCol = body.querySelector('.ite-left');
+            if (!leftCol) {
+                leftCol = document.createElement('div');
+                leftCol.className = 'ite-left';
+                body.insertBefore(leftCol, body.firstChild);
+            }
+            leftCol.appendChild(document.querySelector('.pane-instructions'));
+            leftCol.appendChild(document.getElementById('bash-learn-panel'));
             // «Qué hacer» solo aparece si la lección lo trae (las misiones de Linux van directas al objetivo).
             const directivesEl = document.getElementById('ite-directives');
             directivesEl.textContent = m.directives[lang] || '';
@@ -1131,7 +1146,7 @@
         </div>
     </footer>
     <!-- /bxf:footer -->
-    <script src="/js/learn-layout.js?v=1.0.0" defer></script>
+    <script src="/js/learn-layout.js?v=1.1.0" defer></script>
 </body>
 
 </html>

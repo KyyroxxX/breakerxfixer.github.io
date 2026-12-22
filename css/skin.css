@@ -2910,3 +2910,126 @@ body.page-ctf .ctf-hint p {
   color: var(--text-3);
   font-size: var(--fs-xs);
 }
+
+/* ============================================================
+   Learn · lección con distribución de la sala de concurso
+   Enunciado + editor a la izquierda, terminal a la derecha, y una cabecera
+   que marca el track, el nivel y la posición en la ruta.
+   ============================================================ */
+body.page-learn .ite-crumb {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+body.page-learn .ite-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.page-learn .ite-section__track {
+  padding: 0.14rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.page-learn .ite-section__track--linux {
+  border-color: rgba(137, 180, 250, 0.4);
+  background: var(--fixer-dim);
+  color: var(--fixer);
+}
+
+body.page-learn .ite-section__track--bash {
+  border-color: rgba(203, 166, 247, 0.4);
+  background: var(--mauve-dim);
+  color: var(--mauve);
+}
+
+body.page-learn .ite-section__level {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+body.page-learn .ite-section__pos {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-learn .ite-title {
+  font-size: var(--fs-lg);
+}
+
+/* Dos columnas: izquierda (enunciado + editor), derecha (terminal) */
+body.page-learn .ite-body {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - 56px);
+  gap: 0;
+}
+
+body.page-learn .ite-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+body.page-learn .ite-left .pane-instructions {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-right: 0;
+  overflow-y: auto;
+}
+
+/* El editor de scripts, fijo abajo a la izquierda, como en la sala de reto */
+body.page-learn .ite-left .bash-learn-panel {
+  flex: 0 0 auto;
+  height: 46%;
+  min-height: 220px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+/* La columna derecha es solo la terminal, a toda altura */
+body.page-learn .ite-practice-column,
+body.page-learn .ite-practice-column--bash,
+body.page-learn .ite-practice-column--linux {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Ya no hay editor y terminal apilados: fuera el tirador */
+body.page-learn .ite-splitter {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body.page-learn .ite-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(120px, 42%) minmax(0, 1fr);
+  }
+
+  body.page-learn .ite-left {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.page-learn .ite-left .bash-learn-panel {
+    height: auto;
+    flex: 0 0 auto;
+    min-height: 180px;
+  }
+}
