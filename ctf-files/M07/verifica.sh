@@ -26,4 +26,4 @@ case "$alg" in
 esac
 sub=$(campo "$datos" sub); rol=$(campo "$datos" rol)
 echo "Token aceptado: $sub ($rol)"
-abre "$sub:$rol" 998570d91eb6bd4fc48bda14a601cc8652cd57e38ab473cf7f || echo "403 No tienes permiso para abrir la sala"
+abre "$sub:$rol" 998570d916aaa34efaa7dd06a401e79e15c363b095a82bdb756b || echo "403 No tienes permiso para abrir la sala"

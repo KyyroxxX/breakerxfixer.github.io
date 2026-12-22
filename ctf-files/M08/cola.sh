@@ -31,7 +31,7 @@ case "$1" in
     a=$(awk '$2=="A"{print $4; exit}' "$pagos"); b=$(awk '$2=="B"{print $4; exit}' "$pagos")
     if [ -n "$a" ] && [ -n "$b" ]; then
       echo "ALERTA: el mismo vale se ha pagado dos veces"
-      abre "$a+$b" 7abc2ea045f5737ab5fe33550c2ea5b58adca5b24c14d1bb2bbc8b
+      abre "$a+$b" 7abc2ea04ff3767ea4fe2352073abeb5989fa7a45a29dab629e08b
     else echo "Todo en orden: ningun vale duplicado"; fi ;;
   reiniciar) : > "$pagos"; echo "Cola reiniciada" ;;
   *) sed -n '2,5p' "$0" ;;

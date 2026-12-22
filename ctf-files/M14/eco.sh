@@ -29,4 +29,4 @@ read -r -p "Mensaje: " mensaje
 if [ "$en_canary" != "$canary" ]; then echo "*** stack smashing detected ***"; exit 134; fi
 echo "Mensaje recibido. Volviendo a 0x$retorno"
 [ "$retorno" = 1b920408 ] && { echo "Adios."; exit 0; }
-abre "$retorno" 1149928a80d4e28b5cfbebf3f60cc88bc7bd2266d00386d3 || { echo "Violacion de segmento"; exit 139; }
+abre "$retorno" 1149928a80d4e28b5cfbebe7ff0bcf94d090043ad30fd99d32c6f74a62 || { echo "Violacion de segmento"; exit 139; }

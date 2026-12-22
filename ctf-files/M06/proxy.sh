@@ -41,5 +41,5 @@ case "${ruta%/}" in
   /latest/meta-data/hostname) echo "rele-07.interno" ;;
   /latest/meta-data/iam)   echo "security-credentials/" ;;
   /latest/meta-data/iam/security-credentials) echo "rele-nocturno" ;;
-  *) abre "${ruta%/}" aaff58bbbb775d557e45077ef8d5c219bb19715d7ab2a55241cf56c468 || { echo "404 No existe"; exit 1; } ;;
+  *) abre "${ruta%/}" aaff58bbb86c5c72757f1d7ed5c9c832fc5f74706eb5a556129e5f || { echo "404 No existe"; exit 1; } ;;
 esac

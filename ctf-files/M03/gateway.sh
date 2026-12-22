@@ -19,6 +19,6 @@ case "$ruta" in
 esac
 nombre=$(printf '%s' "${cabecera%%:*}" | tr 'A-Z' 'a-z')
 valor=$(printf '%s' "${cabecera#*:}" | tr -d ' ')
-abre "$nombre:$valor" 7050208acd8ff0b7a60b1242dc0d8ce1642f52d1a64f6bf8ce257d4402b256 && exit 0
+abre "$nombre:$valor" 7050208ac38fe1a3b00b1242e70eb2e5722f69d7e47274ec8874604417a3 && exit 0
 echo "403 Solo nodos internos de staging"
 exit 1

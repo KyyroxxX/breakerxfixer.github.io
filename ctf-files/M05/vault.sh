@@ -32,5 +32,5 @@ case "$ruta" in
   /vault/publico/mapa.txt)
     printf '%s\n' '/vault' '|-- publico' '|   |-- bienvenida.txt' '|   `-- mapa.txt' '`-- interno' '    |-- personal' '    `-- red' '        `-- config.ini   <- solo administradores' ;;
   /vault/publico/bienvenida.txt) echo "Bienvenido al vault. Aqui solo se sirven documentos publicos." ;;
-  *) abre "$ruta" 6a578bcabab5ab4fb59140b0803e4e748bd526e5613d3e2d6a57277e068195 || { echo "404 No existe"; exit 1; } ;;
+  *) abre "$ruta" 6a578bcabaa5bc5b98904ca5901351729ed515cf6d622223505278714199 || { echo "404 No existe"; exit 1; } ;;
 esac

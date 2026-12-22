@@ -17,6 +17,6 @@ huella=$(printf '%s' "$badge" | sha256sum | cut -d' ' -f1)
 grep -qx "$huella" sesiones.db   || { echo "401 El badge no existe"; exit 1; }
 ! grep -qx "$huella" revocadas.txt || { echo "401 Badge revocado"; exit 1; }
 # TODO: comprobar tambien la fecha de caducidad
-abre "$badge" f48d2bd39dd18a38ce375c34eaeaaf0179871956b76be499 && exit 0
+abre "$badge" f48d2bd39dd18a38ce375c34eae3ba11429f2f56a56efa95b40eb20cfc39 && exit 0
 echo "403 Este badge no es de operador"
 exit 1
