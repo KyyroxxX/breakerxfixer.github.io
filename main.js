@@ -1900,7 +1900,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let lbPrevIndexMap = new Map();
     let lbTablePage = 1;
     const LB_TABLE_PAGE_SIZE = 10;
-    const BXF_ADMIN_HANDLES = ['K1R0X', '0xwinter', 'areman-05'];
+    const BXF_ADMIN_HANDLES = ['K1R0X', 'joizri'];
+    /** Cuenta creadora de la plataforma: se muestra como «CREADOR» en la lista de staff. */
+    const BXF_CREATOR_HANDLES = new Set(['k1r0x']);
     /** Beta testers: etiqueta en leaderboard + caja dedicada (case-insensitive). */
     const BXF_BETA_TESTER_HANDLES = new Set(['pablo', 'keloka', 'pgaleote']);
     const isBetaTesterUsername = (username) => BXF_BETA_TESTER_HANDLES.has(String(username || '').toLowerCase());
@@ -2099,7 +2101,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="lb-avatar-sm">${getLbAvatarHtml(a.avatar_url)}</div>
                         <div>
                             <div class="lb-admin-support-name">@${escapeHtml(a.username)}</div>
-                            <div class="lb-admin-support-meta">${pts} PTS · ADMIN</div>
+                            <div class="lb-admin-support-meta">${pts} PTS · ${BXF_CREATOR_HANDLES.has(String(a.username || '').toLowerCase()) ? 'CREADOR' : 'ADMIN'}</div>
                         </div>
                     </div>
                     <div class="lb-admin-support-actions">
