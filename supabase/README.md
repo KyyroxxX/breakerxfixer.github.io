@@ -127,3 +127,12 @@ El ritmo por sí solo **nunca pone un aviso**: la función solo sanciona cuando
 Claude basa la infracción en un pegado grande o en una coincidencia con otro
 participante (`STRIKE_BASES`). Un caso apoyado solo en el ritmo queda guardado
 como revisión para que lo mire un administrador.
+
+## Gestión desde la página de Concursos
+
+`js/contest-manage.js` añade a `contests.html`, solo para profesores y
+administradores, «+ Nuevo» en el catálogo y «Editar» / «Borrar» en el concurso
+abierto. Usa las mismas funciones que el panel del profesor
+(`teacher_create_contest`, `teacher_update_contest`, `teacher_delete_contest`):
+un profesor gestiona los concursos que ha creado y un administrador, todos.
+Las plantillas no se pueden editar ni borrar.
