@@ -3,14 +3,20 @@
 # de datos de la web no llegue a pausarse.
 #
 # Usa la clave pública (anon) del proyecto, la misma que ya va en main.js.
-# Ojo: GitHub desactiva los flujos programados tras 60 días sin commits en el
-# repo; si llega ese aviso por correo, basta con pulsar «Enable workflow».
+# GitHub desactiva los flujos programados tras 60 días sin actividad en el
+# repo. Para que no ocurra, el segundo trabajo hace un commit mínimo cuando
+# llevan 45 días sin ninguno (actualiza la fecha de .github/keepalive).
 name: Mantener Supabase activo
 
 on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+    inputs:
+      forzar_commit:
+        description: Hacer el commit de actividad aunque no hayan pasado 45 días (para probarlo)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -35,3 +41,28 @@ jobs:
               exit 1
             fi
           done
+
+  # Mantiene vivo el propio flujo: sin actividad en el repo, GitHub lo apaga.
+  actividad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit mínimo si el repo lleva 45 días parado
+        run: |
+          set -euo pipefail
+          last=$(git log -1 --format=%ct)
+          days=$(( ( $(date +%s) - last ) / 86400 ))
+          echo "Días desde el último commit: $days"
+          if [ "$days" -lt 45 ] && [ "${{ inputs.forzar_commit }}" != "true" ]; then
+            echo "No hace falta."
+            exit 0
+          fi
+          date -u +"%Y-%m-%d" > .github/keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive
+          git commit -m "Actividad automática para que el keep-alive siga programado"
+          git push
