@@ -30,6 +30,8 @@ const STRIKE_MIN_CONFIDENCE = 0.9; // por debajo, la infracción queda para un a
 // ventana son contexto: como mucho avisan a un administrador para que lo mire.
 const STRIKE_BASES = ["large_paste", "peer_match"];
 const PEER_SIMILAR = 0.6;          // parecido a partir del cual dos scripts «coinciden»
+const PEER_STRIKE = 0.75;          // y a partir del cual puede contar como prueba de copia
+const SAME_STRUCTURE = 0.85;       // mismo esqueleto aunque cambien nombres y mensajes
 const FLAGS_TO_ALERT = 3;          // indicios que bastan para avisar aunque Claude no lo marque
 const MIN_SECONDS_BETWEEN_REVIEWS = 20;
 const MINUTES_BETWEEN_ALERTS = 15; // por participante y reto
@@ -76,6 +78,7 @@ Es una infracción clara (violation, confianza alta) cuando:
 Indicios que por sí solos nunca pasan de suspicious, pero que juntos sí merecen que lo mire una persona:
 - salir muchas veces de la ventana, sobre todo si al volver escribe un tramo de corrido (bursts_after_return): encaja con leer la solución en otro sitio y transcribirla;
 - escribir un script largo de arriba abajo, casi sin borrar, sin saltar por el código y sin probar nada hasta el final (delete_ratio bajo, linear_ratio alto, chars_at_first_run cercano al total), o con un ritmo muy constante (interval_cv bajo);
+- pegar el script a trozos pequeños (pastes y pasted altos con typed bajo), no tener grabación (recorded: false) o tener el mismo esqueleto que otro con los nombres cambiados;
 - copiar el texto del enunciado (statement_copies), tener la ventana a media pantalla (narrow_window_ratio) o texto que aparece sin teclearlo (scripted_inserts).
 Todos caben en alguien honrado: hay quien domina el ejercicio, lo trae pensado, consulta la documentación o tiene una pantalla pequeña. Un script corto no dice nada por su ritmo.
 
@@ -106,6 +109,15 @@ function shingles(script: string): Set<string> {
   for (let i = 0; i + 2 < t.length; i++) out.add(t[i] + " " + t[i + 1] + " " + t[i + 2]);
   return out;
 }
+/** El esqueleto del script: nombres propios y textos fuera, para ver copias con las variables cambiadas. */
+function skeleton(script: string): Set<string> {
+  const own = new Set<string>();
+  for (const m of script.matchAll(/\b([A-Za-z_]\w*)(?=\+?=|\s*\(\)|\[)|\b(?:for|local|readonly|declare|let)\s+(?:-\w+\s+)*([A-Za-z_]\w*)/g)) own.add(m[1] ?? m[2]);
+  for (const m of script.matchAll(/\bread\b(?:\s+-\w+)*(?:\s+(?:"[^"]*"|'[^']*'))?((?:\s+[A-Za-z_]\w*)+)/g)) m[1].trim().split(/\s+/).forEach((v) => own.add(v));
+  const flat = script.replace(/^\s*#.*$/gm, "").replace(/(echo|printf|-r?p)(\s+)("[^"]*"|'[^']*')/g, (_, c, s, t) => c + s + "TXT " + (t.match(/\$\(\([^)]*\)\)|\$\{?\w+/g) ?? []).join(" "))
+    .replace(/[A-Za-z_]\w*/g, (w) => own.has(w) ? "V" : w);
+  return shingles(flat);
+}
 function similarity(a: Set<string>, b: Set<string>): number {
   if (a.size < 8 || b.size < 8) return 0; // demasiado corto para comparar
   let common = 0;
@@ -118,12 +130,12 @@ function similarity(a: Set<string>, b: Set<string>): number {
 type Ev = [number, string, ...unknown[]];
 export function measure(events: Ev[], scriptChars: number) {
   const s = {
-    minutes: 0, typed: 0, deleted: 0, pasted: 0, big_pastes: 0, scripted_inserts: 0,
+    minutes: 0, typed: 0, deleted: 0, pasted: 0, pastes: 0, big_pastes: 0, scripted_inserts: 0, scripted_chars: 0,
     away_count: 0, away_seconds: 0, longest_away_seconds: 0, bursts_after_return: 0,
     statement_copies: 0, narrow_window_ratio: 0, runs: 0, submits: 0, chars_at_first_run: null as number | null,
     delete_ratio: 0, linear_ratio: 0, interval_cv: null as number | null, max_chars_per_minute: 0,
   };
-  if (!events.length) return { signals: s, flags: [] as string[] };
+  if (!events.length) return { signals: s, flags: [] as string[], strong: false };
   let len = 0, blurAt: number | null = null, returnAt: number | null = null, burst = 0;
   let lastPos: number | null = null, keys = 0, linear = 0, lastKey = 0, pasteAt = 0;
   let narrowSince: number | null = null, narrowMs = 0;
@@ -150,9 +162,9 @@ export function measure(events: Ev[], scriptChars: number) {
       lastPos = pos + ins.length;
     } else if (kind === "p" || kind === "d") {
       const n = Number(e[2]) || 0;
-      s.pasted += n; if (n >= 150) s.big_pastes++;
+      s.pasted += n; if (n >= 10) s.pastes++; if (n >= 150) s.big_pastes++;
       pasteAt = t;
-    } else if (kind === "x") s.scripted_inserts++;
+    } else if (kind === "x") { s.scripted_inserts++; s.scripted_chars += Number(e[2]) || 0; pasteAt = t; }
     else if (kind === "b") { if (blurAt === null) blurAt = t; endBurst(); }
     else if (kind === "f") {
       if (blurAt !== null) {
@@ -187,16 +199,20 @@ export function measure(events: Ev[], scriptChars: number) {
   const flags: string[] = [];
   const span = (sec: number) => sec >= 90 ? `${Math.round(sec / 60)} min` : `${sec} s`;
   if (s.big_pastes) flags.push(`Ha pegado ${s.big_pastes === 1 ? "un bloque grande" : s.big_pastes + " bloques grandes"} (${s.pasted} caracteres pegados en total)`);
-  if (s.away_count >= 8 || s.away_seconds >= 180) flags.push(`Ha salido de la ventana ${s.away_count} veces, ${span(s.away_seconds)} en total (la más larga, ${span(s.longest_away_seconds)})`);
+  const chopped = !s.big_pastes && s.pastes >= 3 && s.pasted >= scriptChars * 0.5 && s.typed < scriptChars * 0.6;
+  if (chopped) flags.push(`Ha pegado el script a trozos: ${s.pastes} pegados, ${s.pasted} caracteres`);
+  if (s.away_count >= 8 || s.away_seconds >= 180) flags.push(`Ha salido de la ventana ${s.away_count === 1 ? "una vez" : s.away_count + " veces"}, ${span(s.away_seconds)} en total (la más larga, ${span(s.longest_away_seconds)})`);
   if (s.bursts_after_return >= 3) flags.push(`${s.bursts_after_return} veces ha vuelto de otra ventana y ha escrito un tramo de corrido`);
   const beforeEnd = s.chars_at_first_run === null || s.chars_at_first_run >= scriptChars * 0.8;
-  if (s.typed >= 250 && s.delete_ratio < 0.03 && s.linear_ratio >= 0.95 && beforeEnd) flags.push(`Ha escrito ${s.typed} caracteres seguidos, casi sin corregir y sin probar hasta el final`);
+  if (s.typed >= 250 && s.delete_ratio < 0.04 && s.linear_ratio >= 0.95 && beforeEnd) flags.push(`Ha escrito ${s.typed} caracteres seguidos, casi sin corregir y sin probar hasta el final`);
   if (s.interval_cv !== null && s.interval_cv < 0.35) flags.push("Teclea a un ritmo inusualmente constante");
   if (s.max_chars_per_minute >= 550) flags.push(`Ha llegado a ${s.max_chars_per_minute} pulsaciones por minuto`);
   if (s.statement_copies) flags.push("Ha copiado el texto del enunciado");
-  if (s.scripted_inserts) flags.push("Ha aparecido texto en el editor sin teclearlo ni pegarlo");
+  if (s.scripted_inserts) flags.push(`Han aparecido ${s.scripted_chars} caracteres en el editor sin teclearlos ni pegarlos`);
   if (s.narrow_window_ratio >= 0.5) flags.push("Ha tenido el navegador a media pantalla la mayor parte del tiempo");
-  return { signals: s, flags };
+  // Estos bastan por sí solos para que lo mire una persona.
+  const strong = chopped || s.scripted_chars >= 80;
+  return { signals: s, flags, strong };
 }
 
 // ---------- Avisos a los administradores ----------
@@ -329,10 +345,34 @@ Deno.serve(async (req) => {
 
   const events = (chunks ?? []).reverse().flatMap((c) => Array.isArray(c.events) ? c.events as Ev[] : [])
     .filter((e) => Array.isArray(e) && typeof e[0] === "number").sort((a, b) => a[0] - b[0]);
-  const { signals, flags } = measure(events, script.length);
+  const { signals, flags, strong: measuredStrong } = measure(events, script.length);
+  let strong = measuredStrong;
+  if (!events.length && script.length >= 80) {
+    flags.push("No hay grabación de su sesión: puede haberla bloqueado o ha fallado su conexión");
+    strong = true;
+  }
   if (source) {
     const { data: who } = await admin.from("profiles").select("username").eq("id", source.id).maybeSingle();
     flags.push(`Se parece un ${Math.round(source.similarity * 100)} % al script de ${who?.username ?? "otro participante"}, que lo tuvo antes`);
+  } else {
+    // Copia con los nombres cambiados: distinto texto, mismo esqueleto, y el otro lo tuvo antes.
+    const mineSk = skeleton(script);
+    const firstSeen = (mine ?? []).find((m) => similarity(mineSk, skeleton(m.script)) >= SAME_STRUCTURE)?.created_at ?? new Date().toISOString();
+    let twin: { user: string; sim: number } | null = null;
+    if (mineSk.size >= 30) {
+      for (const o of others ?? []) {
+        if (o.created_at >= firstSeen) continue;
+        const sim = similarity(mineSk, skeleton(o.script));
+        if (sim >= SAME_STRUCTURE && (!twin || sim > twin.sim)) twin = { user: o.user_id, sim };
+      }
+    }
+    if (twin) {
+      const { data: who } = await admin.from("profiles").select("username").eq("id", twin.user).maybeSingle();
+      flags.push(`Tiene el mismo esqueleto (${Math.round(twin.sim * 100)} %) que el script de ${who?.username ?? "otro participante"}, que lo tuvo antes, con otros nombres o mensajes`);
+      // En ejercicios cortos el esqueleto puede coincidir sin copiar: solo basta por sí
+      // solo si el script es largo; si no, hace falta que lo acompañe otro indicio.
+      if (mineSk.size >= 60 || flags.length >= 2) strong = true;
+    }
   }
 
   const dossier = {
@@ -374,7 +414,7 @@ Deno.serve(async (req) => {
   if (!["clean", "suspicious", "violation"].includes(verdict.verdict)) return json({ skipped: "bad_verdict" });
   const confidence = Math.min(1, Math.max(0, Number(verdict.confidence) || 0));
   // Coincidir con otro solo sanciona a quien lo tuvo después.
-  const provable = verdict.basis === "peer_match" ? !!source : STRIKE_BASES.includes(verdict.basis);
+  const provable = verdict.basis === "peer_match" ? !!source && source.similarity >= PEER_STRIKE : STRIKE_BASES.includes(verdict.basis);
   const isStrike = contest.integrity_mode === "auto" && verdict.verdict === "violation" &&
     confidence >= STRIKE_MIN_CONFIDENCE && provable;
   const evidence = [`base: ${verdict.basis}`, ...(verdict.evidence ?? [])].slice(0, 12);
@@ -408,7 +448,7 @@ Deno.serve(async (req) => {
   const disqualified = !!applied?.disqualified;
 
   // Aviso a los administradores, sin repetirlo por cada envío.
-  if (review && (verdict.verdict !== "clean" || flags.length >= FLAGS_TO_ALERT)) {
+  if (review && (verdict.verdict !== "clean" || strong || flags.length >= FLAGS_TO_ALERT)) {
     const since = new Date(Date.now() - MINUTES_BETWEEN_ALERTS * 60000).toISOString();
     const { data: recent } = await admin
       .from("contest_integrity_reviews").select("id")
