@@ -87,6 +87,8 @@ Todos caben en alguien honrado: hay quien domina el ejercicio, lo trae pensado, 
 
 A favor del participante: correcciones, saltos, pausas y pruebas intercaladas son lo normal en quien escribe su propia solución. Si el script creció así, un pegado posterior de tamaño parecido es casi seguro su propio código recolocado.
 
+Si "only_since_last_warning" es true, ya se le puso un aviso en este reto y se borró su trabajo: solo ves lo que ha hecho después. Júzgalo por eso, sin tener en cuenta que antes copió.
+
 Lo que cuenta "own_pasted" es código que ya estaba en su editor y ha recolocado: no es indicio de nada, aunque en el registro de actividad figure como un pegado.
 Que otros se parezcan a este participante solo dice algo de él si alguno lo tuvo antes. Si ninguno lo tuvo antes, lo normal es que le hayan copiado a él: no lo marques por eso, ya se avisará de los otros.
 
@@ -243,6 +245,25 @@ export function measure(events: Ev[], scriptChars: number) {
   return { signals: s, flags, strong };
 }
 
+/**
+ * Lo ocurrido después del último aviso: por lo de antes ya se le ha sancionado.
+ * Las horas de los eventos son del reloj del participante y la del aviso es del
+ * servidor; el desfase se deduce de cuándo llegó cada trozo de grabación.
+ */
+export function sinceStrike(chunks: { events: Ev[]; created_at: string }[], strikeMs: number): Ev[] {
+  const all = chunks.flatMap((c) => c.events).sort((a, b) => a[0] - b[0]);
+  if (!strikeMs || !all.length) return all;
+  const lags = chunks.filter((c) => c.events.length).map((c) => new Date(c.created_at).getTime() - Math.max(...c.events.map((e) => e[0])));
+  const cut = strikeMs - Math.min(...lags);
+  return all.filter((e) => e[0] > cut);
+}
+
+/** Caracteres del script que la grabación no explica: ni tecleados, ni pegados, ni ya puestos al abrir. */
+export function unexplained(events: Ev[], s: { typed: number; pasted: number; own_pasted: number; scripted_chars: number }, scriptChars: number): number {
+  const start = events.find((e) => e[1] === "i");
+  return Math.max(0, scriptChars - s.typed - s.pasted - s.own_pasted - s.scripted_chars - String(start?.[2] ?? "").length);
+}
+
 /** Caracteres escritos sin ninguna captura de pantalla cerca. `shots`: horas de las capturas, en orden. */
 export function typedOffScreen(events: Ev[], shots: number[]): number {
   let chars = 0, i = 0;
@@ -330,6 +351,7 @@ Deno.serve(async (req) => {
   const callerId = auth?.user?.id;
   if (!callerId) return json({ error: "NOT_AUTHENTICATED" }, 401);
 
+  const startedAt = new Date().toISOString();
   const body = await req.json().catch(() => ({}));
   const contestId: string | undefined = body.contest_id;
   const challengeCode: string | undefined = body.challenge_code;
@@ -353,16 +375,27 @@ Deno.serve(async (req) => {
     .eq("contest_id", contestId).eq("user_id", userId).maybeSingle();
   if (dq) return json({ disqualified: true, strikes: 3 });
 
+  // Los envíos los manda el juez con su número: se revisa siempre y con el script
+  // que él guardó, para que nadie se salte la revisión pidiendo otra justo antes.
+  let submitted: string | null = null;
+  if (body.submission_id) {
+    const { data: sent } = await admin
+      .from("contest_judgements").select("script")
+      .eq("id", body.submission_id).eq("contest_id", contestId).eq("challenge_code", challengeCode).eq("user_id", userId)
+      .gt("created_at", new Date(Date.now() - 180000).toISOString()).maybeSingle();
+    submitted = sent?.script ?? null;
+  }
+
   // Límite: una revisión cada pocos segundos por participante y reto.
   const { data: last } = await admin
     .from("contest_integrity_reviews").select("created_at")
     .eq("contest_id", contestId).eq("user_id", userId).eq("challenge_code", challengeCode)
     .order("created_at", { ascending: false }).limit(1).maybeSingle();
-  if (last && Date.now() - new Date(last.created_at).getTime() < MIN_SECONDS_BETWEEN_REVIEWS * 1000) {
+  if (last && !submitted && Date.now() - new Date(last.created_at).getTime() < MIN_SECONDS_BETWEEN_REVIEWS * 1000) {
     return json({ skipped: "rate_limited" });
   }
 
-  const [{ data: challenge }, { data: activity }, { data: mine }, { data: others }, { data: chunks }, { data: profile }] = await Promise.all([
+  const [{ data: challenge }, { data: activity }, { data: mine }, { data: others }, { data: chunks }, { data: profile }, { data: struck }] = await Promise.all([
     admin.from("contest_challenges").select("title, description")
       .eq("contest_id", contestId).eq("code", challengeCode).maybeSingle(),
     admin.from("contest_activity").select("event, detail, created_at")
@@ -374,13 +407,18 @@ Deno.serve(async (req) => {
     admin.from("contest_submissions").select("user_id, script, created_at")
       .eq("contest_id", contestId).eq("challenge_code", challengeCode).neq("user_id", userId)
       .order("created_at", { ascending: false }).limit(800),
-    admin.from("contest_replays").select("events")
+    admin.from("contest_replays").select("events, created_at")
       .eq("contest_id", contestId).eq("challenge_code", challengeCode).eq("user_id", userId)
       .order("id", { ascending: false }).limit(1000),
     admin.from("profiles").select("username").eq("id", userId).maybeSingle(),
+    // El último aviso anterior a esta revisión: lo de antes ya está sancionado.
+    admin.from("contest_integrity_reviews").select("created_at")
+      .eq("contest_id", contestId).eq("challenge_code", challengeCode).eq("user_id", userId).eq("action", "strike")
+      .lt("created_at", startedAt).order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  const strikeMs = struck ? new Date(struck.created_at).getTime() : 0;
 
-  const script = (typeof body.script === "string" && body.script.trim() ? body.script : mine?.[mine.length - 1]?.script) ?? "";
+  const script = submitted ?? (typeof body.script === "string" && body.script.trim() ? body.script : mine?.[mine.length - 1]?.script) ?? "";
   if (!script.trim()) return json({ skipped: "no_script" });
 
   // Quién tuvo antes una versión parecida de este script: el que copia es el segundo.
@@ -403,11 +441,20 @@ Deno.serve(async (req) => {
     }));
   const source = ranked.find((p) => p.wrote_it_first);
 
-  const events = (chunks ?? []).reverse().flatMap((c) => Array.isArray(c.events) ? c.events as Ev[] : [])
-    .filter((e) => Array.isArray(e) && typeof e[0] === "number").sort((a, b) => a[0] - b[0]);
+  const recording = (chunks ?? []).reverse().map((c) => ({
+    created_at: String(c.created_at),
+    events: (Array.isArray(c.events) ? c.events as Ev[] : []).filter((e) => Array.isArray(e) && typeof e[0] === "number"),
+  }));
+  const recorded = recording.some((c) => c.events.length > 0);
+  const events = sinceStrike(recording, strikeMs);
   const { signals, flags, strong: measuredStrong } = measure(events, script.length);
   let strong = measuredStrong, hadItBefore = !!source;
-  if (!events.length && script.length >= 80) {
+  const unknown = recorded ? unexplained(events, signals, script.length) : 0;
+  if (unknown >= 150 && unknown >= script.length * 0.3) {
+    flags.push(`La grabación no explica de dónde salen ${unknown} caracteres del script`);
+    strong = true;
+  }
+  if (!recorded && script.length >= 80) {
     flags.push("No hay grabación de su sesión: puede haberla bloqueado o ha fallado su conexión");
     strong = true;
   }
@@ -417,7 +464,7 @@ Deno.serve(async (req) => {
   if (rule?.screen_required && events.length) {
     const { data: shots } = await admin.rpc("contest_screens", { p_contest_id: contestId, p_user_id: userId, p_challenge_code: challengeCode });
     if (Array.isArray(shots)) {
-      const looked = await Promise.all(pickShots(shots.map((x) => String(x[0]))).map(async (path) => {
+      const looked = await Promise.all(pickShots(shots.filter((x) => Number(x[1]) > strikeMs).map((x) => String(x[0]))).map(async (path) => {
         const { data: file } = await admin.storage.from("contest-screens").download(path);
         if (!file) return [];
         const bytes = new Uint8Array(await file.arrayBuffer());
@@ -470,9 +517,10 @@ Deno.serve(async (req) => {
       script: script.slice(0, MAX_SCRIPT_CHARS),
       script_chars: script.length,
       similar_since: mineSince,
-      recorded: events.length > 0,
+      recorded,
+      only_since_last_warning: strikeMs > 0,
       signals, flags,
-      activity: [...(activity ?? [])].reverse().map((a) => ({ at: a.created_at, event: a.event, ...a.detail })),
+      activity: [...(activity ?? [])].filter((a) => new Date(a.created_at).getTime() > strikeMs).reverse().map((a) => ({ at: a.created_at, event: a.event, ...a.detail })),
     },
     other_participants: ranked,
   };
@@ -512,7 +560,7 @@ Deno.serve(async (req) => {
   // Coincidir con otro solo sanciona a quien lo tuvo después.
   const provable = verdict.basis === "peer_match" ? !!source && source.similarity >= PEER_STRIKE
     // Un pegado solo es prueba si lo pegado venía de fuera (con grabación se sabe).
-    : verdict.basis === "large_paste" && (!events.length || signals.pasted >= script.length * 0.5);
+    : verdict.basis === "large_paste" && (!recorded || signals.pasted >= script.length * 0.5);
   const isStrike = contest.integrity_mode === "auto" && verdict.verdict === "violation" &&
     confidence >= STRIKE_MIN_CONFIDENCE && provable;
   const evidence = [`base: ${verdict.basis}`, ...(verdict.evidence ?? [])].slice(0, 12);
@@ -534,16 +582,18 @@ Deno.serve(async (req) => {
     })
     .select("id").single();
 
-  let applied: { strikes?: number; disqualified?: boolean } | null = null;
+  let applied: { strikes?: number; disqualified?: boolean; duplicate?: boolean } | null = null;
   if (isStrike && review) {
     const { data, error } = await admin.rpc("contest_apply_strike", {
-      p_contest_id: contestId, p_user_id: userId, p_challenge_code: challengeCode, p_review_id: review.id,
+      p_contest_id: contestId, p_user_id: userId, p_challenge_code: challengeCode, p_review_id: review.id, p_started: startedAt,
     });
     if (error) console.error("strike", error.message);
     else applied = data ?? { strikes: 1 };
   }
   const strikes = Number(applied?.strikes ?? 0);
   const disqualified = !!applied?.disqualified;
+  // La misma copia, ya sancionada mientras se revisaba: no puntúa, pero no se avisa dos veces.
+  if (applied?.duplicate) return json({ strike: true, strikes, disqualified, summary: verdict.summary });
 
   // Aviso a los administradores, sin repetirlo por cada envío. En signals.emailed
   // queda si el correo salió.

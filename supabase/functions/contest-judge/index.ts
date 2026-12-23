@@ -237,7 +237,7 @@ Deno.serve(async (req) => {
       apikey: Deno.env.get("SUPABASE_ANON_KEY")!,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ contest_id: contestId, challenge_code: challengeCode, script }),
+    body: JSON.stringify({ contest_id: contestId, challenge_code: challengeCode, script, submission_id: slot.id }),
     signal: AbortSignal.timeout(JUDGE_BUDGET_MS + 10000),
   }).then((r) => r.json()).catch(() => null);
 
