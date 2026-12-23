@@ -41,6 +41,8 @@
     let solved = false;   // resuelto: ya no se envía, pero se puede seguir probando
     let reviewTimer = null;
     let vm = null;
+    let gated = false;    // falta compartir la pantalla (concursos con screen_required)
+    let screenRec = null;
 
     const es = () => document.documentElement.lang !== 'en';
     const tr = (a, b) => (es() ? a : b);
@@ -53,6 +55,7 @@
     $('room-contest').textContent = ctx.contestTitle || '';
     $('room-back').href = returnUrl;
     $('verdict-back').href = returnUrl;
+    $('screen-gate-back').href = returnUrl;
     document.title = ctx.challengeCode + ' · ' + (ctx.contestTitle || 'Concurso') + ' — Breaker x Fixer';
 
     // ---------- Tiempo que queda ----------
@@ -128,8 +131,8 @@
     const setBusy = (value) => {
         busy = value;
         // Probar necesita la máquina; enviar no: si Linux no arranca, el concurso sigue.
-        runBtn.disabled = value || locked || !vm || !vm.ready;
-        sendBtn.disabled = value || locked || solved;
+        runBtn.disabled = value || locked || gated || !vm || !vm.ready;
+        sendBtn.disabled = value || locked || gated || solved;
     };
 
     // ---------- Máquina Linux ----------
@@ -296,6 +299,7 @@
     //   i texto · e posición borrados insertado · p/d caracteres pegados/arrastrados
     //   x texto sin teclear · b/f sale/vuelve · c copia el enunciado
     //   w ancho de la ventana (% de la pantalla) · r prueba · s envía
+    //   g empieza a compartir la pantalla · h deja de compartirla · m más de un monitor
     const rec = {
         session: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)),
         seq: 0, buffer: [], last: code.value, off: false, sending: false, typed: false, pastedAt: 0
@@ -369,8 +373,81 @@
         logActivity('paste', { chars: text.length, lines: text.split('\n').length });
         if (text.length >= BIG_PASTE_CHARS) scheduleReview(1800);
     });
-    window.addEventListener('blur', () => { record('b'); logActivity('blur'); });
-    window.addEventListener('focus', () => { record('f'); logActivity('focus'); });
+    window.addEventListener('blur', () => { record('b'); logActivity('blur'); if (screenRec) screenRec.setAway(true); });
+    window.addEventListener('focus', () => { record('f'); logActivity('focus'); if (screenRec) screenRec.setAway(false); });
+
+    // ---------- Pantalla compartida ----------
+    // En los concursos con screen_required no se ve el reto hasta compartir la
+    // pantalla entera, y si se deja de compartir la sala se tapa otra vez. La
+    // norma la impone el juez en el servidor; esto es la parte visible.
+    const gateEl = $('screen-gate');
+    const gateMsg = (text) => { $('screen-gate-msg').textContent = text || ''; $('screen-gate-msg').hidden = !text; };
+    const setGate = (on, stopped) => {
+        gated = on;
+        gateEl.hidden = !on;
+        $('main').inert = on;
+        code.readOnly = on || locked;
+        setBusy(busy);
+        if (!on) return;
+        $('screen-gate-title').textContent = stopped
+            ? tr('Has dejado de compartir la pantalla', 'You stopped sharing your screen')
+            : tr('Este concurso graba tu pantalla', 'This contest records your screen');
+        $('screen-gate-go').textContent = stopped ? tr('Volver a compartir', 'Share again') : tr('Aceptar y compartir pantalla', 'Accept and share my screen');
+        $('screen-gate-go').focus();
+    };
+    const GATE_ERRORS = {
+        denied: ['No has dado permiso. Sin compartir la pantalla no puedes hacer este concurso.', 'You did not give permission. You cannot take this contest without sharing your screen.'],
+        'not-screen': ['Has elegido una ventana o una pestaña. Tiene que ser «Toda la pantalla».', 'You chose a window or a tab. It must be "Entire screen".'],
+        unsupported: ['Este navegador no puede compartir la pantalla. Entra desde un ordenador con Chrome, Edge o Firefox.', 'This browser cannot share the screen. Use a computer with Chrome, Edge or Firefox.']
+    };
+    const setupScreen = async () => {
+        // Si la columna todavía no existe o falla la red, el juez decide al enviar.
+        const { data } = await sb.from('contests').select('screen_required').eq('id', ctx.contestId).maybeSingle();
+        const required = data ? !!data.screen_required : !!ctx.screenRequired;
+        document.querySelectorAll('[data-screen-rule]').forEach((li) => { li.hidden = (li.dataset.screenRule === 'on') !== required; });
+        if (!required) { setGate(false); return; }
+        setGate(true);
+        const { data: s } = await sb.auth.getSession();
+        const userId = s && s.session ? s.session.user.id : null;
+        if (!userId) {
+            gateMsg(tr('Entra con tu cuenta para hacer el concurso.', 'Sign in to take the contest.'));
+            $('screen-gate-go').disabled = true;
+            return;
+        }
+        if (!window.BXFScreen || !window.BXFScreen.supported()) {
+            gateMsg(tr(GATE_ERRORS.unsupported[0], GATE_ERRORS.unsupported[1]));
+            $('screen-gate-go').disabled = true;
+            return;
+        }
+        const chip = $('room-rec');
+        screenRec = window.BXFScreen.create({
+            sb, userId, contestId: ctx.contestId, code: ctx.challengeCode, session: rec.session,
+            onStop() {
+                record('h');
+                flushRecording();
+                chip.dataset.kind = '';
+                setGate(true, true);
+            },
+            onTrouble(bad) {
+                chip.dataset.kind = bad ? 'bad' : 'screen';
+                chip.textContent = bad ? tr('no se guarda la pantalla: revisa tu conexión', 'screen not being saved: check your connection') : tr('pantalla grabada', 'screen recorded');
+            }
+        });
+        $('screen-gate-go').addEventListener('click', async () => {
+            const go = $('screen-gate-go');
+            go.disabled = true;
+            gateMsg('');
+            const res = await screenRec.start();
+            go.disabled = false;
+            if (res !== 'ok') { gateMsg(tr(GATE_ERRORS[res][0], GATE_ERRORS[res][1])); return; }
+            record('g');
+            if (window.screen.isExtended) record('m');
+            chip.dataset.kind = 'screen';
+            chip.textContent = tr('pantalla grabada', 'screen recorded');
+            setGate(false);
+            code.focus();
+        });
+    };
 
     // Ritmo de escritura: cada 30 s con actividad se manda un resumen de cómo se ha
     // escrito (recuentos, nunca el texto ni las teclas). Da contexto a la revisión:
@@ -408,7 +485,7 @@
 
     // ---------- Probar y enviar ----------
     async function runScript() {
-        if (busy || locked || !vm.ready) return;
+        if (busy || locked || gated || !vm.ready) return;
         setBusy(true);
         setState(tr('ejecutando…', 'running…'), 'run');
         try {
@@ -434,6 +511,7 @@
         CHALLENGE_NOT_FOUND: ['No se ha encontrado el reto.', 'Challenge not found.'],
         EMPTY_SCRIPT: ['El script está vacío.', 'The script is empty.'],
         SCRIPT_TOO_LONG: ['El script es demasiado largo.', 'The script is too long.'],
+        SCREEN_REQUIRED: ['No nos llegan las capturas de tu pantalla. Comprueba que la sigues compartiendo y tu conexión, y vuelve a enviarlo.', 'We are not receiving your screen. Check that you are still sharing it and your connection, then submit again.'],
         TOO_FAST: ['Espera unos segundos antes de volver a enviar.', 'Wait a few seconds before submitting again.'],
         JUDGE_BUSY: ['El juez está ocupado. Vuelve a enviarlo en un momento.', 'The judge is busy. Try again in a moment.'],
         JUDGE_UNAVAILABLE: ['El juez no está disponible ahora mismo. Tu script no se ha evaluado.', 'The judge is unavailable right now. Your script was not graded.'],
@@ -441,7 +519,7 @@
     };
 
     async function submit() {
-        if (busy || locked || solved) return;
+        if (busy || locked || gated || solved) return;
         if (!sb) return;
         const { data: sessionData } = await sb.auth.getSession();
         if (!sessionData || !sessionData.session) {
@@ -455,6 +533,7 @@
         logActivity('submit', { lines: code.value.split('\n').length }, true);
         record('s');
         await flushRecording(); // la revisión lee la grabación: que llegue antes que el envío
+        if (screenRec) await screenRec.now('submit');
         showVerdict('wait', tr('juez', 'judge'), tr('Evaluando tu envío', 'Grading your submission'),
             tr('Claude está ejecutando tu script con varios casos de prueba. Suele tardar menos de un minuto.',
                 'Claude is running your script against several test cases. It usually takes under a minute.'), [], false);
@@ -534,9 +613,11 @@
     };
 
     const waitForSupabase = (tries) => {
+        if (sb) return; // se llama desde dos sitios: que arranque una sola vez
         if (window._sbClient) {
             sb = window._sbClient;
             loadStanding();
+            setupScreen();
             return;
         }
         if (tries < 120) setTimeout(() => waitForSupabase(tries + 1), 50);
@@ -544,6 +625,7 @@
 
     setState(tr('guardado', 'saved'), '');
     bootVm(false);
+    if (ctx.screenRequired) setGate(true); // que el reto no se vea ni un momento
     document.addEventListener('DOMContentLoaded', () => waitForSupabase(0));
     if (document.readyState !== 'loading') waitForSupabase(0);
 })();

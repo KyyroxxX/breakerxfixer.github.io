@@ -522,7 +522,10 @@
                     var stateChip = solved
                         ? '<span class="contest-ch__chip contest-ch__chip--solved">' + esc(t('Resuelto', 'Solved')) + '</span>'
                         : '<span class="contest-ch__chip contest-ch__chip--open">' + esc(t('Activo', 'Open')) + '</span>';
-                    var bodyBlock = '<div class="contest-ch__body">' + escNl(c.description || '') + '</div>';
+                    var hideText = activeContest && activeContest.screen_required && !solved && submitOk;
+                    var bodyBlock = '<div class="contest-ch__body">' + (hideText
+                        ? esc(t('El enunciado se muestra al abrir el reto, con la pantalla compartida.', 'The statement is shown when you open the challenge, with your screen shared.'))
+                        : escNl(c.description || '')) + '</div>';
                     return (
                         '<article class="contest-ch contest-ch--selectable ' + stateCls + '" data-challenge-id="' + esc(cid) + '" data-challenge-code="' + esc(c.code) + '" data-challenge-title-raw="' + esc(c.title || "") + '" data-challenge-solve-mode="' + esc(String(c.solve_mode || "flag")) + '" data-challenge-points="' + esc(String(c.points || 0)) + '">' +
                         '<div class="contest-ch__surface">' +
@@ -596,6 +599,14 @@
                     '<span class="contest-meta__item">' + esc(fmtWindow(contest)) + '</span>' +
                     (remaining ? '<span class="contest-meta__item contest-meta__item--strong">' + esc(remaining) + '</span>' : '');
                 descEl.textContent = contest.description || '';
+                // Aparte del resto: si la columna no existe todavía, la página sigue funcionando.
+                const screenFlag = supabase.from('contests').select('screen_required').eq('id', contest.id).maybeSingle()
+                    .then(function (r) {
+                        contest.screen_required = !!(r && r.data && r.data.screen_required);
+                        if (!contest.screen_required || activeContestId !== contest.id || metaEl.querySelector('.contest-meta__item--screen')) return;
+                        metaEl.insertAdjacentHTML('beforeend', '<span class="contest-meta__item contest-meta__item--strong contest-meta__item--screen">' +
+                            esc(t('Graba tu pantalla · hace falta un ordenador', 'Records your screen · computer required')) + '</span>');
+                    }, function () {});
                 if (rankingLinkEl) {
                     rankingLinkEl.href = 'contest-leaderboard.html?id=' + encodeURIComponent(contest.id);
                     rankingLinkEl.hidden = false;
@@ -651,6 +662,7 @@
                 if (challengesHeadingEl) challengesHeadingEl.hidden = false;
                 if (progressEl) progressEl.hidden = false;
 
+                await screenFlag;
                 const { data: challenges, error } = await supabase
                     .from('contest_challenges')
                     .select('id,code,title,description,category,difficulty,points,position,is_enabled,content_focus,solve_mode')
@@ -819,6 +831,7 @@
                         // Del dato original: el textContent del HTML pierde los saltos de línea.
                         challengeDescription: rowData.description || (bodyNode ? bodyNode.textContent : ''),
                         endsAt: activeContest && activeContest.ends_at ? activeContest.ends_at : null,
+                        screenRequired: !!(activeContest && activeContest.screen_required),
                         returnUrl: '/contests.html?id=' + encodeURIComponent(activeContestId || '')
                     };
                 try {

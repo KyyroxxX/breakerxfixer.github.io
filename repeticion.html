@@ -36,8 +36,8 @@
     <script src="/social.js?v=3.3.1" defer></script>
     <script src="/tutorial.js?v=3.0.0" defer></script>
     <!-- /bxf:head -->
-    <link rel="stylesheet" href="/css/pages/contest-replay.css?v=1.0.1">
-    <script src="/js/contest-replay.js?v=1.0.1" defer></script>
+    <link rel="stylesheet" href="/css/pages/contest-replay.css?v=1.1.0">
+    <script src="/js/contest-replay.js?v=1.1.0" defer></script>
 </head>
 
 <body class="page-replay">
@@ -100,6 +100,7 @@
             <p class="muted" data-en="Everything a participant did in the editor, replayed. A sign is not proof: watch it and talk to the person before deciding." data-es="Lo que ha hecho un participante en el editor, repetido paso a paso. Un indicio no es una prueba: míralo y habla con la persona antes de decidir.">Lo que ha hecho un participante en el editor, repetido paso a paso. Un indicio no es una prueba: míralo y habla con la persona antes de decidir.</p>
         </header>
         <p class="rp__msg" id="rp-msg" role="status">Cargando…</p>
+        <a class="rp__back" id="rp-all" href="/repeticion.html?todas=1" hidden></a>
 
         <section id="rp-list" hidden aria-label="Avisos"></section>
 
@@ -120,6 +121,10 @@
                         <pre id="rp-code" tabindex="0" aria-label="Editor"></pre>
                         <div class="rp__away" id="rp-away" hidden>Fuera de la ventana</div>
                     </div>
+                    <figure class="rp__shot" id="rp-shot" hidden>
+                        <figcaption><b data-en="Their screen" data-es="Su pantalla">Su pantalla</b> <span id="rp-shot-when"></span></figcaption>
+                        <a id="rp-shot-link" target="_blank" rel="noopener" title="Abrir a tamaño completo"><img id="rp-shot-img" alt="Captura de la pantalla en ese momento" data-en-label="Screenshot at that moment" data-es-label="Captura de la pantalla en ese momento"></a>
+                    </figure>
                     <p class="rp__hint" data-en="Pauses are shortened to 3 seconds. The clock shows the real time." data-es="Las pausas se acortan a 3 segundos. El reloj marca el tiempo real.">Las pausas se acortan a 3 segundos. El reloj marca el tiempo real.</p>
                 </div>
                 <aside class="rp__info">

@@ -38,11 +38,12 @@
     <!-- /bxf:head -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" integrity="sha384-LJcOxlx9IMbNXDqJ2axpfEQKkAYbFjJfhXexLfiRJhjDU81mzgkiQq8rkV0j6dVh" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/pages/terminal.css?v=3.2.0">
-    <link rel="stylesheet" href="/css/pages/contest-room.css?v=4.0.2">
+    <link rel="stylesheet" href="/css/pages/contest-room.css?v=4.1.0">
     <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js" integrity="sha384-/nfmYPUzWMS6v2atn8hbljz7NE0EI1iGx34lJaNzyVjWGDzMv+ciUZUeJpKA3Glc" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js" integrity="sha384-AQLWHRKAgdTxkolJcLOELg4E9rE89CPE2xMy3tIRFn08NcGKPTsELdvKomqji+DL" crossorigin="anonymous" defer></script>
     <script src="/js/linux-vm.js?v=3.3.1" defer></script>
-    <script src="/js/contest-room.js?v=4.0.2" defer></script>
+    <script src="/js/contest-screen.js?v=1.0.0" defer></script>
+    <script src="/js/contest-room.js?v=4.1.0" defer></script>
 </head>
 
 <body class="page-terminal page-room">
@@ -123,7 +124,8 @@
                 <ul>
                     <li data-en="Write the solution here. Pasting a finished solution counts as copying: your work on the challenge is deleted and you get a warning. Three warnings disqualify you." data-es="La solución se escribe aquí. Pegar una solución ya hecha cuenta como copia: se borra tu trabajo en el reto y recibes un aviso. Con tres avisos quedas descalificado.">La solución se escribe aquí. Pegar una solución ya hecha cuenta como copia: se borra tu trabajo en el reto y recibes un aviso. Con tres avisos quedas descalificado.</li>
                     <li data-en="Every submission is run and graded by an AI judge (Claude)." data-es="Cada envío lo ejecuta y lo evalúa un juez de IA (Claude).">Cada envío lo ejecuta y lo evalúa un juez de IA (Claude).</li>
-                    <li data-en="This session is recorded: what you write in this editor and when, pastes, leaving the window, the window size, test runs and submissions. Never your screen, camera or other pages. If something looks off, an administrator can replay it and ask you about your script. It is deleted after 60 days." data-es="Esta sesión se graba: lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, su tamaño, las pruebas y los envíos. Nunca tu pantalla, tu cámara ni otras páginas. Si algo no cuadra, un administrador puede repasarla y preguntarte por tu script. Se borra a los 60 días.">Esta sesión se graba: lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, su tamaño, las pruebas y los envíos. Nunca tu pantalla, tu cámara ni otras páginas. Si algo no cuadra, un administrador puede repasarla y preguntarte por tu script. Se borra a los 60 días.</li>
+                    <li data-screen-rule="on" hidden data-en="This contest records your whole screen while you take it: images every few seconds, everything visible in them, no sound or camera. Close anything private first. If you stop sharing, the room is blocked. What you write in this editor and when, pastes, leaving the window, test runs and submissions are recorded too. Only the administrators and the contest teacher can see it, and an AI (Claude) checks the data and some images to detect copying. The screen is deleted after 14 days and the rest after 60." data-es="Este concurso graba toda tu pantalla mientras lo haces: imágenes cada pocos segundos, con todo lo que se vea en ella, sin sonido ni cámara. Cierra antes lo que sea privado. Si dejas de compartirla, la sala se bloquea. También se graba lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, las pruebas y los envíos. Solo pueden verlo los administradores y el profesor del concurso, y una IA (Claude) revisa los datos y algunas imágenes para detectar copias. La pantalla se borra a los 14 días y el resto a los 60.">Este concurso graba toda tu pantalla mientras lo haces: imágenes cada pocos segundos, con todo lo que se vea en ella, sin sonido ni cámara. Cierra antes lo que sea privado. Si dejas de compartirla, la sala se bloquea. También se graba lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, las pruebas y los envíos. Solo pueden verlo los administradores y el profesor del concurso, y una IA (Claude) revisa los datos y algunas imágenes para detectar copias. La pantalla se borra a los 14 días y el resto a los 60.</li>
+                    <li data-screen-rule="off" data-en="This session is recorded: what you write in this editor and when, pastes, leaving the window, the window size, test runs and submissions. Never your screen, camera or other pages. If something looks off, an administrator can replay it and ask you about your script. It is deleted after 60 days." data-es="Esta sesión se graba: lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, su tamaño, las pruebas y los envíos. Nunca tu pantalla, tu cámara ni otras páginas. Si algo no cuadra, un administrador puede repasarla y preguntarte por tu script. Se borra a los 60 días.">Esta sesión se graba: lo que escribes en este editor y cuándo, los pegados, las salidas de la ventana, su tamaño, las pruebas y los envíos. Nunca tu pantalla, tu cámara ni otras páginas. Si algo no cuadra, un administrador puede repasarla y preguntarte por tu script. Se borra a los 60 días.</li>
                 </ul>
             </details>
 
@@ -171,6 +173,24 @@
             </div>
         </section>
     </main>
+
+    <div class="verdict screen-gate" id="screen-gate" data-kind="wait" hidden role="dialog" aria-modal="true" aria-labelledby="screen-gate-title">
+        <div class="verdict__card">
+            <p class="verdict__kicker" data-en="screen recording" data-es="grabación de pantalla">grabación de pantalla</p>
+            <h2 id="screen-gate-title">Este concurso graba tu pantalla</h2>
+            <ul class="screen-gate__list">
+                <li data-en="Images of your whole screen are saved every few seconds while you are in the challenge. No sound, no camera." data-es="Mientras estás en el reto se guardan imágenes de toda tu pantalla cada pocos segundos. Sin sonido ni cámara.">Mientras estás en el reto se guardan imágenes de toda tu pantalla cada pocos segundos. Sin sonido ni cámara.</li>
+                <li data-en="Whatever is on screen will be seen: close chats, mail and anything private before you start." data-es="Se verá todo lo que tengas abierto: cierra antes chats, correo y cualquier cosa privada.">Se verá todo lo que tengas abierto: cierra antes chats, correo y cualquier cosa privada.</li>
+                <li data-en="Only the administrators and the contest teacher can see it, and an AI (Claude) checks some images to detect copying. It is deleted after 14 days." data-es="Solo pueden verla los administradores y el profesor del concurso, y una IA (Claude) revisa algunas imágenes para detectar copias. Se borra a los 14 días.">Solo pueden verla los administradores y el profesor del concurso, y una IA (Claude) revisa algunas imágenes para detectar copias. Se borra a los 14 días.</li>
+                <li data-en="In the browser window choose &quot;Entire screen&quot;. You are asked again for each challenge." data-es="En la ventana del navegador elige «Toda la pantalla». Te lo pedirá en cada reto.">En la ventana del navegador elige «Toda la pantalla». Te lo pedirá en cada reto.</li>
+            </ul>
+            <p class="screen-gate__msg" id="screen-gate-msg" role="alert" hidden></p>
+            <div class="verdict__actions">
+                <a class="btn" id="screen-gate-back" href="/contests.html" data-en="I do not accept" data-es="No acepto">No acepto</a>
+                <button type="button" class="btn btn--primary" id="screen-gate-go">Aceptar y compartir pantalla</button>
+            </div>
+        </div>
+    </div>
 
     <div class="verdict" id="verdict" hidden role="dialog" aria-modal="true" aria-labelledby="verdict-title">
         <div class="verdict__card">

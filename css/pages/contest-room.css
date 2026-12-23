@@ -418,3 +418,25 @@
 }
 
 .room__back { white-space: nowrap; }
+
+/* Permiso para grabar la pantalla (concursos con screen_required) */
+.screen-gate {
+  background: var(--bg);
+}
+
+.screen-gate__list {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0;
+  padding-left: 1.2em;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.screen-gate__msg {
+  color: var(--breaker);
+}
+
+.room__rec[data-kind='bad'] {
+  color: var(--breaker);
+}

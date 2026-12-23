@@ -90,3 +90,13 @@
   .rp__grid { grid-template-columns: minmax(0, 1fr); }
   .rp__bar { flex-wrap: wrap; }
 }
+
+.rp__shot { margin: var(--sp-4) 0 0; }
+.rp__shot[hidden] { display: none; }
+.rp__shot figcaption { margin-bottom: var(--sp-2); font-size: var(--fs-sm); }
+.rp__shot figcaption span { color: var(--text-3); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.rp__shot a { display: block; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: #0b0a10; }
+.rp__shot img { display: block; width: 100%; min-height: 120px; }
+
+/* Con capturas, el editor cede sitio para ver las dos cosas a la vez. */
+.has-shots #rp-code { height: min(28vh, 260px); }

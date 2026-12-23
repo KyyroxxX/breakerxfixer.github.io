@@ -44,9 +44,16 @@
         return Object.fromEntries((data || []).map((p) => [p.id, p.username]));
     }
     async function showList() {
-        const { data, error } = await sb.from('contest_integrity_reviews')
-            .select('id, contest_id, user_id, challenge_code, verdict, summary, action, created_at, signals, alerted_at')
-            .or('verdict.neq.clean,alerted_at.not.is.null').order('created_at', { ascending: false }).limit(100);
+        // ?todas=1 enseña también los envíos sin nada raro, para poder repasar a cualquiera.
+        const all = new URLSearchParams(window.location.search).get('todas') === '1';
+        const more = $('rp-all');
+        more.hidden = false;
+        more.href = all ? '/repeticion.html' : '/repeticion.html?todas=1';
+        more.textContent = all ? tr('Ver solo los avisos', 'Show alerts only') : tr('Ver todos los envíos', 'Show every submission');
+        let query = sb.from('contest_integrity_reviews')
+            .select('id, contest_id, user_id, challenge_code, verdict, summary, action, created_at, signals, alerted_at');
+        if (!all) query = query.or('verdict.neq.clean,alerted_at.not.is.null');
+        const { data, error } = await query.order('created_at', { ascending: false }).limit(200);
         if (error) return msg(tr('No se han podido leer los avisos.', 'Alerts could not be read.'));
         if (!data.length) return msg(tr('No hay avisos que puedas ver. Si eres administrador, es que no ha saltado ninguno.', 'No alerts you can see. If you are an administrator, none has been raised.'));
         const who = await names(data.map((r) => r.user_id));
@@ -85,7 +92,14 @@
             if (!data || data.length < 500) break;
         }
         const events = chunks.flatMap((x) => (Array.isArray(x.events) ? x.events : []))
-            .filter((e) => Array.isArray(e) && Number.isFinite(e[0])).sort((a, b) => a[0] - b[0]);
+            .filter((e) => Array.isArray(e) && Number.isFinite(e[0]));
+        // Capturas de pantalla: entran en la película como un evento más ('shot').
+        const { data: shots } = await sb.rpc('contest_screens', { p_contest_id: r.contest_id, p_user_id: r.user_id, p_challenge_code: r.challenge_code || '' });
+        (Array.isArray(shots) ? shots : []).forEach((x) => {
+            const m = /\/(\d{13})-([a-z]+)\./.exec(String(x[0]));
+            if (m) events.push([Number(m[1]), 'shot', String(x[0]), m[2]]);
+        });
+        events.sort((a, b) => a[0] - b[0]);
 
         const why = $('rp-why');
         const head = el('div', 'rp__who');
@@ -112,6 +126,7 @@
         let text = '';
         let cursor = 0;
         let away = false;
+        let shot = null;
         let idx = -1;
         let pos = 0;
         let playing = false;
@@ -127,11 +142,46 @@
                 cursor = at + ins.length;
             } else if (k === 'b') away = true;
             else if (k === 'f') away = false;
+            else if (k === 'shot') shot = e[2];
+        };
+
+        // Las capturas son privadas: se pide un enlace temporal para cada una, y las
+        // siguientes se van pidiendo por adelantado para que no haya parpadeos.
+        const shotList = events.filter((e) => e[1] === 'shot');
+        const links = new Map();
+        const linkFor = (path) => {
+            if (!links.has(path)) {
+                links.set(path, sb.storage.from('contest-screens').createSignedUrl(path, 3600).then((res) => {
+                    const url = res && res.data ? res.data.signedUrl : null;
+                    if (!url) { links.delete(path); return null; }
+                    new Image().src = url;
+                    return url;
+                }, () => { links.delete(path); return null; }));
+            }
+            return links.get(path);
+        };
+        const shotBox = $('rp-shot');
+        shotBox.hidden = !shotList.length;
+        shotBox.parentElement.classList.toggle('has-shots', shotList.length > 0);
+        let shown = null;
+        const paintShot = () => {
+            if (shot === shown) return;
+            shown = shot;
+            const n = shotList.findIndex((e) => e[2] === shot);
+            $('rp-shot-when').textContent = shot ? clock(shotList[n][0] - t0) + ' · ' + (n + 1) + ' / ' + shotList.length : '';
+            if (!shot) { $('rp-shot-img').removeAttribute('src'); return; }
+            const want = shot;
+            linkFor(want).then((url) => {
+                if (!url || shown !== want) return;
+                $('rp-shot-img').src = url;
+                $('rp-shot-link').href = url;
+            });
+            shotList.slice(n + 1, n + 6).forEach((e) => linkFor(e[2]));
         };
         const moveTo = (film_ms) => {
             pos = Math.max(0, Math.min(total, film_ms));
             let target = idx;
-            if (idx < 0 || film[idx] > pos) { text = ''; cursor = 0; away = false; idx = -1; target = -1; }
+            if (idx < 0 || film[idx] > pos) { text = ''; cursor = 0; away = false; shot = null; idx = -1; target = -1; }
             while (target + 1 < events.length && film[target + 1] <= pos) { target++; apply(events[target]); }
             idx = target;
             paint();
@@ -141,6 +191,7 @@
             const mark = el('span', 'rp__cursor');
             codeEl.replaceChildren(document.createTextNode(text.slice(0, cursor)), mark, document.createTextNode(text.slice(cursor)));
             $('rp-away').hidden = !away;
+            paintShot();
             $('rp-seek').value = String(Math.round((pos / total) * 1000));
             const real = idx >= 0 ? events[idx][0] - t0 : 0;
             $('rp-time').textContent = clock(real) + ' / ' + clock(realTotal);
@@ -176,7 +227,9 @@
             if (e[1] === 'c') add(i, 'copy', tr('Copia el enunciado', 'Copies the statement'));
             if (e[1] === 'r') add(i, 'run', tr('Prueba el script', 'Runs the script'));
             if (e[1] === 's') add(i, 'submit', tr('Envía', 'Submits'));
-            if (e[1] === 'i' && i) add(i, 'open', tr('Vuelve a abrir el reto', 'Opens the challenge again'));
+            if (e[1] === 'g') add(i, 'open', tr('Comparte la pantalla', 'Shares the screen'));
+            if (e[1] === 'h') add(i, 'away', tr('Deja de compartir la pantalla', 'Stops sharing the screen'));
+            if (e[1] === 'i' && events.slice(0, i).some((x) => x[1] === 'i')) add(i, 'open', tr('Vuelve a abrir el reto', 'Opens the challenge again'));
             if (e[1] === 'b' && left === null) left = i;
             if (e[1] === 'f' && left !== null) {
                 const secs = Math.round((e[0] - events[left][0]) / 1000);

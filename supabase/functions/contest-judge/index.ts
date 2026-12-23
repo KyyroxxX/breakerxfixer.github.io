@@ -19,6 +19,7 @@ const MIN_SECONDS_BETWEEN_SUBMITS = 20;
 const MAX_TURNS = 8;
 // Supabase corta la petición a los 150 s: mejor rendirse antes y decirlo claro.
 const JUDGE_BUDGET_MS = 115000;
+const SCREEN_MAX_AGE_MS = 120000;
 
 const cors = {
   "Access-Control-Allow-Origin": "https://breakerxfixer.online",
@@ -200,6 +201,15 @@ Deno.serve(async (req) => {
   if (last) {
     const wait = MIN_SECONDS_BETWEEN_SUBMITS - Math.floor((now - new Date(last.created_at).getTime()) / 1000);
     if (wait > 0) return json({ error: "TOO_FAST", retry_after_seconds: wait }, 429);
+  }
+
+  // Concursos con pantalla: sin una captura reciente no se evalúa. Se mira la hora
+  // de llegada al almacén, que el navegador no puede falsear.
+  const { data: rule } = await admin.from("contests").select("screen_required").eq("id", contestId).maybeSingle();
+  if (rule?.screen_required) {
+    const { data: shots } = await admin.rpc("contest_screens", { p_contest_id: contestId, p_user_id: userId, p_challenge_code: challengeCode });
+    const newest = Array.isArray(shots) && shots.length ? Number(shots[shots.length - 1][1]) : 0;
+    if (Date.now() - newest > SCREEN_MAX_AGE_MS) return json({ error: "SCREEN_REQUIRED" }, 403);
   }
 
   // Se reserva el turno antes de gastar: dos envíos a la vez no pasan los dos.

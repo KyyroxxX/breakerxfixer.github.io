@@ -8,7 +8,8 @@ Supabase.
 1. La sala del reto (`js/contest-room.js`) graba la sesión del editor: cada
    cambio con su hora, pegados, salidas de ventana, ancho de la ventana, copia
    del enunciado, pruebas y envíos. Va a `contest_replays` con la RPC
-   `log_contest_replay`. No graba la pantalla ni nada de fuera de la página; el
+   `log_contest_replay`. Fuera de la página no graba nada, salvo en los concursos con
+   `screen_required` (ver «Pantalla grabada»); el
    participante lo ve anunciado en la sala y en las normas. Se borra a los 60 días.
 2. La función `contest-integrity` se ejecuta al pegar un bloque grande y, desde
    el servidor, con cada envío (la llama `contest-judge`, así que no se puede
@@ -130,3 +131,21 @@ abierto. Usa las mismas funciones que el panel del profesor
 (`teacher_create_contest`, `teacher_update_contest`, `teacher_delete_contest`):
 un profesor gestiona los concursos que ha creado y un administrador, todos.
 Las plantillas no se pueden editar ni borrar.
+
+## Pantalla grabada (`contests.screen_required`)
+
+`migrations/20270108_concursos_pantalla.sql` añade la marca, el almacén privado
+`contest-screens` y una copia «· con pantalla grabada» de cada plantilla. En esos
+concursos:
+
+- `js/contest-screen.js` pide compartir la pantalla entera y sube una imagen cada
+  5 s fuera de la ventana y cada 15 s dentro si ha cambiado algo (al menos una por
+  minuto). Sin permiso no se ve el reto; si se deja de compartir, la sala se tapa.
+- `contest-judge` responde `SCREEN_REQUIRED` si no ha llegado ninguna captura en
+  los dos últimos minutos.
+- `contest-integrity` marca lo escrito sin captura cercana y le enseña a Claude
+  hasta 8 imágenes. Lo que se ve en ellas solo avisa: nunca sanciona.
+- Las ven administradores y el profesor en `repeticion.html`. Se borran a los 14
+  días con una tarea diaria de `pg_cron` que llama a `contest-integrity?purge=1`.
+
+Orden: primero la migración y después las dos funciones.
