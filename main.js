@@ -1748,7 +1748,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         } catch (err) {
             console.error(err);
-            statusEl.textContent = (lang === 'es' ? 'ERROR DEL SISTEMA: ' : 'SYSTEM ERROR: ') + err.message;
+            // El detalle técnico va a la consola; al jugador, qué ha pasado y qué hacer.
+            statusEl.textContent = lang === 'es'
+                ? 'No se ha podido comprobar la flag. No es que esté mal: ha fallado el servidor o la conexión. Prueba otra vez en un momento.'
+                : 'The flag could not be checked. It is not wrong: the server or your connection failed. Try again in a moment.';
             statusEl.className = 'solve-status error';
         } finally {
             if (!btn.dataset.locked) {
