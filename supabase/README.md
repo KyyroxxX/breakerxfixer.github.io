@@ -149,3 +149,14 @@ concursos:
   días con una tarea diaria de `pg_cron` que llama a `contest-integrity?purge=1`.
 
 Orden: primero la migración y después las dos funciones.
+
+## Cuándo se avisa y cuándo se sanciona
+
+- Aviso al alumno (1 de 3): solo un pegado grande de fuera o un script igual al de
+  otro que lo tuvo antes, con confianza de 0.9 o más. Una misma copia cuenta una
+  vez, y después de un aviso solo se juzga lo que se hace a partir de ahí.
+- Correo al profesor: infracción, sospecha de 0.6 o más, un indicio fuerte (pegado
+  a trozos, texto que la grabación no explica, escribir sin capturas) o tres
+  indicios independientes. Media pantalla, otro monitor y copiar el enunciado no suman.
+- No cuenta como copia pegar el enunciado, código que ya estaba en su editor o una
+  solución propia aprobada en otro reto del mismo concurso.
