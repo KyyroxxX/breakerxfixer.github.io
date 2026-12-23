@@ -6,7 +6,7 @@
  * base de datos que el panel del profesor (teacher_create_contest,
  * teacher_update_contest, teacher_delete_contest), que son las que deciden
  * los permisos: un profesor gestiona los suyos y un administrador, todos.
- * Las plantillas no se editan ni se borran desde aquí.
+ * Las plantillas solo las edita o borra un administrador.
  */
 (function () {
     const $ = (id) => document.getElementById(id);
@@ -66,9 +66,10 @@
             '<input class="input" id="cm-name" maxlength="120" required minlength="3" autocomplete="off"></label>' +
             '<label class="field"><span>' + esc(tr('Descripción', 'Description')) + '</span>' +
             '<textarea class="textarea" id="cm-desc" rows="3" maxlength="2000"></textarea></label>' +
-            '<div class="contest-form__row">' +
-            '<label class="field"><span>' + esc(tr('Empieza', 'Starts')) + '</span><input class="input" type="datetime-local" id="cm-start" required></label>' +
-            '<label class="field"><span>' + esc(tr('Termina', 'Ends')) + '</span><input class="input" type="datetime-local" id="cm-end" required></label>' +
+            '<div class="contest-form__row" style="align-items:start">' +
+            '<label class="field"><span>' + esc(tr('Empieza', 'Starts')) + '</span><input class="input" type="datetime-local" id="cm-start"></label>' +
+            '<label class="field"><span>' + esc(tr('Termina', 'Ends')) + '</span><input class="input" type="datetime-local" id="cm-end">' +
+            '<small id="cm-end-hint">' + esc(tr('Vacío: sin fecha de fin.', 'Empty: no end date.')) + '</small></label>' +
             '</div>' +
             '<label class="field" id="cm-scope-field"><span>' + esc(tr('Quién lo ve', 'Visibility')) + '</span>' +
             '<select class="select" id="cm-scope">' +
@@ -125,8 +126,8 @@
         if (editing) {
             $('cm-name').value = contest.title || '';
             $('cm-desc').value = contest.description || '';
-            $('cm-start').value = toLocalInput(contest.starts_at);
-            $('cm-end').value = toLocalInput(contest.ends_at);
+            $('cm-start').value = contest.starts_at ? toLocalInput(contest.starts_at) : '';
+            $('cm-end').value = contest.ends_at ? toLocalInput(contest.ends_at) : '';
             $('cm-status').value = contest.status === 'closed' ? 'closed' : 'active';
         } else {
             $('cm-template').innerHTML = templates.map((t) =>
@@ -141,14 +142,18 @@
             $('cm-scope').value = 'public';
         }
 
+        // Sin fecha de fin, el concurso queda abierto: al editar se respeta.
+        $('cm-end-hint').hidden = !editing;
+        const statusBefore = $('cm-status').value;
+
         $('cm-form').onsubmit = async (e) => {
             e.preventDefault();
-            const start = new Date($('cm-start').value);
-            const end = new Date($('cm-end').value);
-            if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
-                return showError(tr('Rellena las dos fechas.', 'Fill in both dates.'));
+            const start = $('cm-start').value ? new Date($('cm-start').value) : null;
+            const end = $('cm-end').value ? new Date($('cm-end').value) : null;
+            if ((!editing && (!start || !end)) || $('cm-start').validity.badInput || $('cm-end').validity.badInput) {
+                return showError(tr('Rellena bien las dos fechas.', 'Fill in both dates.'));
             }
-            if (end <= start) return showError(tr(ERRORS.INVALID_DATES[0], ERRORS.INVALID_DATES[1]));
+            if (start && end && end <= start) return showError(tr(ERRORS.INVALID_DATES[0], ERRORS.INVALID_DATES[1]));
             if ($('cm-name').value.trim().length < 3) return showError(tr(ERRORS.TITLE_TOO_SHORT[0], ERRORS.TITLE_TOO_SHORT[1]));
             const save = $('cm-save');
             save.disabled = true;
@@ -158,9 +163,9 @@
                     p_id: contest.id,
                     p_title: $('cm-name').value.trim(),
                     p_description: $('cm-desc').value.trim(),
-                    p_starts_at: start.toISOString(),
-                    p_ends_at: end.toISOString(),
-                    p_status: $('cm-status').value
+                    p_starts_at: start ? start.toISOString() : null,
+                    p_ends_at: end ? end.toISOString() : null,
+                    p_status: $('cm-status').value === statusBefore ? null : $('cm-status').value
                 })
                 : await sb.rpc('teacher_create_contest', {
                     p_template_id: $('cm-template').value,
@@ -201,9 +206,12 @@
         if (!id) return;
         const contest = await fetchContest(id);
         if (!contest) return;
+        const last = contest.is_template && templates.length <= 1;
         const ok = window.confirm(tr(
-            '¿Borrar «' + contest.title + '»?\n\nSe eliminan también sus retos, los envíos y el ranking de todos los participantes. No se puede deshacer.',
-            'Delete "' + contest.title + '"?\n\nIts challenges, submissions and ranking for every participant are deleted too. This cannot be undone.'
+            '¿Borrar «' + contest.title + '»?\n\n' +
+            (contest.is_template ? 'Es una PLANTILLA: ya no podrás crear concursos a partir de ella.' + (last ? ' Es la última que queda.' : '') + '\n\n' : '') + 'Se eliminan también sus retos, los envíos y el ranking de todos los participantes. No se puede deshacer.',
+            'Delete "' + contest.title + '"?\n\n' +
+            (contest.is_template ? 'It is a TEMPLATE: you will no longer be able to create contests from it.' + (last ? ' It is the last one.' : '') + '\n\n' : '') + 'Its challenges, submissions and ranking for every participant are deleted too. This cannot be undone.'
         ));
         if (!ok) return;
         const { error } = await sb.rpc('teacher_delete_contest', { p_id: id });
@@ -219,7 +227,7 @@
         let can = !!id && (isAdmin || myContestIds.has(id));
         if (can) {
             const contest = await fetchContest(id);
-            can = !!contest && !contest.is_template;
+            can = !!contest && (isAdmin || !contest.is_template);
             bar.dataset.template = contest && contest.is_template ? '1' : '';
         }
         if (id !== activeContestId()) return; // el usuario ha cambiado de concurso mientras tanto
