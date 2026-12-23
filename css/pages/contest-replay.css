@@ -1,0 +1,92 @@
+/* Repetición de concursos (repeticion.html) */
+.rp { padding-block: var(--sp-6); }
+.rp__head p { max-width: 70ch; margin-top: var(--sp-2); }
+.rp__msg { margin-top: var(--sp-5); color: var(--text-2); }
+.rp__back { display: inline-block; margin-block: var(--sp-4); }
+
+.rp__card {
+  display: block;
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+.rp__card:hover, .rp__card:focus-visible { border-color: var(--line-strong); background: var(--surface-2); }
+.rp__card p { margin: var(--sp-2) 0; color: var(--text-2); }
+.rp__card small, .rp__card time { color: var(--text-3); font-size: var(--fs-xs); }
+.rp__card-top, .rp__who { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+.rp__card-top time { margin-left: auto; }
+
+.rp__pill { padding: 0.15rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-xs); }
+.rp__pill[data-kind="suspicious"] { border-color: #f9e2af66; color: #f9e2af; }
+.rp__pill[data-kind="violation"] { border-color: var(--breaker); color: var(--breaker); }
+
+.rp__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: var(--sp-5); align-items: start; }
+.rp__bar { display: flex; align-items: center; gap: var(--sp-3); }
+.rp__bar input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--fixer); }
+.rp__bar .select { width: auto; }
+#rp-time { font-family: var(--font-mono); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.rp__marks { position: relative; height: 10px; margin: var(--sp-2) 0; border-radius: 4px; background: var(--surface-2); }
+.rp__marks i { position: absolute; top: 0; width: 3px; height: 100%; border-radius: 2px; background: var(--text-3); }
+.rp__marks i[data-kind="paste"] { background: var(--breaker); }
+.rp__marks i[data-kind="away"] { background: #f9e2af; }
+.rp__marks i[data-kind="run"], .rp__marks i[data-kind="submit"] { background: var(--green); }
+.rp__marks i[data-kind="copy"] { background: var(--mauve); }
+
+.rp__screen { position: relative; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+#rp-code {
+  height: min(60vh, 560px);
+  margin: 0;
+  padding: var(--sp-4);
+  overflow: auto;
+  background: #0b0a10;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rp__cursor { display: inline-block; width: 2px; height: 1.1em; margin-right: -2px; vertical-align: text-bottom; background: var(--mauve); }
+.rp__away {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 10, 16, 0.72);
+  color: #f9e2af;
+  font-weight: 600;
+}
+.rp__away[hidden] { display: none; }
+.rp__hint { margin-top: var(--sp-2); color: var(--text-3); font-size: var(--fs-xs); }
+
+.rp__info h2 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-md, 1rem); }
+.rp__info ul { margin: 0; padding-left: 1.1em; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.6; }
+.rp__log { max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.rp__log button {
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-left: 3px solid var(--line);
+  background: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-align: left;
+  white-space: pre-wrap;
+  cursor: pointer;
+}
+.rp__log button:hover { background: var(--surface-2); }
+.rp__log .is-past button { color: var(--text); }
+.rp__log [data-kind="paste"] button { border-color: var(--breaker); }
+.rp__log [data-kind="away"] button { border-color: #f9e2af; }
+.rp__log [data-kind="run"] button, .rp__log [data-kind="submit"] button { border-color: var(--green); }
+.rp__log [data-kind="copy"] button { border-color: var(--mauve); }
+
+@media (max-width: 860px) {
+  .rp__grid { grid-template-columns: minmax(0, 1fr); }
+  .rp__bar { flex-wrap: wrap; }
+}

@@ -378,3 +378,38 @@
     display: none;
   }
 }
+
+/* Tiempo que queda de concurso */
+.room__clock {
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.room__clock[hidden] { display: none; }
+.room__clock[data-kind="soon"],
+.room__clock[data-kind="over"] { color: var(--breaker); }
+
+/* Aviso permanente de que la sesión se graba */
+.room__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.room__rec[hidden] { display: none; }
+
+.room__rec::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--breaker);
+}
+
+.room__back { white-space: nowrap; }

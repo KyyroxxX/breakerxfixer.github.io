@@ -54,7 +54,7 @@
                 const start = contest && contest.starts_at ? new Date(contest.starts_at).getTime() : NaN;
                 const end = contest && contest.ends_at ? new Date(contest.ends_at).getTime() : NaN;
                 if (st === 'draft') return 'draft';
-                if (st === 'archived' || (!Number.isNaN(end) && now > end)) return 'ended';
+                if (st === 'archived' || st === 'closed' || (!Number.isNaN(end) && now > end)) return 'ended';
                 if (!Number.isNaN(start) && now < start) return 'scheduled';
                 if (st === 'scheduled' && Number.isNaN(start)) return 'scheduled';
                 return 'live';
@@ -565,12 +565,12 @@
             function canContestAcceptSubmissions(contest) {
                 if (!contest) return false;
                 const st = String(contest.status || '').toLowerCase();
-                if (st === 'archived' || st === 'draft') return false;
+                if (st === 'archived' || st === 'draft' || st === 'closed') return false;
                 if (contest.ends_at) {
                     const endMs = new Date(contest.ends_at).getTime();
                     if (!Number.isNaN(endMs) && Date.now() > endMs) return false;
                 }
-                if (st === 'active' || st === 'closed') return true;
+                if (st === 'active') return true;
                 if (st === 'scheduled' && contest.starts_at) {
                     if (canBypassScheduledGate()) return true;
                     const startMs = new Date(contest.starts_at).getTime();
@@ -805,6 +805,7 @@
                     var challengePoints = rowEnter.getAttribute('data-challenge-points') || '0';
                     var titleNode = rowEnter.querySelector('.contest-ch__title');
                     var bodyNode = rowEnter.querySelector('.contest-ch__body');
+                    var rowData = currentChallengeRows.find(function (c) { return String(c.id) === challengeId; }) || {};
                     var rawTitle = rowEnter.getAttribute('data-challenge-title-raw') || '';
                     var payload = {
                         contestId: activeContestId,
@@ -815,17 +816,11 @@
                         challengeSolveMode: challengeSolveMode,
                         challengePoints: challengePoints,
                         challengeTitle: rawTitle || (titleNode ? titleNode.textContent : challengeCode),
-                        challengeDescription: bodyNode ? bodyNode.textContent : '',
+                        // Del dato original: el textContent del HTML pierde los saltos de línea.
+                        challengeDescription: rowData.description || (bodyNode ? bodyNode.textContent : ''),
+                        endsAt: activeContest && activeContest.ends_at ? activeContest.ends_at : null,
                         returnUrl: '/contests.html?id=' + encodeURIComponent(activeContestId || '')
                     };
-                    if (
-                        activeContest &&
-                        activeContest.title &&
-                        (String(activeContest.title).toLowerCase().indexOf('viernes 15/05/2026') >= 0 ||
-                            String(activeContest.title).toLowerCase().indexOf('lunes 27/04/2026') >= 0)
-                    ) {
-                        payload.harnessCodeShift = 2;
-                    }
                 try {
                         localStorage.setItem('bxf_contest_terminal_ctx', JSON.stringify(payload));
                 } catch (_) { /* ignore */ }

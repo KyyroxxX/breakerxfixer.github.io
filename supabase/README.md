@@ -1,72 +1,66 @@
 # Integridad de concursos (revisión con Claude)
 
 Esta carpeta no se publica en la web. Contiene lo que hay que desplegar en
-Supabase para que los concursos registren la actividad de cada participante y
-Claude revise los envíos en busca de copias.
-
-**Estado: código escrito y revisado, pero sin desplegar ni probar contra el
-proyecto real.** Pruébalo primero en un concurso de prueba.
+Supabase.
 
 ## Qué hace
 
-1. La sala del reto (`js/contest-room.js`) registra eventos con la RPC
-   `log_contest_activity`: abrir el reto, pegar texto (solo el tamaño, no el
-   contenido), cambiar de pestaña, probar y enviar. Cada 30 segundos con actividad
-   manda también un resumen del ritmo de escritura (caracteres tecleados,
-   borrados y saltos del cursor; nunca el texto). Al probar y al enviar
-   guarda además una copia del script.
-2. Cuando el participante pega un bloque grande (150 caracteres o más) o envía
-   una solución, el editor llama a la función `contest-integrity` con su propia
-   sesión. La función reúne su script, su actividad y los scripts de los demás
-   en ese reto, y le pide a Claude un veredicto: `clean`, `suspicious` o
-   `violation`.
-3. Según `contests.integrity_mode`:
-   - `auto` (por defecto): si el veredicto es `violation` con confianza ≥ 0,9,
-     se borra lo escrito y lo puntuado en ese reto, el participante recibe un
-     aviso y el editor se vacía. Al tercer aviso en el mismo concurso queda
-     descalificado: se anulan todos sus envíos y ya no puede puntuar.
-   - `flag`: Claude solo deja la revisión guardada; sanciona un admin.
-   - `off`: no registra ni revisa.
+1. La sala del reto (`js/contest-room.js`) graba la sesión del editor: cada
+   cambio con su hora, pegados, salidas de ventana, ancho de la ventana, copia
+   del enunciado, pruebas y envíos. Va a `contest_replays` con la RPC
+   `log_contest_replay`. No graba la pantalla ni nada de fuera de la página; el
+   participante lo ve anunciado en la sala y en las normas. Se borra a los 60 días.
+2. La función `contest-integrity` se ejecuta al pegar un bloque grande y, desde
+   el servidor, con cada envío (la llama `contest-judge`, así que no se puede
+   evitar bloqueando la petición en el navegador). Mide indicios, compara con los
+   demás y sabe quién tuvo antes una versión parecida, y le pide a Claude un
+   veredicto: `clean`, `suspicious` o `violation`.
+3. Qué pasa según el veredicto y `contests.integrity_mode`:
+   - `auto`: una copia clara (pegado grande, o coincidencia con alguien que lo
+     tuvo antes) con confianza ≥ 0,9 borra el trabajo del reto y pone un aviso;
+     al tercero, descalifica.
+   - Sospecha, o `flag`: no se sanciona. Lo decide una persona.
+   - `off`: ni se graba ni se revisa.
+4. Con sospecha, copia, o tres indicios o más, avisa a los administradores por la
+   web y por correo: alias, motivos, indicios, preguntas para hacerle y enlace a
+   `/repeticion.html?r=ID`. Como mucho uno cada 15 minutos por persona y reto.
+   Al participante no se le dice que hay una sospecha.
 
-## Despliegue
+## Secretos (Supabase → Edge Functions → Secrets)
 
-```bash
-# 1. Tablas y funciones: pega supabase/migrations/20261221_contest_integrity.sql
-#    en el editor SQL de Supabase y ejecútalo.
+| Nombre | Para qué |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude (juez y revisión) |
+| `ALERT_EMAIL` | a quién se avisa; varios, separados por comas |
+| `RESEND_API_KEY` | enviar el correo con resend.com |
+| `ALERT_FROM` | opcional: remitente, si se verifica un dominio en Resend |
 
-# 2. Clave de la API de Claude, solo como secreto de la función (nunca en la web)
-supabase secrets set ANTHROPIC_API_KEY=...          # tu clave
+Sin dominio verificado, Resend solo entrega al correo con el que se creó la
+cuenta. Sin estos secretos no hay correo, pero el aviso llega igual a la web.
 
-# 3. Función
-supabase functions deploy contest-integrity
-```
+## Orden de despliegue
 
-## Uso
+1. `migrations/20270107_concursos_repeticion.sql` en el editor SQL.
+2. Función `contest-integrity`, y después `contest-judge`.
+3. Los secretos.
 
-No hay que lanzar nada a mano: el editor llama a la función.
-
-Revisar lo ocurrido y corregir falsos positivos (SQL, o desde un admin con sesión):
+## Corregir un falso positivo
 
 ```sql
-SELECT * FROM contest_integrity_reviews WHERE contest_id = '<uuid>' ORDER BY created_at DESC;
-SELECT * FROM contest_disqualifications WHERE contest_id = '<uuid>';
-SELECT contest_dismiss_review(<review id>);                        -- quitar un aviso
+SELECT contest_dismiss_review(<review id>);
 SELECT contest_lift_disqualification('<contest uuid>', '<user uuid>');
 UPDATE contests SET integrity_mode = 'flag' WHERE id = '<uuid>';   -- solo marcar
 ```
 
 ## Límites que conviene conocer
 
-- La validación de los retos sigue ocurriendo en el navegador, así que un
-  participante con conocimientos puede saltársela. Esta revisión detecta copias
-  entre participantes; no convierte el concurso en un examen vigilado.
-- La revisión la dispara el navegador del participante, así que alguien que
-  bloquee esa petición no será revisado en directo. Sus pegados y envíos quedan
-  registrados igualmente si la RPC llega.
-- Un falso positivo borra trabajo de verdad. Las revisiones quedan guardadas
-  con su evidencia para que un admin pueda levantarlas.
-- Cada revisión envía los scripts de ese reto a la API de Claude y tiene coste;
-  hay un límite de una revisión cada 20 segundos por participante y reto.
+- Los indicios se miden en el navegador del participante: alguien con
+  conocimientos puede falsear su grabación. Lo que no puede evitar es que se
+  revise su script ni que se compare con el de los demás.
+- Salir de la ventana o escribir de corrido no demuestra nada: hay quien trae el
+  ejercicio pensado. Por eso solo avisan, y la decisión es de una persona.
+- Un aviso automático borra trabajo de verdad. Queda guardado con su evidencia.
+- Cada envío cuesta dos llamadas a Claude: juez y revisión.
 
 # Rol de profesor
 

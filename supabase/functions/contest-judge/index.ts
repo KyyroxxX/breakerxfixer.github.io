@@ -17,6 +17,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const MAX_SCRIPT_CHARS = 20000;
 const MIN_SECONDS_BETWEEN_SUBMITS = 20;
 const MAX_TURNS = 8;
+// Supabase corta la petición a los 150 s: mejor rendirse antes y decirlo claro.
+const JUDGE_BUDGET_MS = 115000;
 
 const cors = {
   "Access-Control-Allow-Origin": "https://breakerxfixer.online",
@@ -76,7 +78,7 @@ function json(body: unknown, status = 200) {
 }
 
 /** Deja que Claude pruebe el script y devuelve el veredicto, o null si no llega a darlo. */
-async function judge(anthropic: Anthropic, statement: string, challenge: string, script: string): Promise<Verdict | null> {
+async function judge(anthropic: Anthropic, statement: string, challenge: string, script: string, deadline: number): Promise<Verdict | null> {
   const messages: Anthropic.MessageParam[] = [
     {
       role: "user",
@@ -88,6 +90,8 @@ async function judge(anthropic: Anthropic, statement: string, challenge: string,
   let container: string | undefined;
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
+    const left = deadline - Date.now();
+    if (left < 5000) return null;
     const response = await anthropic.messages.create({
       model: "claude-opus-5-5",
       max_tokens: 16000,
@@ -96,7 +100,7 @@ async function judge(anthropic: Anthropic, statement: string, challenge: string,
       tools: [{ type: "code_execution_20260521", name: "code_execution" }, VERDICT_TOOL],
       messages,
       ...(container ? { container } : {}),
-    });
+    }, { timeout: left });
     if (response.container?.id) container = response.container.id;
     if (response.stop_reason === "refusal") return null;
 
@@ -151,9 +155,13 @@ Deno.serve(async (req) => {
     .from("contests").select("id, title, status, starts_at, ends_at").eq("id", contestId).single();
   if (!contest) return json({ error: "CONTEST_NOT_FOUND" }, 404);
   const now = Date.now();
-  if (contest.status !== "active") return json({ error: "CONTEST_NOT_ACTIVE" }, 409);
-  if (contest.starts_at && new Date(contest.starts_at).getTime() > now) return json({ error: "CONTEST_NOT_ACTIVE" }, 409);
+  // Mismo criterio que la web: uno «programado» se abre solo al llegar su hora.
+  const starts = contest.starts_at ? new Date(contest.starts_at).getTime() : null;
+  if (["closed", "archived"].includes(contest.status)) return json({ error: "CONTEST_ENDED" }, 409);
   if (contest.ends_at && new Date(contest.ends_at).getTime() <= now) return json({ error: "CONTEST_ENDED" }, 409);
+  const open = contest.status === "active" ? (starts === null || starts <= now)
+    : contest.status === "scheduled" && starts !== null && starts <= now;
+  if (!open) return json({ error: "CONTEST_NOT_ACTIVE" }, 409);
 
   const { data: dq } = await admin
     .from("contest_disqualifications").select("user_id")
@@ -178,30 +186,69 @@ Deno.serve(async (req) => {
     if (wait > 0) return json({ error: "TOO_FAST", retry_after_seconds: wait }, 429);
   }
 
+  // Se reserva el turno antes de gastar: dos envíos a la vez no pasan los dos.
+  const { data: slot } = await admin.from("contest_judgements").insert({
+    contest_id: contestId, challenge_code: challengeCode, user_id: userId,
+    passed: false, feedback: "Evaluando…", tests: [], script,
+  }).select("id").single();
+  if (!slot) return json({ error: "JUDGE_UNAVAILABLE" }, 502);
+  const release = () => admin.from("contest_judgements").delete().eq("id", slot.id);
+  const { data: ahead } = await admin
+    .from("contest_judgements").select("id")
+    .eq("contest_id", contestId).eq("challenge_code", challengeCode).eq("user_id", userId)
+    .lt("id", slot.id).gt("created_at", new Date(now - MIN_SECONDS_BETWEEN_SUBMITS * 1000).toISOString()).limit(1);
+  if (ahead?.length) {
+    await release();
+    return json({ error: "TOO_FAST", retry_after_seconds: MIN_SECONDS_BETWEEN_SUBMITS }, 429);
+  }
+
+  // La revisión de copia se pide desde aquí, a la vez que se evalúa: así no
+  // depende del navegador del participante. Si falla, no bloquea el envío.
+  const review = fetch(`${supabaseUrl}/functions/v1/contest-integrity`, {
+    method: "POST",
+    headers: {
+      Authorization: req.headers.get("Authorization") ?? "",
+      apikey: Deno.env.get("SUPABASE_ANON_KEY")!,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ contest_id: contestId, challenge_code: challengeCode, script }),
+    signal: AbortSignal.timeout(JUDGE_BUDGET_MS + 10000),
+  }).then((r) => r.json()).catch(() => null);
+
   let verdict: Verdict | null;
   try {
     // ANTHROPIC_API_KEY se lee del entorno de la función.
-    verdict = await judge(new Anthropic(), challenge.description ?? "", `${challenge.code} · ${challenge.title}`, script);
+    verdict = await judge(new Anthropic({ maxRetries: 1 }), challenge.description ?? "", `${challenge.code} · ${challenge.title}`, script, now + JUDGE_BUDGET_MS);
   } catch (err) {
+    await release();
     if (err instanceof Anthropic.RateLimitError) return json({ error: "JUDGE_BUSY" }, 503);
-    if (err instanceof Anthropic.APIError) return json({ error: "JUDGE_UNAVAILABLE", status: err.status }, 502);
+    if (err instanceof Anthropic.APIError) {
+      console.error("juez", err.status, err.message);
+      return json({ error: "JUDGE_UNAVAILABLE", status: err.status }, 502);
+    }
     throw err;
   }
-  if (!verdict) return json({ error: "JUDGE_NO_VERDICT" }, 502);
+  if (!verdict) {
+    await release();
+    return json({ error: "JUDGE_NO_VERDICT" }, 502);
+  }
 
-  await admin.from("contest_judgements").insert({
-    contest_id: contestId,
-    challenge_code: challengeCode,
-    user_id: userId,
+  await admin.from("contest_judgements").update({
     passed: verdict.passed,
     feedback: verdict.feedback.slice(0, 2000),
     tests: verdict.tests.slice(0, 20),
-    script,
-  });
+  }).eq("id", slot.id);
+
+  // Solo se pasa a la web lo que se ha aplicado; una sospecha no se le cuenta.
+  const checked = await review;
+  const integrity = checked?.strike || checked?.disqualified ? checked : undefined;
 
   if (!verdict.passed) {
-    return json({ passed: false, points: 0, feedback: verdict.feedback, tests: verdict.tests });
+    return json({ passed: false, points: 0, feedback: verdict.feedback, tests: verdict.tests, integrity });
   }
+
+  // Con un aviso por copia, este envío no puntúa.
+  if (integrity) return json({ passed: false, points: 0, feedback: "Este envío se ha anulado.", tests: [], integrity });
 
   const { data: solve, error: solveError } = await admin
     .from("contest_solves")
@@ -209,8 +256,8 @@ Deno.serve(async (req) => {
     .select("points").single();
   if (solveError) {
     // Lo más probable: otra pestaña lo resolvió a la vez, o un disparador lo ha rechazado.
-    return json({ passed: true, points: 0, feedback: verdict.feedback, tests: verdict.tests, note: solveError.message });
+    return json({ passed: true, points: 0, feedback: verdict.feedback, tests: verdict.tests, note: solveError.message, integrity });
   }
 
-  return json({ passed: true, points: solve?.points ?? challenge.points, feedback: verdict.feedback, tests: verdict.tests });
+  return json({ passed: true, points: solve?.points ?? challenge.points, feedback: verdict.feedback, tests: verdict.tests, integrity });
 });

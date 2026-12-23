@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repetición de concurso — Breaker x Fixer</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- bxf:head -->
+    <meta name="theme-color" content="#0e0d14">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- Política de contenido: solo se cargan scripts, estilos y conexiones de los orígenes que usa la web. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qkeiajxyynvpybctxxuv.supabase.co wss://qkeiajxyynvpybctxxuv.supabase.co https://breakerxfixer-api.onrender.com; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta property="og:site_name" content="Breaker x Fixer">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://breakerxfixer.online/images/bxf-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/images/bxf-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/base.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/icons.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/shell.css?v=3.0.0">
+    <link rel="stylesheet" href="/css/widgets.css?v=3.3.0">
+    <link rel="stylesheet" href="/css/profile.css?v=3.1.0">
+    <link rel="stylesheet" href="/css/skin.css?v=6.1.4">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous" defer></script>
+    <script src="/main.js?v=3.5.8" defer></script>
+    <script src="/js/terminal-bg.js?v=1.1.0" defer></script>
+    <script src="/js/prefs-sync.js?v=1.1.0" defer></script>
+    <script src="/js/ciberruta.js?v=1.1.0" defer></script>
+    <script src="/js/fx.js?v=1.0.0" defer></script>
+    <script src="/social.js?v=3.3.1" defer></script>
+    <script src="/tutorial.js?v=3.0.0" defer></script>
+    <!-- /bxf:head -->
+    <link rel="stylesheet" href="/css/pages/contest-replay.css?v=1.0.0">
+    <script src="/js/contest-replay.js?v=1.0.0" defer></script>
+</head>
+
+<body class="page-replay">
+    <!-- bxf:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+    <header class="site-header" id="site-header">
+        <div class="site-header__inner container">
+            <a class="brand" href="/" aria-label="Breaker x Fixer">
+                <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                    <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+            </a>
+            <nav class="site-nav top-nav" id="site-nav" aria-label="Principal">
+                <a href="/ctf.html">CTF</a>
+                <a href="/learn.html">Learn</a>
+                <a href="/writeups.html">Writeups</a>
+                <a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a>
+                <a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a>
+                <a href="https://kyyroxxx.github.io/ciberruta/" target="_blank" rel="noopener" class="site-nav__ext" title="La ruta guiada, con la misma cuenta">CiberRuta</a>
+                <a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a>
+                <a href="/terminal.html" class="site-nav__terminal">terminal</a>
+            </nav>
+            <div class="site-header__tools">
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Cambiar idioma" data-en-label="Switch language" data-es-label="Cambiar idioma">
+                    <span data-lang="es">ES</span><span data-lang="en">EN</span>
+                </button>
+                <div class="hud user-stats" id="user-stats">
+                    <div class="hud__row">
+                        <span class="rank-pos">--</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="pts">0</span><span>pts</span>
+                    </div>
+                    <div class="hud__xp">
+                        <div class="hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="header-xp-bar" aria-label="Progreso de rango">
+                            <div class="hud__fill" id="header-xp-fill" style="width:0%"></div>
+                        </div>
+                        <span class="hud__tier" id="header-rank-name"></span>
+                    </div>
+                </div>
+                <div class="nav-profile bxf-nav-profile">
+                    <div class="avatar-wrapper" id="avatar-wrapper" style="display:none;">
+                        <button type="button" class="nav-avatar" id="nav-avatar" aria-label="Tu cuenta" data-en-label="Your account" data-es-label="Tu cuenta"><span class="avatar-fallback">BX</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm" id="auth-btn" data-en="Sign in" data-es="Entrar">Entrar</button>
+                </div>
+            </div>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menú" data-en-label="Menu" data-es-label="Menú">
+                <span class="nav-toggle__bars"></span>
+            </button>
+        </div>
+    </header>
+    <!-- /bxf:header -->
+
+    <main id="main" class="container rp">
+        <header class="rp__head">
+            <h1 data-en="Contest review" data-es="Revisión de concursos">Revisión de concursos</h1>
+            <p class="muted" data-en="Everything a participant did in the editor, replayed. A sign is not proof: watch it and talk to the person before deciding." data-es="Lo que ha hecho un participante en el editor, repetido paso a paso. Un indicio no es una prueba: míralo y habla con la persona antes de decidir.">Lo que ha hecho un participante en el editor, repetido paso a paso. Un indicio no es una prueba: míralo y habla con la persona antes de decidir.</p>
+        </header>
+        <p class="rp__msg" id="rp-msg" role="status">Cargando…</p>
+
+        <section id="rp-list" hidden aria-label="Avisos"></section>
+
+        <section id="rp-view" hidden>
+            <a class="rp__back" href="/repeticion.html" data-en="← All alerts" data-es="← Todos los avisos">← Todos los avisos</a>
+            <div class="rp__grid">
+                <div class="rp__player">
+                    <div class="rp__bar">
+                        <button type="button" class="btn btn--primary btn--sm" id="rp-play">Reproducir</button>
+                        <input type="range" id="rp-seek" min="0" max="1000" value="0" aria-label="Posición" data-en-label="Position" data-es-label="Posición">
+                        <span id="rp-time">0:00 / 0:00</span>
+                        <select class="select" id="rp-speed" aria-label="Velocidad" data-en-label="Speed" data-es-label="Velocidad">
+                            <option value="1">1×</option><option value="4">4×</option><option value="10" selected>10×</option><option value="30">30×</option>
+                        </select>
+                    </div>
+                    <div class="rp__marks" id="rp-marks" aria-hidden="true"></div>
+                    <div class="rp__screen">
+                        <pre id="rp-code" tabindex="0" aria-label="Editor"></pre>
+                        <div class="rp__away" id="rp-away" hidden>Fuera de la ventana</div>
+                    </div>
+                    <p class="rp__hint" data-en="Pauses are shortened to 3 seconds. The clock shows the real time." data-es="Las pausas se acortan a 3 segundos. El reloj marca el tiempo real.">Las pausas se acortan a 3 segundos. El reloj marca el tiempo real.</p>
+                </div>
+                <aside class="rp__info">
+                    <div id="rp-why"></div>
+                    <h2 data-en="What they did" data-es="Qué ha ido haciendo">Qué ha ido haciendo</h2>
+                    <ol class="rp__log" id="rp-log"></ol>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- bxf:footer -->
+    <footer class="site-footer">
+        <div class="container site-footer__grid">
+            <div class="site-footer__about">
+                <a class="brand" href="/" aria-label="Breaker x Fixer">
+                    <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="7" fill="#15141d" stroke="#cba6f7" stroke-width="1.5"/>
+                        <path d="M9.5 11.5 15 16l-5.5 4.5" fill="none" stroke="#e7e5f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17.5 21h5.5" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand__name">Breaker<span class="brand__x">×</span>Fixer</span>
+                </a>
+                <p data-en="A cybersecurity lab built by Kyrox. For educational use only." data-es="Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.">Un laboratorio de ciberseguridad creado por Kyrox. Solo con fines educativos.</p>
+                <p class="site-footer__motto">breaking things just to fix it</p>
+            </div>
+            <nav aria-label="Practicar">
+                <h2 data-en="practice" data-es="practicar">practicar</h2>
+                <ul>
+                    <li><a href="/ctf.html" data-en="CTF challenges" data-es="Retos CTF">Retos CTF</a></li>
+                    <li><a href="/learn.html" data-en="Linux &amp; Bash lessons" data-es="Lecciones de Linux y Bash">Lecciones de Linux y Bash</a></li>
+                    <li><a href="/terminal.html" data-en="Terminal" data-es="Terminal">Terminal</a></li>
+                    <li><a href="/contests.html" data-en="Contests" data-es="Concursos">Concursos</a></li>
+                    <li><a href="https://kyyroxxx.github.io/ciberruta/" target="_blank" rel="noopener" data-en="CiberRuta (guided route)" data-es="CiberRuta (ruta guiada)">CiberRuta (ruta guiada)</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Comunidad">
+                <h2 data-en="community" data-es="comunidad">comunidad</h2>
+                <ul>
+                    <li><a href="/writeups.html">Writeups</a></li>
+                    <li><a href="/leaderboard.html" data-en="Leaderboard" data-es="Ranking">Ranking</a></li>
+                    <li><a href="/aboutus.html" data-en="About" data-es="Acerca de">Acerca de</a></li>
+                    <li><a href="https://github.com/BreakerxFixer" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Ayuda">
+                <h2 data-en="help" data-es="ayuda">ayuda</h2>
+                <ul>
+                    <li><a href="/privacy.html" data-en="Privacy" data-es="Privacidad">Privacidad</a></li>
+                    <li><button type="button" class="site-footer__tour" id="replay-tour-btn" data-en="Guided tour of this page" data-es="Visita guiada de esta página">Visita guiada de esta página</button></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container site-footer__bottom">
+            <span>© 2026 Breaker x Fixer</span>
+            <span data-en="No email, no real name: accounts are just an alias." data-es="Sin email ni nombre real: la cuenta es solo un alias.">Sin email ni nombre real: la cuenta es solo un alias.</span>
+        </div>
+    </footer>
+    <!-- /bxf:footer -->
+</body>
+
+</html>

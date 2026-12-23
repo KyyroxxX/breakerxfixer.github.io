@@ -37,8 +37,10 @@
 
     let sb = null;
     let busy = false;
-    let locked = false;
+    let locked = false;   // descalificado: ni escribir, ni probar, ni enviar
+    let solved = false;   // resuelto: ya no se envía, pero se puede seguir probando
     let reviewTimer = null;
+    let vm = null;
 
     const es = () => document.documentElement.lang !== 'en';
     const tr = (a, b) => (es() ? a : b);
@@ -52,6 +54,28 @@
     $('room-back').href = returnUrl;
     $('verdict-back').href = returnUrl;
     document.title = ctx.challengeCode + ' · ' + (ctx.contestTitle || 'Concurso') + ' — Breaker x Fixer';
+
+    // ---------- Tiempo que queda ----------
+    const endMs = ctx.endsAt ? new Date(ctx.endsAt).getTime() : NaN;
+    const clock = $('room-clock');
+    if (clock && !Number.isNaN(endMs)) {
+        const tick = () => {
+            const left = Math.floor((endMs - Date.now()) / 1000);
+            clock.hidden = false;
+            if (left <= 0) {
+                clock.textContent = tr('Terminado', 'Over');
+                clock.dataset.kind = 'over';
+                clearInterval(clockTimer);
+                return;
+            }
+            const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+            const two = (n) => String(n).padStart(2, '0');
+            clock.textContent = h >= 24 ? tr('Quedan ', 'Ends in ') + Math.floor(h / 24) + ' d' : (h ? h + ':' : '') + two(m) + ':' + two(s);
+            clock.dataset.kind = left <= 300 ? 'soon' : '';
+        };
+        const clockTimer = setInterval(tick, 1000);
+        tick();
+    }
 
     // ---------- Editor ----------
     const setState = (text, kind) => {
@@ -103,8 +127,9 @@
 
     const setBusy = (value) => {
         busy = value;
-        runBtn.disabled = value || locked;
-        sendBtn.disabled = value || locked;
+        // Probar necesita la máquina; enviar no: si Linux no arranca, el concurso sigue.
+        runBtn.disabled = value || locked || !vm || !vm.ready;
+        sendBtn.disabled = value || locked || solved;
     };
 
     // ---------- Máquina Linux ----------
@@ -121,7 +146,7 @@
         ttyState.textContent = label;
     };
 
-    const vm = window.BXFLinux.create({
+    vm = window.BXFLinux.create({
         termEl: $('tty-term'),
         fontSize: 13,
         welcome: tr(
@@ -139,7 +164,7 @@
         onReady() {
             setTty('ready', tr('encendida', 'running'));
             bootEl.classList.add('is-done');
-            setBusy(false);
+            setBusy(busy);
         },
         onError(err) {
             setTty('error', 'error');
@@ -147,6 +172,7 @@
             $('tty-boot-title').textContent = tr('No ha podido arrancar', 'Could not boot');
             $('tty-boot-step').textContent = String((err && err.message) || err);
             $('tty-retry').hidden = false;
+            setBusy(busy);
         }
     });
 
@@ -155,7 +181,8 @@
         bootEl.classList.remove('is-error', 'is-done');
         $('tty-boot-title').textContent = tr('Arrancando Linux', 'Booting Linux');
         setTty('booting', tr('arrancando', 'booting'));
-        setBusy(true);
+        setBusy(busy);
+        runBtn.disabled = true;
         return restart ? vm.restart() : vm.boot();
     };
     $('tty-clear').addEventListener('click', () => { vm.clear(); vm.focus(); });
@@ -205,10 +232,9 @@
 
     const markSolved = () => {
         $('room-solved').hidden = false;
-        sendBtn.disabled = true;
         sendBtn.textContent = tr('Resuelto', 'Solved');
-        locked = true;
-        runBtn.disabled = false;
+        solved = true;
+        setBusy(busy);
     };
 
     // ---------- Registro de actividad e integridad ----------
@@ -225,6 +251,7 @@
 
     const applyReview = (result) => {
         if (!result || !result.strike) return;
+        rec.typed = true; // lo borra la plataforma
         code.value = BLANK;
         code.dispatchEvent(new Event('input', { bubbles: true }));
         saveDraft();
@@ -245,8 +272,9 @@
         }
     };
 
-    const requestReview = () => {
+    const requestReview = async () => {
         if (!sb || locked) return;
+        await flushRecording();
         sb.functions
             .invoke('contest-integrity', {
                 body: { contest_id: ctx.contestId, challenge_code: String(ctx.challengeCode), script: code.value.slice(0, 20000) }
@@ -258,13 +286,89 @@
         reviewTimer = setTimeout(requestReview, ms);
     };
 
+    // ---------- Grabación de la sesión ----------
+    // Se guarda cada cambio del editor con su hora para poder repetir la sesión
+    // si hay dudas (repeticion.html). Nunca la pantalla, la cámara ni nada de
+    // fuera de esta página. El participante lo ve anunciado arriba y en las normas.
+    // Eventos: [ms, tipo, …]
+    //   i texto · e posición borrados insertado · p/d caracteres pegados/arrastrados
+    //   x texto sin teclear · b/f sale/vuelve · c copia el enunciado
+    //   w ancho de la ventana (% de la pantalla) · r prueba · s envía
+    const rec = {
+        session: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)),
+        seq: 0, buffer: [], last: code.value, off: false, sending: false, typed: false, pastedAt: 0
+    };
+    const record = (kind, ...data) => { if (!rec.off) rec.buffer.push([Date.now(), kind, ...data]); };
+    record('i', rec.last);
+    const recordEdit = () => {
+        const a = rec.last;
+        const b = code.value;
+        if (a === b) return;
+        let start = 0;
+        const max = Math.min(a.length, b.length);
+        while (start < max && a[start] === b[start]) start++;
+        let endA = a.length;
+        let endB = b.length;
+        while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) { endA--; endB--; }
+        const inserted = b.slice(start, endB);
+        if (!rec.typed && Date.now() - rec.pastedAt > 500 && inserted.length > 20) record('x', inserted.length);
+        record('e', start, endA - start, inserted.slice(0, 20000));
+        rec.last = b;
+        rec.typed = false;
+    };
+    const flushRecording = async () => {
+        if (rec.off || rec.sending || !sb || !rec.buffer.length) return;
+        rec.sending = true;
+        const batch = rec.buffer.splice(0, 500);
+        try {
+            const res = await sb.rpc('log_contest_replay', {
+                p_contest_id: ctx.contestId, p_challenge_code: String(ctx.challengeCode),
+                p_session: rec.session, p_seq: rec.seq, p_events: batch
+            });
+            if (res.error) rec.buffer = batch.concat(rec.buffer).slice(0, 20000);
+            else if (res.data === false) { rec.off = true; rec.buffer = []; } // concurso sin vigilancia o sin sesión
+            else rec.seq += 1;
+        } catch (_) {
+            rec.buffer = batch.concat(rec.buffer).slice(0, 20000);
+        }
+        rec.sending = false;
+        const chip = $('room-rec');
+        if (chip) chip.hidden = rec.off;
+    };
+    setInterval(flushRecording, 10000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushRecording(); });
+
+    code.addEventListener('beforeinput', (e) => {
+        const type = e.inputType || '';
+        // Teclear, borrar, deshacer y pegar son del participante; lo demás es texto que aparece solo.
+        rec.typed = type !== 'insertText' || (e.data || '').length <= 20;
+        if (type === 'insertFromDrop') record('d', ((e.dataTransfer && e.dataTransfer.getData('text')) || e.data || '').length);
+    });
+    code.addEventListener('input', recordEdit);
+    document.addEventListener('copy', () => {
+        const sel = String(window.getSelection() || '');
+        const from = document.querySelector('.room__statement');
+        const node = window.getSelection() && window.getSelection().anchorNode;
+        if (sel.length > 20 && from && node && from.contains(node)) record('c', sel.length);
+    });
+    let lastWidth = 0;
+    const recordWidth = () => {
+        if (!screen.availWidth || screen.availWidth < 900) return; // en móvil no dice nada
+        const pct = Math.min(100, Math.round((window.outerWidth / screen.availWidth) * 100));
+        if (Math.abs(pct - lastWidth) >= 5) { lastWidth = pct; record('w', pct); }
+    };
+    recordWidth();
+    window.addEventListener('resize', recordWidth);
+
     code.addEventListener('paste', (e) => {
         const text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+        rec.pastedAt = Date.now();
+        record('p', text.length);
         logActivity('paste', { chars: text.length, lines: text.split('\n').length });
         if (text.length >= BIG_PASTE_CHARS) scheduleReview(1800);
     });
-    window.addEventListener('blur', () => logActivity('blur'));
-    window.addEventListener('focus', () => logActivity('focus'));
+    window.addEventListener('blur', () => { record('b'); logActivity('blur'); });
+    window.addEventListener('focus', () => { record('f'); logActivity('focus'); });
 
     // Ritmo de escritura: cada 30 s con actividad se manda un resumen de cómo se ha
     // escrito (recuentos, nunca el texto ni las teclas). Da contexto a la revisión:
@@ -302,12 +406,13 @@
 
     // ---------- Probar y enviar ----------
     async function runScript() {
-        if (busy || !vm.ready) return;
+        if (busy || locked || !vm.ready) return;
         setBusy(true);
         setState(tr('ejecutando…', 'running…'), 'run');
         try {
             await vm.writeFile('solucion.sh', code.value);
             vm.run('bash /mnt/solucion.sh');
+            record('r');
             flushRhythm();
             logActivity('run', { lines: code.value.split('\n').length }, true);
             setState(tr('en ejecución en la terminal', 'running in the terminal'), 'ok');
@@ -334,7 +439,7 @@
     };
 
     async function submit() {
-        if (busy || locked) return;
+        if (busy || locked || solved) return;
         if (!sb) return;
         const { data: sessionData } = await sb.auth.getSession();
         if (!sessionData || !sessionData.session) {
@@ -346,6 +451,8 @@
         setState(tr('el juez está evaluando…', 'the judge is grading…'), 'run');
         flushRhythm();
         logActivity('submit', { lines: code.value.split('\n').length }, true);
+        record('s');
+        await flushRecording(); // la revisión lee la grabación: que llegue antes que el envío
         showVerdict('wait', tr('juez', 'judge'), tr('Evaluando tu envío', 'Grading your submission'),
             tr('Claude está ejecutando tu script con varios casos de prueba. Suele tardar menos de un minuto.',
                 'Claude is running your script against several test cases. It usually takes under a minute.'), [], false);
@@ -353,6 +460,7 @@
 
         let data = null;
         let errorCode = null;
+        let retryAfter = 0;
         try {
             const res = await sb.functions.invoke('contest-judge', {
                 body: { contest_id: ctx.contestId, challenge_code: String(ctx.challengeCode), script: code.value }
@@ -363,6 +471,7 @@
                 try {
                     const body = await res.error.context.json();
                     if (body && body.error) errorCode = body.error;
+                    retryAfter = Number(body && body.retry_after_seconds) || 0;
                 } catch (_) { /* respuesta sin cuerpo JSON */ }
             } else if (data && data.error) {
                 errorCode = data.error;
@@ -375,7 +484,10 @@
         if (errorCode || !data) {
             const msg = JUDGE_ERRORS[errorCode] || JUDGE_ERRORS.JUDGE_UNAVAILABLE;
             setState(tr('sin evaluar', 'not graded'), 'err');
-            showVerdict('fail', tr('envío', 'submission'), tr('No se ha podido evaluar', 'Could not be graded'), tr(msg[0], msg[1]));
+            const text = errorCode === 'TOO_FAST' && retryAfter
+                ? tr('Espera ' + retryAfter + ' segundos antes de volver a enviar.', 'Wait ' + retryAfter + ' seconds before submitting again.')
+                : tr(msg[0], msg[1]);
+            showVerdict('fail', tr('envío', 'submission'), tr('No se ha podido evaluar', 'Could not be graded'), text);
             return;
         }
 
@@ -390,7 +502,8 @@
             showVerdict('fail', tr('todavía no', 'not yet'), tr('No supera las pruebas', 'It does not pass the tests'),
                 data.feedback || '', data.tests);
         }
-        scheduleReview(400);
+        // La revisión de copia la pide el juez desde el servidor; aquí solo se aplica.
+        if (data.integrity) applyReview(data.integrity);
     }
 
     runBtn.addEventListener('click', runScript);
