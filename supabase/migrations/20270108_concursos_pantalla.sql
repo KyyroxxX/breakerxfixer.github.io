@@ -110,7 +110,7 @@ BEGIN
     SELECT * FROM jsonb_populate_record(NULL::public.contests,
       to_jsonb(v_tpl) || jsonb_build_object('id', v_new, 'slug', 'plantilla-pantalla-' || substr(v_new::text, 1, 8),
         'title', left(v_tpl.title || ' · con pantalla grabada', 120), 'template_label', v_label, 'screen_required', TRUE,
-        'created_at', now(), 'updated_at', now()));
+        'access_scope', 'internal', 'created_at', now(), 'updated_at', now()));
     FOR v_ch IN SELECT * FROM public.contest_challenges WHERE contest_id = v_tpl.id LOOP
       v_new_ch := gen_random_uuid();
       INSERT INTO public.contest_challenges

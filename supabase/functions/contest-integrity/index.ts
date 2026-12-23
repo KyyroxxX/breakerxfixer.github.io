@@ -545,7 +545,8 @@ Deno.serve(async (req) => {
   const strikes = Number(applied?.strikes ?? 0);
   const disqualified = !!applied?.disqualified;
 
-  // Aviso a los administradores, sin repetirlo por cada envío.
+  // Aviso a los administradores, sin repetirlo por cada envío. En signals.emailed
+  // queda si el correo salió.
   // Tener dos monitores es demasiado corriente para que sume.
   const counted = flags.filter((f) => !f.startsWith("Tiene más de un monitor")).length;
   if (review && (verdict.verdict !== "clean" || strong || counted >= FLAGS_TO_ALERT)) {
@@ -569,11 +570,11 @@ Deno.serve(async (req) => {
           payload: { contest_id: contestId, review_id: review.id, url },
         })));
       }
-      await sendEmail({
+      const emailed = await sendEmail({
         username, contest: contest.title, challenge: challengeCode, verdict: verdict.verdict,
         summary: verdict.summary, evidence: verdict.evidence ?? [], flags, questions, action, url, script,
       });
-      await admin.from("contest_integrity_reviews").update({ alerted_at: new Date().toISOString() }).eq("id", review.id);
+      await admin.from("contest_integrity_reviews").update({ alerted_at: new Date().toISOString(), signals: { ...signals, flags, emailed } }).eq("id", review.id);
     }
   }
 
