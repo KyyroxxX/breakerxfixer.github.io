@@ -323,6 +323,11 @@
   color: var(--breaker);
 }
 
+.verdict__tests .is-tip {
+  color: #e0a83c;
+  font-weight: 700;
+}
+
 .verdict__actions {
   display: flex;
   flex-wrap: wrap;

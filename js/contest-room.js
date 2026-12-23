@@ -200,11 +200,13 @@
         (tests || []).forEach((t) => {
             const li = document.createElement('li');
             const mark = document.createElement('span');
-            mark.className = t.passed ? 'is-ok' : 'is-ko';
-            mark.textContent = t.passed ? '✓' : '✗';
+            // Un caso extra no lo pide el enunciado: si falla es una mejora, no un fallo.
+            const tip = !t.passed && t.extra;
+            mark.className = t.passed ? 'is-ok' : tip ? 'is-tip' : 'is-ko';
+            mark.textContent = t.passed ? '✓' : tip ? '+' : '✗';
             const body = document.createElement('span');
             const name = document.createElement('b');
-            name.textContent = t.name;
+            name.textContent = (tip ? tr('Para mejorar: ', 'To improve: ') : '') + t.name;
             body.append(name, document.createTextNode(t.detail ? ' — ' + t.detail : ''));
             li.append(mark, body);
             list.appendChild(li);

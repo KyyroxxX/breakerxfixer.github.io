@@ -28,7 +28,7 @@ const SITE = "https://breakerxfixer.online";
 const STRIKE_MIN_CONFIDENCE = 0.9; // por debajo, la infracción queda para un admin
 // Solo estas pruebas pueden poner un aviso automático. El ritmo y las salidas de
 // ventana son contexto: como mucho avisan a un administrador para que lo mire.
-const STRIKE_BASES = ["large_paste", "peer_match"];
+// Solo sancionan un pegado grande (large_paste) o la coincidencia con otro (peer_match).
 const PEER_SIMILAR = 0.6;          // parecido a partir del cual dos scripts «coinciden»
 const PEER_STRIKE = 0.75;          // y a partir del cual puede contar como prueba de copia
 const SAME_STRUCTURE = 0.85;       // mismo esqueleto aunque cambien nombres y mensajes
@@ -84,6 +84,9 @@ Todos caben en alguien honrado: hay quien domina el ejercicio, lo trae pensado, 
 
 A favor del participante: correcciones, saltos, pausas y pruebas intercaladas son lo normal en quien escribe su propia solución. Si el script creció así, un pegado posterior de tamaño parecido es casi seguro su propio código recolocado.
 
+Lo que cuenta "own_pasted" es código que ya estaba en su editor y ha recolocado: no es indicio de nada, aunque en el registro de actividad figure como un pegado.
+Que otros se parezcan a este participante solo dice algo de él si alguno lo tuvo antes. Si ninguno lo tuvo antes, lo normal es que le hayan copiado a él: no lo marques por eso, ya se avisará de los otros.
+
 No es infracción parecerse a otra solución correcta en lo que el enunciado obliga, pegar fragmentos pequeños, volver a pegar código propio, ni cambiar de pestaña sin más indicios.
 
 Veredictos:
@@ -130,7 +133,7 @@ function similarity(a: Set<string>, b: Set<string>): number {
 type Ev = [number, string, ...unknown[]];
 export function measure(events: Ev[], scriptChars: number) {
   const s = {
-    minutes: 0, typed: 0, deleted: 0, pasted: 0, pastes: 0, big_pastes: 0, scripted_inserts: 0, scripted_chars: 0,
+    minutes: 0, typed: 0, deleted: 0, pasted: 0, pastes: 0, big_pastes: 0, own_pasted: 0, scripted_inserts: 0, scripted_chars: 0,
     away_count: 0, away_seconds: 0, longest_away_seconds: 0, bursts_after_return: 0,
     statement_copies: 0, narrow_window_ratio: 0, runs: 0, submits: 0, chars_at_first_run: null as number | null,
     delete_ratio: 0, linear_ratio: 0, interval_cv: null as number | null, max_chars_per_minute: 0,
@@ -140,14 +143,29 @@ export function measure(events: Ev[], scriptChars: number) {
   let lastPos: number | null = null, keys = 0, linear = 0, lastKey = 0, pasteAt = 0;
   let narrowSince: number | null = null, narrowMs = 0;
   const gaps: number[] = [], stamps: number[] = [];
+  // Texto que ha llegado a estar en su editor, para reconocer cuando recoloca lo suyo.
+  let doc = "", pending = 0;
+  const had = new Set<string>();
+  const lines = (t: string) => t.split("\n").map((l) => l.trim()).filter(Boolean);
+  const remember = () => { for (const l of lines(doc)) had.add(l); };
+  const isOwn = (t: string) => {
+    remember();
+    const all = lines(t), size = all.join("").length;
+    return size > 0 && (doc.includes(t) || all.reduce((n, l) => n + (had.has(l) ? l.length : 0), 0) >= size * 0.9);
+  };
+  const countPaste = (n: number) => { s.pasted += n; if (n >= 10) s.pastes++; if (n >= 150) s.big_pastes++; };
   const endBurst = () => { if (returnAt !== null && burst >= 40) s.bursts_after_return++; returnAt = null; burst = 0; };
   for (const e of events) {
     const [t, kind] = e;
     if (returnAt !== null && t - returnAt > 45000) endBurst();
-    if (kind === "i") len = String(e[2] ?? "").length;
+    if (pending && (kind !== "e" || t - pasteAt >= 400)) { countPaste(pending); pending = 0; }
+    if (kind === "i") { doc = String(e[2] ?? ""); len = doc.length; }
     else if (kind === "e") {
       const pos = Number(e[2]), del = Number(e[3]), ins = String(e[4] ?? "");
       len += ins.length - del;
+      if (pending) { if (isOwn(ins)) s.own_pasted += pending; else countPaste(pending); pending = 0; }
+      if (del >= 10) remember();
+      doc = doc.slice(0, pos) + ins + doc.slice(pos + del);
       if (t - pasteAt < 400) { pasteAt = 0; lastPos = pos + ins.length; continue; } // es el pegado ya anotado
       s.deleted += del;
       s.typed += ins.length;
@@ -162,7 +180,7 @@ export function measure(events: Ev[], scriptChars: number) {
       lastPos = pos + ins.length;
     } else if (kind === "p" || kind === "d") {
       const n = Number(e[2]) || 0;
-      s.pasted += n; if (n >= 10) s.pastes++; if (n >= 150) s.big_pastes++;
+      pending = n;
       pasteAt = t;
     } else if (kind === "x") { s.scripted_inserts++; s.scripted_chars += Number(e[2]) || 0; pasteAt = t; }
     else if (kind === "b") { if (blurAt === null) blurAt = t; endBurst(); }
@@ -180,6 +198,7 @@ export function measure(events: Ev[], scriptChars: number) {
     } else if (kind === "r") { s.runs++; if (s.chars_at_first_run === null) s.chars_at_first_run = len; }
     else if (kind === "s") s.submits++;
   }
+  if (pending) countPaste(pending);
   endBurst();
   const first = events[0][0], last = events[events.length - 1][0], total = Math.max(1, last - first);
   if (narrowSince !== null) narrowMs += last - narrowSince;
@@ -346,7 +365,7 @@ Deno.serve(async (req) => {
   const events = (chunks ?? []).reverse().flatMap((c) => Array.isArray(c.events) ? c.events as Ev[] : [])
     .filter((e) => Array.isArray(e) && typeof e[0] === "number").sort((a, b) => a[0] - b[0]);
   const { signals, flags, strong: measuredStrong } = measure(events, script.length);
-  let strong = measuredStrong;
+  let strong = measuredStrong, hadItBefore = !!source;
   if (!events.length && script.length >= 80) {
     flags.push("No hay grabación de su sesión: puede haberla bloqueado o ha fallado su conexión");
     strong = true;
@@ -367,6 +386,7 @@ Deno.serve(async (req) => {
       }
     }
     if (twin) {
+      hadItBefore = true;
       const { data: who } = await admin.from("profiles").select("username").eq("id", twin.user).maybeSingle();
       flags.push(`Tiene el mismo esqueleto (${Math.round(twin.sim * 100)} %) que el script de ${who?.username ?? "otro participante"}, que lo tuvo antes, con otros nombres o mensajes`);
       // En ejercicios cortos el esqueleto puede coincidir sin copiar: solo basta por sí
@@ -412,9 +432,15 @@ Deno.serve(async (req) => {
   }
 
   if (!["clean", "suspicious", "violation"].includes(verdict.verdict)) return json({ skipped: "bad_verdict" });
+  // Si se apoya en el parecido y nadie lo tuvo antes, el copiado es él.
+  if (verdict.basis === "peer_match" && !hadItBefore) {
+    verdict.verdict = verdict.verdict === "violation" ? "suspicious" : "clean";
+  }
   const confidence = Math.min(1, Math.max(0, Number(verdict.confidence) || 0));
   // Coincidir con otro solo sanciona a quien lo tuvo después.
-  const provable = verdict.basis === "peer_match" ? !!source && source.similarity >= PEER_STRIKE : STRIKE_BASES.includes(verdict.basis);
+  const provable = verdict.basis === "peer_match" ? !!source && source.similarity >= PEER_STRIKE
+    // Un pegado solo es prueba si lo pegado venía de fuera (con grabación se sabe).
+    : verdict.basis === "large_paste" && (!events.length || signals.pasted >= script.length * 0.5);
   const isStrike = contest.integrity_mode === "auto" && verdict.verdict === "violation" &&
     confidence >= STRIKE_MIN_CONFIDENCE && provable;
   const evidence = [`base: ${verdict.basis}`, ...(verdict.evidence ?? [])].slice(0, 12);
